@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>國小6上康軒自然 第一次段考線上測驗大題庫（內嵌圖表與官方詳解版）</title>
+    <title>國小6上康軒自然 期末考線上測驗大題庫（第3、4單元＋內嵌圖表與詳解版）</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -19,9 +19,9 @@
         <!-- 標題區 -->
         <div class="text-center space-y-2 border-b pb-4">
             <h1 class="text-2xl md:text-3xl font-bold text-teal-600 flex items-center justify-center gap-2">
-                <i class="fa-solid fa-flask-vial"></i> 6上康軒自然 線上練習大題庫
+                <i class="fa-solid fa-flask-vial"></i> 6上康軒自然 期末考線上練習大題庫
             </h1>
-            <p class="text-slate-600 text-sm md:text-base">範圍：115國小6上康軒自然 第一次段考（內嵌科學實驗與氣象圖表＋官方完整詳解）</p>
+            <p class="text-slate-600 text-sm md:text-base">範圍：115國小6上康軒自然 期末測驗 第3、4單元（內嵌科學實驗與電磁鐵圖表＋完整詳解）</p>
         </div>
 
         <!-- 初始設定畫面 -->
@@ -35,12 +35,12 @@
                         <option value="10">挑戰 10 題（快速隨機練習）</option>
                         <option value="25">挑戰 25 題（精選中量測驗）</option>
                         <option value="50">挑戰 50 題（考前實力衝刺）</option>
-                        <option value="all" selected>挑戰全部完整題庫（共 174 題／題組）</option>
+                        <option value="all" selected>挑戰全部完整題庫（共 143 題／題組）</option>
                     </select>
                 </div>
                 <div class="text-xs md:text-sm text-slate-600 space-y-1 pt-1">
-                    <p><i class="fa-solid fa-circle-check text-teal-600 mr-1"></i><strong>內嵌高畫質科學圖表：</strong>發光二極體電路圖、地面天氣圖符號、等壓線圖、模擬雲霧實驗圖、山景雲霧圖皆已直接內嵌於題目中，免上傳圖片檔！</p>
-                    <p><i class="fa-solid fa-circle-check text-teal-600 mr-1"></i><strong>題組不切題保護：</strong>看圖回答問題、活用素養題、科學閱讀與實驗題組皆整組同頁呈現！</p>
+                    <p><i class="fa-solid fa-circle-check text-teal-600 mr-1"></i><strong>內嵌高畫質科學圖表：</strong>手臂肌肉收縮圖、人體呼吸系統圖、二分法分類圖、奧斯特電線與指北針偏轉圖、電磁鐵磁力與磁極實驗圖皆已直接內嵌於題目中，免上傳圖片檔！</p>
+                    <p><i class="fa-solid fa-circle-check text-teal-600 mr-1"></i><strong>題組不切題保護：</strong>期末考 A/B 卷與隨堂練習單第 8～14、17 回完整收錄，看圖回答與實驗題組皆整組同頁呈現！</p>
                 </div>
             </div>
 
@@ -116,787 +116,729 @@
 
         // ================= 內嵌科學圖表 SVG 資料庫（免外部圖檔，100% 顯示） =================
         const SVGS = {
-            // 1. 錯誤的LED水溶液導電連接圖 (是非42、回答問題4)
-            wrongLedBeaker: `
+            // 1. 手臂彎曲與伸直圖 (期末考A卷 做一做1、第8回 做一做2)
+            armFlexExtend: `
             <div class="svg-box bg-white border border-slate-200 rounded-xl p-3 my-2">
-                <svg viewBox="0 0 420 210" width="400" height="200">
-                    <!-- 燒杯與水溶液 -->
-                    <rect x="60" y="65" width="100" height="95" fill="#bae6fd" stroke="none"/>
-                    <path d="M55,35 L60,35 L60,160 L160,160 L160,35 L165,35" fill="none" stroke="#475569" stroke-width="3"/>
-                    <text x="90" y="120" font-size="14" fill="#0369a1" font-weight="bold">水溶液</text>
-                    <!-- 電池盒 -->
-                    <rect x="250" y="115" width="120" height="55" rx="6" fill="#334155"/>
-                    <rect x="260" y="123" width="95" height="18" rx="3" fill="#cbd5e1"/>
-                    <rect x="260" y="145" width="95" height="18" rx="3" fill="#cbd5e1"/>
-                    <text x="270" y="137" font-size="12" fill="#0f172a" font-weight="bold">＋ 電池 －</text>
-                    <!-- 電線：電池正極進燒杯 -->
-                    <path d="M250,130 C210,130 200,20 135,20 L135,95" fill="none" stroke="#ef4444" stroke-width="3.5"/>
-                    <text x="195" y="65" font-size="12" fill="#dc2626" font-weight="bold">電池正極出來的電線</text>
-                    <!-- LED (左下) -->
-                    <path d="M85,155 A10,10 0 0,1 105,155 L105,170 L85,170 Z" fill="#fca5a5" stroke="#dc2626" stroke-width="2"/>
-                    <!-- 短腳(左)與長腳(右) -->
-                    <line x1="90" y1="170" x2="90" y2="192" stroke="#475569" stroke-width="2.5"/>
-                    <line x1="100" y1="170" x2="100" y2="204" stroke="#475569" stroke-width="2.5"/>
-                    <text x="42" y="190" font-size="11" fill="#475569">短腳</text>
-                    <text x="106" y="203" font-size="11" fill="#dc2626" font-weight="bold">長腳(接錯到負極)</text>
-                    <!-- 燒杯到LED短腳 -->
-                    <path d="M85,95 L85,20 C30,20 30,185 90,185" fill="none" stroke="#64748b" stroke-width="3"/>
-                    <!-- 電池負極到LED長腳 -->
-                    <path d="M250,155 C200,155 180,198 100,198" fill="none" stroke="#2563eb" stroke-width="3.5"/>
-                    <text x="195" y="192" font-size="12" fill="#1d4ed8" font-weight="bold">電池負極出來的電線</text>
+                <svg viewBox="0 0 460 210" width="440" height="200">
+                    <!-- 左框：手臂彎曲 -->
+                    <rect x="8" y="8" width="214" height="194" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+                    <text x="115" y="28" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">手臂彎曲</text>
+                    <!-- 上臂與前臂輪廓 (彎曲) -->
+                    <path d="M55,60 L125,60 C142,60 152,75 148,95 L138,145 C135,160 115,162 108,148 L95,112 L55,105 Z" fill="#fde68a" stroke="#475569" stroke-width="2"/>
+                    <!-- 彎曲的前臂向上舉 -->
+                    <path d="M122,148 L155,70 C160,58 175,62 172,76 L146,155 C140,166 122,162 122,148 Z" fill="#fde68a" stroke="#475569" stroke-width="2"/>
+                    <!-- 內側肌肉 A (鼓起) -->
+                    <path d="M72,66 Q102,48 128,74 Q112,88 72,82 Z" fill="#f87171" stroke="#b91c1c" stroke-width="1.5"/>
+                    <text x="100" y="72" text-anchor="middle" font-size="13" font-weight="bold" fill="#7f1d1d">A (內側)</text>
+                    <!-- 外側肌肉 B (舒張) -->
+                    <path d="M72,96 Q100,110 120,104 Q105,94 72,90 Z" fill="#93c5fd" stroke="#1d4ed8" stroke-width="1.5"/>
+                    <text x="96" y="132" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a8a">B (外側)</text>
+                    <line x1="96" y1="104" x2="96" y2="118" stroke="#1e3a8a" stroke-width="1.5"/>
+
+                    <!-- 右框：手臂伸直 -->
+                    <rect x="238" y="8" width="214" height="194" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+                    <text x="345" y="28" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">手臂伸直</text>
+                    <!-- 手臂伸直輪廓 -->
+                    <path d="M255,85 L340,85 L425,92 C438,93 438,112 425,113 L340,118 L255,120 Z" fill="#fde68a" stroke="#475569" stroke-width="2"/>
+                    <!-- 內側肌肉 A (舒張) -->
+                    <path d="M272,89 Q302,84 328,89 Q302,96 272,94 Z" fill="#93c5fd" stroke="#1d4ed8" stroke-width="1.5"/>
+                    <text x="300" y="72" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a8a">A (內側)</text>
+                    <line x1="300" y1="76" x2="300" y2="87" stroke="#1e3a8a" stroke-width="1.5"/>
+                    <!-- 外側肌肉 B (鼓起收縮) -->
+                    <path d="M272,110 Q302,128 328,112 Q302,104 272,106 Z" fill="#f87171" stroke="#b91c1c" stroke-width="1.5"/>
+                    <text x="300" y="145" text-anchor="middle" font-size="13" font-weight="bold" fill="#7f1d1d">B (外側)</text>
+                    <line x1="300" y1="118" x2="300" y2="132" stroke="#7f1d1d" stroke-width="1.5"/>
                 </svg>
             </div>`,
 
-            // 2. 颱風衛星雲圖 (選擇10、看圖7-4)
-            typhoonSatellite: `
-            <div class="svg-box bg-slate-800 border border-slate-300 rounded-xl p-3 my-2 text-center">
-                <svg viewBox="0 0 320 200" width="320" height="200">
-                    <rect width="320" height="200" fill="#1e293b"/>
-                    <!-- 台灣輪廓 -->
-                    <path d="M145,75 C155,70 162,85 158,105 C154,120 146,125 143,115 C140,100 140,85 145,75 Z" fill="#22c55e" stroke="#bbf7d0" stroke-width="1.5"/>
-                    <!-- 甲：北方零散雲 -->
-                    <ellipse cx="170" cy="30" rx="35" ry="12" fill="#cbd5e1" opacity="0.7"/>
-                    <rect x="160" y="18" width="22" height="18" fill="#fff" rx="3"/><text x="165" y="32" font-size="13" font-weight="bold" fill="#000">甲</text>
-                    <!-- 乙：西方薄雲 -->
-                    <ellipse cx="45" cy="90" rx="28" ry="18" fill="#cbd5e1" opacity="0.6"/>
-                    <rect x="34" y="80" width="22" height="18" fill="#fff" rx="3"/><text x="39" y="94" font-size="13" font-weight="bold" fill="#000">乙</text>
-                    <!-- 丙：東北雲系 -->
-                    <ellipse cx="265" cy="45" rx="30" ry="14" fill="#94a3b8" opacity="0.6"/>
-                    <rect x="254" y="35" width="22" height="18" fill="#fff" rx="3"/><text x="259" y="49" font-size="13" font-weight="bold" fill="#000">丙</text>
-                    <!-- 丁：颱風螺旋雲系與颱風眼 -->
-                    <circle cx="175" cy="145" r="42" fill="#f8fafc" opacity="0.92"/>
-                    <path d="M175,95 C215,95 230,135 215,170 M175,192 C135,192 120,155 135,120" stroke="#e2e8f0" stroke-width="8" fill="none" stroke-linecap="round"/>
-                    <circle cx="175" cy="145" r="5" fill="#0f172a"/>
-                    <rect x="164" y="155" width="22" height="18" fill="#fde047" rx="3"/><text x="169" y="169" font-size="13" font-weight="bold" fill="#000">丁</text>
-                </svg>
-                <p class="text-xs text-slate-300 mt-1">▲ 衛星雲圖（丁處為明顯螺旋狀白色雲團與中心颱風眼）</p>
-            </div>`,
-
-            // 3. 等壓線圖 甲=1025 (選擇51)
-            isobar1025: `
+            // 2. 人體呼吸系統圖 (期末考A卷 做一做2、第9回 做一做1)
+            respiratorySystem: `
             <div class="svg-box bg-white border border-slate-200 rounded-xl p-3 my-2">
-                <svg viewBox="0 0 300 170" width="280" height="160">
-                    <ellipse cx="150" cy="90" rx="125" ry="68" fill="none" stroke="#475569" stroke-width="2"/>
-                    <ellipse cx="150" cy="90" rx="88" ry="48" fill="none" stroke="#0284c7" stroke-width="2.5"/>
-                    <ellipse cx="150" cy="90" rx="48" ry="26" fill="none" stroke="#475569" stroke-width="2"/>
-                    <text x="142" y="96" font-size="22" font-weight="bold" fill="#1d4ed8">H</text>
-                    <rect x="125" y="32" width="42" height="18" fill="#fff"/><text x="128" y="45" font-size="13" font-weight="bold" fill="#0284c7">1025</text>
-                    <circle cx="74" cy="65" r="5" fill="#dc2626"/>
-                    <rect x="40" y="52" width="26" height="22" fill="#fef08a" stroke="#ca8a04" rx="4"/>
-                    <text x="46" y="68" font-size="14" font-weight="bold" fill="#b91c1c">甲</text>
+                <svg viewBox="0 0 360 220" width="340" height="210">
+                    <!-- 頭頸肩輪廓 -->
+                    <path d="M120,25 C155,20 175,45 170,75 C168,88 158,95 158,108 L195,128 C215,138 220,175 215,210 L65,210 C60,175 68,138 88,128 L112,112 L112,95 C100,92 92,82 94,72 L86,68 L95,55 C94,40 105,28 120,25 Z" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+                    <!-- 鼻腔 -->
+                    <path d="M92,62 Q115,58 128,72 L128,85 Q115,78 96,75 Z" fill="#fca5a5" stroke="#b91c1c" stroke-width="1.5"/>
+                    <!-- 氣管 -->
+                    <rect x="128" y="85" width="14" height="58" rx="4" fill="#fbcfe8" stroke="#be185d" stroke-width="1.5"/>
+                    <line x1="129" y1="95" x2="141" y2="95" stroke="#be185d" stroke-width="1"/>
+                    <line x1="129" y1="105" x2="141" y2="105" stroke="#be185d" stroke-width="1"/>
+                    <line x1="129" y1="115" x2="141" y2="115" stroke="#be185d" stroke-width="1"/>
+                    <line x1="129" y1="125" x2="141" y2="125" stroke="#be185d" stroke-width="1"/>
+                    <!-- 支氣管與左右肺 -->
+                    <path d="M128,140 C105,142 88,165 92,195 C95,205 125,205 130,192 Z" fill="#f87171" stroke="#991b1b" stroke-width="1.5"/>
+                    <path d="M142,140 C165,142 182,165 178,195 C175,205 145,205 140,192 Z" fill="#f87171" stroke="#991b1b" stroke-width="1.5"/>
+                    <!-- 標線 (1) 鼻 (2) 氣管 (3) 肺 -->
+                    <line x1="115" y1="65" x2="235" y2="65" stroke="#0f172a" stroke-width="1.5"/>
+                    <text x="242" y="70" font-size="14" font-weight="bold" fill="#0f172a">(1)</text>
+                    <line x1="142" y1="112" x2="235" y2="112" stroke="#0f172a" stroke-width="1.5"/>
+                    <text x="242" y="117" font-size="14" font-weight="bold" fill="#0f172a">(2)</text>
+                    <line x1="168" y1="168" x2="235" y2="168" stroke="#0f172a" stroke-width="1.5"/>
+                    <text x="242" y="173" font-size="14" font-weight="bold" fill="#0f172a">(3)</text>
                 </svg>
             </div>`,
 
-            // 4. 大氣中的水分類圖表 (填填看1)
-            waterChart: `
+            // 3. 二分法動物分類圖 (期末考B卷 做一做1)
+            classificationExamB: `
+            <div class="svg-box bg-white border border-slate-200 rounded-xl p-3 my-2">
+                <svg viewBox="0 0 420 225" width="400" height="215">
+                    <rect x="110" y="8" width="200" height="42" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+                    <text x="210" y="25" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">甲.虎    乙.蝸牛</text>
+                    <text x="210" y="43" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">丙.兔    丁.蚯蚓</text>
+
+                    <line x1="210" y1="50" x2="210" y2="68" stroke="#475569" stroke-width="1.5"/>
+                    <line x1="105" y1="68" x2="315" y2="68" stroke="#475569" stroke-width="1.5"/>
+                    <line x1="105" y1="68" x2="105" y2="82" stroke="#475569" stroke-width="1.5"/>
+                    <line x1="315" y1="68" x2="315" y2="82" stroke="#475569" stroke-width="1.5"/>
+
+                    <rect x="35" y="82" width="140" height="42" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+                    <text x="105" y="100" text-anchor="middle" font-size="13" font-weight="bold" fill="#0369a1">是四隻腳</text>
+                    <text x="105" y="118" text-anchor="middle" font-size="13" font-weight="bold" fill="#dc2626">(1)</text>
+
+                    <rect x="245" y="82" width="140" height="42" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+                    <text x="315" y="100" text-anchor="middle" font-size="13" font-weight="bold" fill="#0369a1">不是四隻腳</text>
+                    <text x="315" y="118" text-anchor="middle" font-size="13" font-weight="bold" fill="#dc2626">(2)</text>
+
+                    <!-- 左分支 -->
+                    <line x1="105" y1="124" x2="105" y2="140" stroke="#475569" stroke-width="1.5"/>
+                    <line x1="55" y1="140" x2="155" y2="140" stroke="#475569" stroke-width="1.5"/>
+                    <line x1="55" y1="140" x2="55" y2="155" stroke="#475569" stroke-width="1.5"/>
+                    <line x1="155" y1="140" x2="155" y2="155" stroke="#475569" stroke-width="1.5"/>
+                    <rect x="12" y="155" width="86" height="46" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+                    <text x="55" y="174" text-anchor="middle" font-size="12" font-weight="bold" fill="#334155">是草食性</text>
+                    <text x="55" y="193" text-anchor="middle" font-size="13" font-weight="bold" fill="#dc2626">(3)</text>
+                    <rect x="112" y="155" width="86" height="46" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+                    <text x="155" y="174" text-anchor="middle" font-size="12" font-weight="bold" fill="#334155">不是草食性</text>
+                    <text x="155" y="193" text-anchor="middle" font-size="13" font-weight="bold" fill="#dc2626">(4)</text>
+
+                    <!-- 右分支 -->
+                    <line x1="315" y1="124" x2="315" y2="140" stroke="#475569" stroke-width="1.5"/>
+                    <line x1="265" y1="140" x2="365" y2="140" stroke="#475569" stroke-width="1.5"/>
+                    <line x1="265" y1="140" x2="265" y2="155" stroke="#475569" stroke-width="1.5"/>
+                    <line x1="365" y1="140" x2="365" y2="155" stroke="#475569" stroke-width="1.5"/>
+                    <rect x="222" y="155" width="86" height="46" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+                    <text x="265" y="174" text-anchor="middle" font-size="12" font-weight="bold" fill="#334155">有殼</text>
+                    <text x="265" y="193" text-anchor="middle" font-size="13" font-weight="bold" fill="#dc2626">(5)</text>
+                    <rect x="322" y="155" width="86" height="46" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+                    <text x="365" y="174" text-anchor="middle" font-size="12" font-weight="bold" fill="#334155">沒有殼</text>
+                    <text x="365" y="193" text-anchor="middle" font-size="13" font-weight="bold" fill="#dc2626">(6)</text>
+                </svg>
+            </div>`,
+
+            // 4. 二分法動物分類圖 (第8回 做一做1)
+            classificationQuiz8: `
+            <div class="svg-box bg-white border border-slate-200 rounded-xl p-3 my-2">
+                <svg viewBox="0 0 420 225" width="400" height="215">
+                    <rect x="90" y="8" width="240" height="36" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+                    <text x="210" y="31" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">ㄅ.虎   ㄆ.麻雀   ㄇ.蚯蚓   ㄈ.壁虎</text>
+
+                    <line x1="210" y1="44" x2="210" y2="62" stroke="#475569" stroke-width="1.5"/>
+                    <line x1="105" y1="62" x2="315" y2="62" stroke="#475569" stroke-width="1.5"/>
+                    <line x1="105" y1="62" x2="105" y2="76" stroke="#475569" stroke-width="1.5"/>
+                    <line x1="315" y1="62" x2="315" y2="76" stroke="#475569" stroke-width="1.5"/>
+
+                    <rect x="35" y="76" width="140" height="42" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+                    <text x="105" y="94" text-anchor="middle" font-size="13" font-weight="bold" fill="#0369a1">是四隻腳</text>
+                    <text x="105" y="112" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">ㄅ、ㄈ</text>
+
+                    <rect x="245" y="76" width="140" height="42" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+                    <text x="315" y="94" text-anchor="middle" font-size="13" font-weight="bold" fill="#0369a1">不是四隻腳</text>
+                    <text x="315" y="112" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">ㄆ、ㄇ</text>
+
+                    <!-- 左分支 -->
+                    <line x1="105" y1="118" x2="105" y2="136" stroke="#475569" stroke-width="1.5"/>
+                    <line x1="55" y1="136" x2="155" y2="136" stroke="#475569" stroke-width="1.5"/>
+                    <line x1="55" y1="136" x2="55" y2="152" stroke="#475569" stroke-width="1.5"/>
+                    <line x1="155" y1="136" x2="155" y2="152" stroke="#475569" stroke-width="1.5"/>
+                    <rect x="12" y="152" width="86" height="46" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+                    <text x="55" y="171" text-anchor="middle" font-size="12" font-weight="bold" fill="#334155">①有毛</text>
+                    <text x="55" y="190" text-anchor="middle" font-size="13" font-weight="bold" fill="#dc2626">( ？ )</text>
+                    <rect x="112" y="152" width="86" height="46" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+                    <text x="155" y="171" text-anchor="middle" font-size="12" font-weight="bold" fill="#334155">②沒有毛</text>
+                    <text x="155" y="190" text-anchor="middle" font-size="13" font-weight="bold" fill="#dc2626">( ？ )</text>
+
+                    <!-- 右分支 -->
+                    <line x1="315" y1="118" x2="315" y2="136" stroke="#475569" stroke-width="1.5"/>
+                    <line x1="265" y1="136" x2="365" y2="136" stroke="#475569" stroke-width="1.5"/>
+                    <line x1="265" y1="136" x2="265" y2="152" stroke="#475569" stroke-width="1.5"/>
+                    <line x1="365" y1="136" x2="365" y2="152" stroke="#475569" stroke-width="1.5"/>
+                    <rect x="222" y="152" width="86" height="46" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+                    <text x="265" y="171" text-anchor="middle" font-size="12" font-weight="bold" fill="#334155">③有翅膀</text>
+                    <text x="265" y="190" text-anchor="middle" font-size="13" font-weight="bold" fill="#dc2626">( ？ )</text>
+                    <rect x="322" y="152" width="86" height="46" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+                    <text x="365" y="171" text-anchor="middle" font-size="12" font-weight="bold" fill="#334155">④沒有翅膀</text>
+                    <text x="365" y="190" text-anchor="middle" font-size="13" font-weight="bold" fill="#dc2626">( ？ )</text>
+                </svg>
+            </div>`,
+
+            // 5. 四組電磁鐵比較表 (期末考B卷 做一做3)
+            electromagnetFourSets: `
             <div class="svg-box bg-white border border-slate-200 rounded-xl p-3 my-2">
                 <svg viewBox="0 0 460 220" width="440" height="210">
-                    <rect x="165" y="8" width="130" height="34" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" rx="6"/>
-                    <text x="188" y="30" font-size="15" font-weight="bold" fill="#0369a1">大氣中的水</text>
-                    <line x1="230" y1="42" x2="230" y2="58" stroke="#475569" stroke-width="2"/>
-                    <line x1="115" y1="58" x2="345" y2="58" stroke="#475569" stroke-width="2"/>
-                    <line x1="115" y1="58" x2="115" y2="75" stroke="#475569" stroke-width="2"/>
-                    <line x1="345" y1="58" x2="345" y2="75" stroke="#475569" stroke-width="2"/>
-                    <text x="35" y="54" font-size="12" fill="#334155">在空中形成</text>
-                    <text x="352" y="54" font-size="12" fill="#334155">在地面附近形成</text>
-                    <!-- 甲、乙 -->
-                    <rect x="45" y="75" width="140" height="36" fill="#fef9c3" stroke="#ca8a04" stroke-width="2" rx="6"/>
-                    <text x="60" y="98" font-size="15" font-weight="bold" fill="#854d0e">甲（空中形成）</text>
-                    <rect x="275" y="75" width="140" height="36" fill="#fef9c3" stroke="#ca8a04" stroke-width="2" rx="6"/>
-                    <text x="290" y="98" font-size="15" font-weight="bold" fill="#854d0e">乙（地面附近）</text>
-                    <!-- 分支到丙丁戊己 -->
-                    <line x1="115" y1="111" x2="115" y2="145" stroke="#475569" stroke-width="2"/>
-                    <line x1="70" y1="145" x2="160" y2="145" stroke="#475569" stroke-width="2"/>
-                    <line x1="70" y1="145" x2="70" y2="165" stroke="#475569" stroke-width="2"/>
-                    <line x1="160" y1="145" x2="160" y2="165" stroke="#475569" stroke-width="2"/>
-                    <text x="18" y="138" font-size="11" fill="#475569">冰晶未融化</text>
-                    <text x="122" y="138" font-size="11" fill="#475569">水滴或冰晶融化</text>
+                    <!-- 4格框 -->
+                    <rect x="5" y="5" width="222" height="102" rx="6" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+                    <rect x="233" y="5" width="222" height="102" rx="6" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+                    <rect x="5" y="113" width="222" height="102" rx="6" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+                    <rect x="233" y="113" width="222" height="102" rx="6" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
 
-                    <line x1="345" y1="111" x2="345" y2="145" stroke="#475569" stroke-width="2"/>
-                    <line x1="300" y1="145" x2="390" y2="145" stroke="#475569" stroke-width="2"/>
-                    <line x1="300" y1="145" x2="300" y2="165" stroke="#475569" stroke-width="2"/>
-                    <line x1="390" y1="145" x2="390" y2="165" stroke="#475569" stroke-width="2"/>
-                    <text x="255" y="138" font-size="11" fill="#475569">直接變冰晶</text>
-                    <text x="355" y="138" font-size="11" fill="#475569">凝結小水珠</text>
+                    <!-- 甲：2電池 10圈 -->
+                    <text x="116" y="23" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">甲. 串聯 2 個電池、線圈 10 圈</text>
+                    <rect x="66" y="32" width="48" height="14" rx="2" fill="#334155"/><rect x="116" y="32" width="48" height="14" rx="2" fill="#334155"/>
+                    <text x="69" y="43" font-size="10" fill="#fff" font-weight="bold">+</text><text x="155" y="43" font-size="10" fill="#fff" font-weight="bold">-</text>
+                    <path d="M66,39 L45,39 L45,75 L82,75 M164,39 L185,39 L185,75 L150,75" fill="none" stroke="#475569" stroke-width="2"/>
+                    <rect x="82" y="68" width="68" height="14" rx="3" fill="#cbd5e1" stroke="#475569"/>
+                    <path d="M95,66 L98,84 M107,66 L110,84 M119,66 L122,84 M131,66 L134,84" stroke="#d97706" stroke-width="2.5"/>
 
-                    <rect x="40" y="165" width="60" height="40" fill="#f1f5f9" stroke="#475569" stroke-width="2" rx="6"/><text x="62" y="190" font-size="16" font-weight="bold">丙</text>
-                    <rect x="130" y="165" width="60" height="40" fill="#f1f5f9" stroke="#475569" stroke-width="2" rx="6"/><text x="152" y="190" font-size="16" font-weight="bold">丁</text>
-                    <rect x="270" y="165" width="60" height="40" fill="#f1f5f9" stroke="#475569" stroke-width="2" rx="6"/><text x="292" y="190" font-size="16" font-weight="bold">戊</text>
-                    <rect x="360" y="165" width="60" height="40" fill="#f1f5f9" stroke="#475569" stroke-width="2" rx="6"/><text x="382" y="190" font-size="16" font-weight="bold">己</text>
+                    <!-- 乙：2電池 30圈 -->
+                    <text x="344" y="23" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">乙. 串聯 2 個電池、線圈 30 圈</text>
+                    <rect x="294" y="32" width="48" height="14" rx="2" fill="#334155"/><rect x="344" y="32" width="48" height="14" rx="2" fill="#334155"/>
+                    <text x="297" y="43" font-size="10" fill="#fff" font-weight="bold">+</text><text x="383" y="43" font-size="10" fill="#fff" font-weight="bold">-</text>
+                    <path d="M294,39 L273,39 L273,75 L310,75 M392,39 L413,39 L413,75 L378,75" fill="none" stroke="#475569" stroke-width="2"/>
+                    <rect x="310" y="68" width="68" height="14" rx="3" fill="#cbd5e1" stroke="#475569"/>
+                    <path d="M316,66 L318,84 M323,66 L325,84 M330,66 L332,84 M337,66 L339,84 M344,66 L346,84 M351,66 L353,84 M358,66 L360,84 M365,66 L367,84 M372,66 L374,84" stroke="#d97706" stroke-width="2.2"/>
+
+                    <!-- 丙：2電池 90圈 -->
+                    <text x="116" y="131" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">丙. 串聯 2 個電池、線圈 90 圈</text>
+                    <rect x="66" y="140" width="48" height="14" rx="2" fill="#334155"/><rect x="116" y="140" width="48" height="14" rx="2" fill="#334155"/>
+                    <text x="69" y="151" font-size="10" fill="#fff" font-weight="bold">+</text><text x="155" y="151" font-size="10" fill="#fff" font-weight="bold">-</text>
+                    <path d="M66,147 L45,147 L45,183 L82,183 M164,147 L185,147 L185,183 L150,183" fill="none" stroke="#475569" stroke-width="2"/>
+                    <rect x="82" y="176" width="68" height="14" rx="3" fill="#cbd5e1" stroke="#475569"/>
+                    <rect x="87" y="173" width="58" height="20" rx="2" fill="#d97706"/>
+                    <text x="116" y="187" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold">90圈線圈</text>
+
+                    <!-- 丁：1電池 10圈 -->
+                    <text x="344" y="131" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">丁. 1 個電池、線圈 10 圈</text>
+                    <rect x="320" y="140" width="48" height="14" rx="2" fill="#334155"/>
+                    <text x="323" y="151" font-size="10" fill="#fff" font-weight="bold">+</text><text x="359" y="151" font-size="10" fill="#fff" font-weight="bold">-</text>
+                    <path d="M320,147 L285,147 L285,183 L310,183 M368,147 L403,147 L403,183 L378,183" fill="none" stroke="#475569" stroke-width="2"/>
+                    <rect x="310" y="176" width="68" height="14" rx="3" fill="#cbd5e1" stroke="#475569"/>
+                    <path d="M323,174 L326,192 M335,174 L338,192 M347,174 L350,192 M359,174 L362,192" stroke="#d97706" stroke-width="2.5"/>
                 </svg>
             </div>`,
 
-            // 5. 地面天氣圖6個符號 (填填看3、連連看5)
-            weatherSymbols6: `
+            // 6. 奧斯特電線與指北針偏轉圖 (第12回 做一做1)
+            oerstedCompass: `
             <div class="svg-box bg-white border border-slate-200 rounded-xl p-3 my-2">
-                <svg viewBox="0 0 450 210" width="430" height="200">
-                    <!-- 1.冷鋒 -->
-                    <rect x="10" y="10" width="135" height="90" fill="#f8fafc" stroke="#cbd5e1"/>
-                    <text x="18" y="30" font-size="13" font-weight="bold">符號 1</text>
-                    <path d="M25,75 Q75,65 125,45" fill="none" stroke="#1d4ed8" stroke-width="3"/>
-                    <polygon points="45,71 58,67 54,82" fill="#1d4ed8"/>
-                    <polygon points="75,63 88,58 84,74" fill="#1d4ed8"/>
-                    <polygon points="105,53 118,47 114,64" fill="#1d4ed8"/>
-                    <!-- 2.暖鋒 -->
-                    <rect x="155" y="10" width="135" height="90" fill="#f8fafc" stroke="#cbd5e1"/>
-                    <text x="163" y="30" font-size="13" font-weight="bold">符號 2</text>
-                    <path d="M170,75 Q220,45 270,45" fill="none" stroke="#dc2626" stroke-width="3"/>
-                    <circle cx="195" cy="60" r="7" fill="#dc2626"/>
-                    <circle cx="225" cy="50" r="7" fill="#dc2626"/>
-                    <circle cx="255" cy="46" r="7" fill="#dc2626"/>
-                    <!-- 3.滯留鋒 -->
-                    <rect x="300" y="10" width="140" height="90" fill="#f8fafc" stroke="#cbd5e1"/>
-                    <text x="308" y="30" font-size="13" font-weight="bold">符號 3</text>
-                    <path d="M315,75 Q370,65 425,40" fill="none" stroke="#475569" stroke-width="3"/>
-                    <polygon points="335,71 348,68 343,84" fill="#1d4ed8"/>
-                    <path d="M365,64 A8,8 0 0,1 381,58 Z" fill="#dc2626"/>
-                    <polygon points="398,53 411,46 407,65" fill="#1d4ed8"/>
-                    <!-- 4.等壓線 -->
-                    <rect x="10" y="110" width="135" height="90" fill="#f8fafc" stroke="#cbd5e1"/>
-                    <text x="18" y="130" font-size="13" font-weight="bold">符號 4</text>
-                    <ellipse cx="80" cy="160" rx="45" ry="28" fill="none" stroke="#334155" stroke-width="2"/>
-                    <ellipse cx="80" cy="160" rx="30" ry="18" fill="none" stroke="#334155" stroke-width="2"/>
-                    <ellipse cx="80" cy="160" rx="15" ry="9" fill="none" stroke="#334155" stroke-width="2"/>
-                    <!-- 5. L -->
-                    <rect x="155" y="110" width="135" height="90" fill="#f8fafc" stroke="#cbd5e1"/>
-                    <text x="163" y="130" font-size="13" font-weight="bold">符號 5</text>
-                    <text x="210" y="178" font-size="40" font-weight="bold" fill="#dc2626">L</text>
-                    <!-- 6. H -->
-                    <rect x="300" y="110" width="140" height="90" fill="#f8fafc" stroke="#cbd5e1"/>
-                    <text x="308" y="130" font-size="13" font-weight="bold">符號 6</text>
-                    <text x="355" y="178" font-size="40" font-weight="bold" fill="#1d4ed8">H</text>
+                <svg viewBox="0 0 460 190" width="440" height="180">
+                    <!-- 參考圖 -->
+                    <rect x="8" y="8" width="140" height="174" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+                    <text x="78" y="26" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">參考圖（順時針偏轉）</text>
+                    <circle cx="52" cy="105" r="28" fill="#fff" stroke="#475569" stroke-width="2"/>
+                    <text x="52" y="88" text-anchor="middle" font-size="10" fill="#64748b">N</text>
+                    <!-- 順時針箭頭 -->
+                    <polygon points="52,105 64,90 56,108" fill="#dc2626"/>
+                    <polygon points="52,105 40,120 48,102" fill="#94a3b8"/>
+                    <!-- 電線在指北針上方 -->
+                    <path d="M52,55 L52,155 L110,155 L110,55 Z" fill="none" stroke="#1e293b" stroke-width="2.5"/>
+                    <!-- 電池 (+在上) -->
+                    <rect x="100" y="78" width="20" height="54" rx="3" fill="#334155"/>
+                    <text x="110" y="92" text-anchor="middle" font-size="12" fill="#fff" font-weight="bold">+</text>
+                    <text x="110" y="126" text-anchor="middle" font-size="12" fill="#fff" font-weight="bold">-</text>
+                    <text x="78" y="173" text-anchor="middle" font-size="10" fill="#475569">電線在指北針上方</text>
+
+                    <!-- (1) 電線在上方，電池+在下 -->
+                    <rect x="160" y="8" width="140" height="174" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+                    <text x="230" y="26" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">(1)</text>
+                    <circle cx="204" cy="105" r="28" fill="#fff" stroke="#475569" stroke-width="2"/>
+                    <text x="204" y="88" text-anchor="middle" font-size="10" fill="#64748b">N</text>
+                    <!-- 電線在指北針上方 -->
+                    <path d="M204,55 L204,155 L262,155 L262,55 Z" fill="none" stroke="#1e293b" stroke-width="2.5"/>
+                    <!-- 電池 (+在下) -->
+                    <rect x="252" y="78" width="20" height="54" rx="3" fill="#334155"/>
+                    <text x="262" y="92" text-anchor="middle" font-size="12" fill="#fff" font-weight="bold">-</text>
+                    <text x="262" y="126" text-anchor="middle" font-size="12" fill="#fff" font-weight="bold">+</text>
+                    <text x="230" y="173" text-anchor="middle" font-size="10" fill="#475569">電線在上方，正負極反接</text>
+
+                    <!-- (2) 電線在下方，電池+在上 -->
+                    <rect x="312" y="8" width="140" height="174" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+                    <text x="382" y="26" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f172a">(2)</text>
+                    <!-- 電線先畫，再畫指北針覆蓋代表電線在下方 -->
+                    <path d="M356,55 L356,155 L414,155 L414,55 Z" fill="none" stroke="#1e293b" stroke-width="2.5"/>
+                    <circle cx="356" cy="105" r="28" fill="#fff" stroke="#475569" stroke-width="2"/>
+                    <text x="356" y="88" text-anchor="middle" font-size="10" fill="#64748b">N</text>
+                    <!-- 電池 (+在上) -->
+                    <rect x="404" y="78" width="20" height="54" rx="3" fill="#334155"/>
+                    <text x="414" y="92" text-anchor="middle" font-size="12" fill="#fff" font-weight="bold">+</text>
+                    <text x="414" y="126" text-anchor="middle" font-size="12" fill="#fff" font-weight="bold">-</text>
+                    <text x="382" y="173" text-anchor="middle" font-size="10" fill="#475569">電線在指北針下方</text>
                 </svg>
             </div>`,
 
-            // 6. 發光二極體正負極連接 甲 vs 乙 (看圖1、勾選8)
-            ledConnectCompare: `
+            // 7. 兩組電磁鐵裝置比較圖 (第12回 做一做2)
+            electromagnetTwoSets: `
             <div class="svg-box bg-white border border-slate-200 rounded-xl p-3 my-2">
-                <svg viewBox="0 0 420 170" width="400" height="160">
-                    <!-- 甲圖 (接反) -->
-                    <rect x="15" y="10" width="185" height="150" fill="#f8fafc" stroke="#cbd5e1" rx="8"/>
-                    <text x="30" y="35" font-size="16" font-weight="bold" fill="#334155">甲圖</text>
-                    <path d="M98,30 A10,10 0 0,1 118,30 L118,48 L98,48 Z" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
-                    <line x1="103" y1="48" x2="95" y2="92" stroke="#0f172a" stroke-width="2.5"/>
-                    <line x1="113" y1="48" x2="118" y2="75" stroke="#0f172a" stroke-width="2.5"/>
-                    <text x="60" y="88" font-size="11" fill="#dc2626" font-weight="bold">長腳</text>
-                    <text x="123" y="75" font-size="11" fill="#475569">短腳</text>
-                    <rect x="65" y="120" width="90" height="26" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
-                    <rect x="155" y="126" width="6" height="14" fill="#334155"/>
-                    <text x="72" y="138" font-size="14" font-weight="bold">－</text>
-                    <text x="135" y="138" font-size="14" font-weight="bold" fill="#dc2626">＋</text>
-                    <path d="M97,82 C55,90 50,133 65,133" fill="none" stroke="#334155" stroke-width="2.5"/>
-                    <path d="M117,70 C165,80 175,133 161,133" fill="none" stroke="#334155" stroke-width="2.5"/>
+                <svg viewBox="0 0 420 150" width="400" height="145">
+                    <!-- (1) 線圈較多 -->
+                    <rect x="10" y="8" width="190" height="134" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+                    <text x="105" y="28" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">(1)</text>
+                    <rect x="55" y="38" width="48" height="16" rx="2" fill="#334155"/><rect x="105" y="38" width="48" height="16" rx="2" fill="#334155"/>
+                    <text x="58" y="50" font-size="11" fill="#fff" font-weight="bold">+</text><text x="143" y="50" font-size="11" fill="#fff" font-weight="bold">-</text>
+                    <path d="M55,46 L35,46 L35,105 L65,105 M153,46 L175,46 L175,105 L145,105" fill="none" stroke="#475569" stroke-width="2"/>
+                    <rect x="65" y="96" width="80" height="18" rx="3" fill="#cbd5e1" stroke="#475569"/>
+                    <path d="M72,94 L74,116 M79,94 L81,116 M86,94 L88,116 M93,94 L95,116 M100,94 L102,116 M107,94 L109,116 M114,94 L116,116 M121,94 L123,116 M128,94 L130,116 M135,94 L137,116" stroke="#d97706" stroke-width="2.5"/>
 
-                    <!-- 乙圖 (正確) -->
-                    <rect x="220" y="10" width="185" height="150" fill="#f0fdf4" stroke="#86efac" rx="8"/>
-                    <text x="235" y="35" font-size="16" font-weight="bold" fill="#166534">乙圖（或第3圖）</text>
-                    <path d="M303,30 A10,10 0 0,1 323,30 L323,48 L303,48 Z" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/>
-                    <line x1="308" y1="48" x2="300" y2="92" stroke="#0f172a" stroke-width="2.5"/>
-                    <line x1="318" y1="48" x2="323" y2="75" stroke="#0f172a" stroke-width="2.5"/>
-                    <text x="265" y="88" font-size="11" fill="#dc2626" font-weight="bold">長腳</text>
-                    <text x="328" y="75" font-size="11" fill="#475569">短腳</text>
-                    <rect x="270" y="120" width="90" height="26" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
-                    <rect x="264" y="126" width="6" height="14" fill="#334155"/>
-                    <text x="276" y="138" font-size="14" font-weight="bold" fill="#dc2626">＋</text>
-                    <text x="342" y="138" font-size="14" font-weight="bold">－</text>
-                    <path d="M302,82 C260,90 250,133 264,133" fill="none" stroke="#dc2626" stroke-width="2.5"/>
-                    <path d="M322,70 C370,80 375,133 360,133" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+                    <!-- (2) 線圈較少 -->
+                    <rect x="220" y="8" width="190" height="134" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+                    <text x="315" y="28" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">(2)</text>
+                    <rect x="265" y="38" width="48" height="16" rx="2" fill="#334155"/><rect x="315" y="38" width="48" height="16" rx="2" fill="#334155"/>
+                    <text x="268" y="50" font-size="11" fill="#fff" font-weight="bold">+</text><text x="353" y="50" font-size="11" fill="#fff" font-weight="bold">-</text>
+                    <path d="M265,46 L245,46 L245,105 L275,105 M363,46 L385,46 L385,105 L355,105" fill="none" stroke="#475569" stroke-width="2"/>
+                    <rect x="275" y="96" width="80" height="18" rx="3" fill="#cbd5e1" stroke="#475569"/>
+                    <path d="M292,94 L295,116 M312,94 L315,116 M332,94 L335,116" stroke="#d97706" stroke-width="2.5"/>
                 </svg>
             </div>`,
 
-            // 7. 模擬雲和霧的形成實驗圖 (看圖12、活用1)
-            cloudJarExp: `
+            // 8. 電磁鐵磁極與指北針圖 (第17回 做一做2)
+            electromagnetPoles: `
             <div class="svg-box bg-white border border-slate-200 rounded-xl p-3 my-2">
-                <svg viewBox="0 0 320 200" width="300" height="185">
-                    <!-- 冰塊袋 (乙) -->
-                    <rect x="115" y="18" width="70" height="28" rx="8" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/>
-                    <text x="135" y="36" font-size="12" font-weight="bold" fill="#0369a1">冰塊袋</text>
-                    <line x1="185" y1="32" x2="225" y2="32" stroke="#475569" stroke-width="1.5"/>
-                    <rect x="225" y="20" width="65" height="24" fill="#fef08a" stroke="#ca8a04" rx="4"/>
-                    <text x="235" y="36" font-size="13" font-weight="bold">乙處(冰塊)</text>
-                    <!-- 錐形瓶 -->
-                    <path d="M130,46 L130,80 L85,175 L215,175 L170,80 L170,46" fill="none" stroke="#334155" stroke-width="3"/>
-                    <!-- 熱水 (甲) -->
-                    <path d="M94,155 L206,155 L214,173 L86,173 Z" fill="#fdba74"/>
-                    <line x1="205" y1="164" x2="230" y2="164" stroke="#475569" stroke-width="1.5"/>
-                    <rect x="230" y="152" width="65" height="24" fill="#fed7aa" stroke="#ea580c" rx="4"/>
-                    <text x="240" y="168" font-size="13" font-weight="bold">甲處(熱水)</text>
-                    <!-- 白煙與線香微粒 -->
-                    <ellipse cx="150" cy="95" rx="28" ry="16" fill="#cbd5e1" opacity="0.7"/>
-                    <ellipse cx="145" cy="120" rx="35" ry="14" fill="#e2e8f0" opacity="0.7"/>
-                    <text x="118" y="100" font-size="12" fill="#334155" font-weight="bold">白煙(小水滴)</text>
-                </svg>
-            </div>`,
+                <svg viewBox="0 0 420 155" width="400" height="150">
+                    <!-- 左指北針：箭頭(紅)朝左 -->
+                    <circle cx="55" cy="65" r="32" fill="#fff" stroke="#475569" stroke-width="2"/>
+                    <polygon points="30,65 55,58 55,72" fill="#dc2626"/>
+                    <polygon points="80,65 55,58 55,72" fill="#94a3b8"/>
+                    <text x="55" y="114" text-anchor="middle" font-size="11" fill="#475569">箭頭(N極)朝左</text>
 
-            // 8. 山景雲霧圖 A與B (活用題6)
-            mountainCloudFog: `
-            <div class="svg-box bg-white border border-slate-200 rounded-xl p-3 my-2">
-                <svg viewBox="0 0 380 200" width="360" height="190">
-                    <!-- 山脈 -->
-                    <path d="M15,180 L85,45 Q105,30 125,50 L225,155 L365,170" fill="none" stroke="#334155" stroke-width="2.5"/>
-                    <!-- A 雲 (高空) -->
-                    <path d="M175,45 Q190,25 215,35 Q240,25 260,40 Q280,45 270,62 Q245,72 215,65 Q180,70 175,45 Z" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
-                    <text x="218" y="55" font-size="18" font-weight="bold" fill="#0f172a">A</text>
-                    <!-- B 雲/霧 (半山腰) -->
-                    <path d="M85,100 Q105,82 130,92 Q155,82 175,98 Q190,108 175,122 Q145,132 120,124 Q85,128 85,100 Z" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
-                    <text x="128" y="112" font-size="18" font-weight="bold" fill="#0f172a">B</text>
-                    <!-- 大樹與樹下的人 -->
-                    <rect x="295" y="140" width="14" height="40" fill="#78350f"/>
-                    <ellipse cx="302" cy="122" rx="38" ry="24" fill="#bbf7d0" stroke="#166534" stroke-width="2"/>
-                    <circle cx="265" cy="158" r="5" fill="#334155"/>
-                    <line x1="265" y1="163" x2="265" y2="178" stroke="#334155" stroke-width="2"/>
-                    <circle cx="280" cy="162" r="4.5" fill="#334155"/>
-                    <line x1="280" y1="166" x2="280" y2="178" stroke="#334155" stroke-width="2"/>
-                    <text x="235" y="192" font-size="11" fill="#475569">▲ 站在大樹下的人與童子</text>
-                </svg>
-            </div>`,
+                    <!-- 電磁鐵 -->
+                    <text x="155" y="30" text-anchor="middle" font-size="15" font-weight="bold" fill="#dc2626">( 1 )</text>
+                    <text x="265" y="30" text-anchor="middle" font-size="15" font-weight="bold" fill="#dc2626">( 2 )</text>
+                    <rect x="145" y="55" width="130" height="20" rx="4" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+                    <path d="M165,52 L168,78 M178,52 L181,78 M191,52 L194,78 M204,52 L207,78 M217,52 L220,78 M230,52 L233,78 M243,52 L246,78 M256,52 L259,78" stroke="#d97706" stroke-width="3"/>
 
-            // 9. 鋒面過境小島圖 (第十一大題題組3)
-            islandColdFront: `
-            <div class="svg-box bg-white border border-slate-200 rounded-xl p-3 my-2">
-                <svg viewBox="0 0 320 185" width="300" height="175">
-                    <rect x="5" y="5" width="310" height="175" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
-                    <!-- 指北針 N -->
-                    <text x="282" y="32" font-size="18" font-weight="bold">N</text>
-                    <line x1="288" y1="36" x2="288" y2="70" stroke="#0f172a" stroke-width="2"/>
-                    <line x1="276" y1="52" x2="300" y2="52" stroke="#0f172a" stroke-width="2"/>
-                    <polygon points="288,35 283,45 293,45" fill="#0f172a"/>
-                    <!-- 等壓線與冷鋒 -->
-                    <path d="M5,45 Q110,35 190,5" fill="none" stroke="#64748b" stroke-width="1.5"/>
-                    <path d="M5,85 Q135,65 245,5" fill="none" stroke="#1d4ed8" stroke-width="3.5"/>
-                    <!-- 三角形尖端朝向右下 -->
-                    <polygon points="45,78 65,73 60,92" fill="#1d4ed8"/>
-                    <polygon points="95,67 115,61 110,81" fill="#1d4ed8"/>
-                    <polygon points="145,52 165,44 160,66" fill="#1d4ed8"/>
-                    <polygon points="195,33 213,23 210,46" fill="#1d4ed8"/>
-                    <!-- 小島與房屋 -->
-                    <path d="M85,105 Q130,85 185,78 Q230,78 225,112 Q215,142 150,145 Q80,142 85,105 Z" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
-                    <rect x="125" y="105" width="18" height="16" fill="#fff" stroke="#0f172a"/><polygon points="122,105 134,93 146,105" fill="#fff" stroke="#0f172a"/>
-                    <rect x="155" y="102" width="18" height="16" fill="#fff" stroke="#0f172a"/><polygon points="152,102 164,90 176,102" fill="#fff" stroke="#0f172a"/>
-                    <rect x="185" y="96" width="18" height="16" fill="#fff" stroke="#0f172a"/><polygon points="182,96 194,84 206,96" fill="#fff" stroke="#0f172a"/>
+                    <!-- 電池 (+在左) -->
+                    <path d="M165,78 L165,125 L190,125 M259,78 L259,125 L235,125" fill="none" stroke="#475569" stroke-width="2"/>
+                    <rect x="190" y="115" width="45" height="20" rx="3" fill="#334155"/>
+                    <text x="197" y="129" font-size="13" fill="#fff" font-weight="bold">+</text>
+                    <text x="225" y="129" font-size="13" fill="#fff" font-weight="bold">-</text>
+
+                    <!-- 右指北針：箭頭(紅)朝左 -->
+                    <circle cx="365" cy="65" r="32" fill="#fff" stroke="#475569" stroke-width="2"/>
+                    <polygon points="340,65 365,58 365,72" fill="#dc2626"/>
+                    <polygon points="390,65 365,58 365,72" fill="#94a3b8"/>
+                    <text x="365" y="114" text-anchor="middle" font-size="11" fill="#475569">箭頭(N極)朝左</text>
                 </svg>
             </div>`
         };
 
-        // ================= 115國小6上康軒自然 第一次段考 完整題庫（共 174 題／題組） =================
+        // ================= 115國小6上康軒自然 期末考（第3、4單元）完整題庫（共 143 題／題組） =================
         const allQuestions = [
-            // ---------------- 一、是非題 (單題 1~55) ----------------
-            { type: "TF", q: "颱風通常都會帶來強風豪雨，尤其位處颱風眼中心通過的地區，風雨的威力會更強。", ans: false, explanation: "《答案》×\n詳解：颱風眼中心經過的地區，大都是無風無雨的天氣狀況。" },
-            { type: "TF", q: "海水溫度的變化比陸地大，因此海洋無法調節氣溫的變化。", ans: false, explanation: "《答案》×\n詳解：海水溫度的變化比陸地小，因此海洋可以調節氣溫的變化。" },
-            { type: "TF", q: "在兩個燒杯的重量一樣下，各自倒入相同的水量後，加入不同平匙數的食鹽，如果加入的食鹽都能完全溶解，則我們就無法判斷哪一杯水加入的食鹽平匙數較多。", ans: false, explanation: "《答案》×\n詳解：溶解的食鹽量越多，食鹽水溶液的重量越重，由此可以判別出哪一杯水加入的食鹽平匙數較多。" },
-            { type: "TF", q: "選擇碳足跡較高的商品，是使地球環境永續發展的方法之一。", ans: false, explanation: "《答案》×\n詳解：應選擇碳足跡較低的商品。" },
-            { type: "TF", q: "純水中有其他物質溶解，會導電。", ans: false, explanation: "《答案》×\n詳解：純水中沒有其他物質溶解，不會導電。" },
-            { type: "TF", q: "檢驗水溶液酸鹼性時，若有未知的透明水溶液滴在紅色石蕊試紙上不變色，滴在藍色石蕊試紙上變紅色，則可以判斷這個透明水溶液是酸性水溶液。", ans: true, explanation: "《答案》○\n詳解：酸性水溶液的特性是使紅色石蕊試紙不變色，藍色石蕊試紙變紅色。" },
-            { type: "TF", q: "在冬季，當臺灣受到來自大陸地區的冷氣團影響時，天氣會變得寒冷。", ans: true, explanation: "《答案》○\n詳解：臺灣冬季容易受到來自西伯利亞或蒙古地區的大陸冷氣團影響，天氣會變得寒冷。" },
-            { type: "TF", q: "除了金屬能導電之外，有些水溶液也可以使電路形成通路，讓發光二極體發亮。", ans: true, explanation: "《答案》○\n詳解：除了金屬外，像食鹽水、醋、小蘇打水等水溶液也能使電路形成通路，讓發光二極體發亮。" },
-            { type: "TF", q: "除了金屬能導電之外，有些水溶液也容易導電，讓發光二極體發亮。", ans: true, explanation: "《答案》○\n詳解：有些水溶液（如食鹽水、醋、小蘇打水）容易導電，能讓發光二極體發亮。" },
-            { type: "TF", q: "酒精是一種水溶液，利用發光二極體測試，可以發現發光二極體會發亮，所以酒精具有導電性。", ans: false, explanation: "《答案》×\n詳解：酒精是一種水溶液，但酒精不易導電，所以利用發光二極體測試時，發光二極體不會發亮。" },
-            { type: "TF", q: "大氣層中，溫室氣體的變化與氣候變遷沒有關係。", ans: false, explanation: "《答案》×\n詳解：溫室氣體的變化與氣候變遷有關，當溫室氣體增加，地球表面的溫度會升高，造成氣候變遷。" },
-            { type: "TF", q: "小芳在地面天氣圖上發現「H」符號，表示這裡是圖中地勢最高、天氣最冷的地方。", ans: false, explanation: "《答案》×\n詳解：「H」符號在地面天氣圖上代表高氣壓中心的位置。" },
-            { type: "TF", q: "將電池和電線連接發光二極體，如果發光二極體會發亮，形成通路，則我們可以利用這個裝置連接不同的水溶液，測試水溶液的導電性。", ans: true, explanation: "《答案》○\n詳解：先測試發光二極體能正常發亮形成通路後，即可用來連接不同水溶液測試其導電性。" },
-            { type: "TF", q: "剛洗完手，手還潮溼時不可以碰觸插座，是因為自來水中溶解了其他物質，屬於一種容易導電的水溶液，可能會發生觸電危險。", ans: true, explanation: "《答案》○\n詳解：自來水中含有微量的礦物質等溶質，具有導電性，因此手溼碰觸插座容易導電而觸電。" },
-            { type: "TF", q: "在紅、藍色石蕊試紙上各滴一滴氨水，兩張試紙的顏色都呈現藍色，表示氨水是鹼性水溶液。", ans: true, explanation: "《答案》○\n詳解：能使紅色石蕊試紙變藍色，但不會使藍色石蕊試紙變色（仍呈藍色），是鹼性水溶液。" },
-            { type: "TF", q: "從冰箱裡拿出來的水果，放在桌上一段時間後，會看到水果表面有許多小水滴，這個現象和「露」的形成原因類似，都是因為空氣中的水蒸氣遇到較冷的物體，而在物體表面凝結成小水滴的緣故。", ans: true, explanation: "《答案》○\n詳解：兩種都是因為空氣中的水蒸氣遇到較冷的物體表面，而凝結成小水滴的現象。" },
-            { type: "TF", q: "包括臺灣在內，世界各地都出現氣溫上升、極端降雨、降雨過少等極端天氣變化的現象。", ans: true, explanation: "《答案》○\n詳解：受到全球暖化與氣候變遷影響，世界各地皆出現極端天氣變化。" },
-            { type: "TF", q: "將食鹽水、砂糖水和小蘇打水三種水溶液，分別滴在紅色石蕊試紙上，可以看到只有1張紅色石蕊試紙變色。", ans: true, explanation: "《答案》○\n詳解：食鹽水與砂糖水為中性（不變色），只有鹼性的小蘇打水會使紅色石蕊試紙變藍色。" },
-            { type: "TF", q: "雨和雪最主要的差別在於，從空中降落到地面時，雨是液態的水，而雪是固態的冰晶。", ans: true, explanation: "《答案》○\n詳解：雨落下到地面時是液態水，雪落下到地面時是固態冰晶。" },
-            { type: "TF", q: "有些植物具有顏色鮮豔的葉、花或果實，而且碰到酸鹼性水溶液時顏色會有規律變化，可以成為製作酸鹼指示劑的材料，例如蝶豆花。", ans: true, explanation: "《答案》○\n詳解：有些植物的葉、花或果實等部位富含花青素，可以作為自製酸鹼指示劑的材料。" },
-            { type: "TF", q: "物質溶解在水中後，就無法再將物質從水中分離出來。", ans: false, explanation: "《答案》×\n詳解：可以利用加熱、日晒或放在通風處使水分蒸發，將溶解在水中的食鹽或砂糖分離出來。" },
-            { type: "TF", q: "將水溶液中的水凝固後，可以使溶解在水中的物質分離出來。", ans: false, explanation: "《答案》×\n詳解：將水凝固成冰無法使溶解的物質分離出來，應透過「蒸發」水分的方式。" },
-            { type: "TF", q: "根據颱風強度表（輕度：17.2~32.6公尺/每秒、中度：32.7~50.9公尺/每秒、強烈：≥51.0公尺/每秒），可以知道當颱風的近中心最大風速是每秒52公尺時，就會是強烈颱風。", ans: true, explanation: "《答案》○\n詳解：近中心最大風速達每秒 51.0 公尺以上即為強烈颱風。" },
-            { type: "TF", q: "有些颱風來襲時，可以在衛星雲圖中看到颱風眼的位置，有些則沒有明顯的颱風眼。", ans: true, explanation: "《答案》○\n詳解：不是每個颱風都有明顯的颱風眼，強度較強的颱風較容易觀察到清晰的颱風眼。" },
-            { type: "TF", q: "每年夏、秋兩季，臺灣經常有颱風侵襲，但颱風通常都不是在臺灣附近形成的。", ans: true, explanation: "《答案》○\n詳解：颱風通常是在熱帶海洋上形成，再移動到臺灣附近。" },
-            { type: "TF", q: "小翔將醋和小蘇打水混合後，發現水溶液的酸鹼性沒有任何改變。", ans: false, explanation: "《答案》×\n詳解：醋是酸性水溶液，小蘇打水是鹼性水溶液，兩者互相混合後，酸鹼性會改變，根據混合的比例，有可能偏酸性、中性或鹼性。" },
-            { type: "TF", q: "蝶豆花瓣汁液的顏色會隨著水溶液酸鹼性的不同，呈現規律性的變化，可以作為檢驗水溶液酸鹼性的指示劑。", ans: true, explanation: "《答案》○\n詳解：蝶豆花瓣汁加入酸性水溶液呈紫色、中性維持藍色、鹼性呈綠色，可作為酸鹼指示劑。" },
-            { type: "TF", q: "雹是固態的冰粒，通常在對流旺盛的積雨雲中形成。", ans: true, explanation: "《答案》○\n詳解：雹通常在對流旺盛的積雨雲中形成，因為雲內空氣上下循環很快，會使降落的冰粒未完全融化就又被帶往高空，冰粒外圍的水會再次凝固，使冰粒越來越大而掉落地面，形成雹。" },
-            { type: "TF", q: "增加溫室氣體排放，可以減緩地球暖化的現象。", ans: false, explanation: "《答案》×\n詳解：減少溫室氣體排放，可以減緩地球暖化的現象。" },
-            { type: "TF", q: "環境溫度的改變，會使空氣中的水蒸氣產生各種形態變化，形成各種天氣現象。", ans: true, explanation: "《答案》○\n詳解：空氣中的水蒸氣隨環境溫度改變會形成雲、霧、雨、雪、露、霜等天氣現象。" },
-            { type: "TF", q: "在鹼性的小蘇打水中滴入食鹽水後，混合後的水溶液會變成中性。", ans: false, explanation: "《答案》×\n詳解：食鹽水為中性，因此鹼性的小蘇打水和中性的食鹽水混合後，混合水溶液呈現鹼性。" },
-            { type: "TF", q: "食鹽水是一種容易導電的水溶液，可以使發光二極體發亮，且放在通風處一段時間，會有白色物質產生。", ans: true, explanation: "《答案》○\n詳解：食鹽水容易導電，且水分蒸發後會留下白色的食鹽結晶。" },
-            { type: "TF", q: "當地球暖化，水蒸氣變得更容易蒸發，空氣的對流現象會變得明顯。", ans: true, explanation: "《答案》○\n詳解：地球暖化使水蒸氣更容易蒸發，空氣對流更旺盛，容易造成極端降雨。" },
-            { type: "TF", q: "食鹽和砂糖完全溶解在水中看不見以後，就無法用任何方法再將食鹽和砂糖取回。", ans: false, explanation: "《答案》×\n詳解：可以用晾晒或加熱等方式，讓水分蒸發，就能取回食鹽和砂糖。" },
-            { type: "TF", q: "甲和乙兩種水溶液混合後，將蝶豆花瓣汁滴入混合水溶液中，變成偏紫色，表示混合水溶液是酸性水溶液。", ans: true, explanation: "《答案》○\n詳解：蝶豆花瓣汁遇到酸性水溶液會變成偏紫色。" },
-            { type: "TF", q: "當空氣中的水蒸氣冷卻形成小水滴或冰晶時，如果飄浮在地面附近，就是霧；飄浮在空中，就是雲。", ans: true, explanation: "《答案》○\n詳解：雲和霧都是水蒸氣冷卻形成的小水滴或冰晶，飄浮在地面附近是霧，飄浮在空中是雲。" },
-            { type: "TF", q: "地面天氣圖中，等壓線是將氣壓數值相同的點連起來，通常形成一條條開放的直線。", ans: false, explanation: "《答案》×\n詳解：等壓線繪製完成後應為封閉曲線。" },
-            { type: "TF", q: "自備購物袋和使用環保餐具會增加碳足跡，無法幫助地球永續發展。", ans: false, explanation: "《答案》×\n詳解：自備購物袋和使用環保餐具是減少碳足跡的行動，可以幫助地球永續發展。" },
-            { type: "TF", q: "進行「水溶液的導電性」實驗，純水因為沒有其他物質溶解在其中，不會導電，因此適合用來作為實驗中的「對照組」。", ans: true, explanation: "《答案》○\n詳解：純水不含其他溶質，不會導電，以此作為對照組，可以觀察加入其他溶質（形成實驗組）後是否改變導電的性質。" },
-            { type: "TF", q: "近100多年來，空氣中二氧化碳濃度變高，全世界氣溫也持續上升，二氧化碳濃度會影響全世界的氣溫。", ans: true, explanation: "《答案》○\n詳解：二氧化碳是溫室氣體，濃度升高會使全球平均氣溫跟著上升。" },
-            { type: "TF", q: "將砂糖水連接到電路中，可以使發光二極體發亮，表示砂糖水是中性水溶液。", ans: false, explanation: "《答案》×\n詳解：砂糖水不易導電，無法使發光二極體發亮。" },
-            { type: "TF", q: "如果想要測試水溶液的導電性，下圖的連接方式是正確的。（是非題第 42 題）", svg: SVGS.wrongLedBeaker, ans: false, explanation: "《答案》×\n詳解：發光二極體的長腳端要接在由電池正極出來的電線上，短腳端要接在由電池負極出來的電線上，且電池盒須通電。" },
-            { type: "TF", q: "如果衛星雲圖上某地區被白色的雲層籠罩，表示當地的天氣狀況晴朗炎熱。", ans: false, explanation: "《答案》×\n詳解：衛星雲圖上被白色雲層籠罩的區域，代表該區域上空有雲，天氣狀況較有可能是陰天或下雨。" },
-            { type: "TF", q: "氣象預報「週三之後，隨著鋒面往南移動，臺灣地區的降雨將會逐漸趨緩」，報告中提到的「鋒面」是指冷、暖氣團互相接觸影響的地方。", ans: true, explanation: "《答案》○\n詳解：鋒面是指冷、暖氣團交會時，暖空氣中的水蒸氣遇到冷空氣凝結成小水滴，沿著交界面形成的一條雲帶。" },
-            { type: "TF", q: "大氣中能夠吸收熱能的氣體，例如二氧化碳、水蒸氣和甲烷等，稱為溫室氣體。", ans: true, explanation: "《答案》○\n詳解：大氣中能夠吸收熱能的氣體，例如二氧化碳、水蒸氣、甲烷、氧化亞氮和氟氯碳化物等，稱為溫室氣體，能產生溫室效應。" },
-            { type: "TF", q: "氣候變遷可能會造成一些問題，例如極端降雨使水庫淤積大量土石。", ans: true, explanation: "《答案》○\n詳解：極端降雨容易沖刷山坡土石，造成水庫大量淤積。" },
-            { type: "TF", q: "生產食物的過程會用到許多水資源，因此避免浪費食物可以減少水足跡。", ans: true, explanation: "《答案》○\n詳解：避免浪費食物可以減少食物生產過程所消耗的水足跡。" },
-            { type: "TF", q: "天空中的雲是風把水蒸氣吹聚在一起所形成的現象。", ans: false, explanation: "《答案》×\n詳解：天空中的雲是水蒸氣在上升的過程中，附著在微小顆粒上，再凝結成細小的水滴或直接變成冰晶，飄浮在空中的現象。" },
-            { type: "TF", q: "暖氣團減弱、冷氣團增強的冬季是滯留鋒容易出現的季節。", ans: false, explanation: "《答案》×\n詳解：滯留鋒容易出現在每年五、六月，暖氣團和冷氣團勢均力敵的時候。" },
-            { type: "TF", q: "水可以溶解許多物質，但只能溶解固體。", ans: false, explanation: "《答案》×\n詳解：水也可以溶解液體和氣體。" },
-            { type: "TF", q: "觀察完水溶液的導電性後，應切換開關形成斷路，以免發光二極體燒壞。", ans: true, explanation: "《答案》○\n詳解：觀察完應切換開關形成斷路，避免發光二極體損壞。" },
-            { type: "TF", q: "有些水溶液具有導電性，不易使發光二極體發亮；有些水溶液則不具有導電性，容易使發光二極體發亮。", ans: false, explanation: "《答案》×\n詳解：具有導電性的水溶液「容易」使發光二極體發亮；不具導電性的水溶液則「不易」使發光二極體發亮。" },
-            { type: "TF", q: "檢驗小蘇打水的酸鹼性時，藍色石蕊試紙會變成紅色，紅色石蕊試紙會變成藍色。", ans: false, explanation: "《答案》×\n詳解：小蘇打水是鹼性水溶液，滴在藍色石蕊試紙上不會變色，滴在紅色石蕊試紙上會變藍色。" },
-            { type: "TF", q: "食鹽顆粒不易導電，但食鹽水容易導電。", ans: true, explanation: "《答案》○\n詳解：食鹽顆粒本身不易導電，但完全溶解於水中，變成食鹽水後容易導電。" },
-            { type: "TF", q: "測試水溶液導電性的實驗中，醋、食鹽水、砂糖水等水溶液，都容易讓發光二極體發亮。", ans: false, explanation: "《答案》×\n詳解：醋、食鹽水等水溶液都容易導電，使發光二極體發亮；砂糖水則不容易導電。" },
+            // ---------------- 一、期末考 A 卷：是非題 (1~10) ----------------
+            { type: "TF", q: "所有的動物都是利用肌肉、骨骼和關節的互相配合來運動。", ans: false, explanation: "《答案》×\n詳解：並非所有動物都有骨骼和關節，例如蚯蚓、蝸牛、章魚等無脊椎動物是利用身體肌肉的收縮與舒張來運動。" },
+            { type: "TF", q: "可以利用動物的外形特徵和身體構造來將動物分類。", ans: true, explanation: "《答案》○\n詳解：根據動物的外形特徵（如腳的數量、有沒有翅膀）或身體構造（如是否有骨骼、呼吸器官）都可以進行二分法分類。" },
+            { type: "TF", q: "所有動物的主要呼吸器官都是肺，會在肺進行氣體交換。", ans: false, explanation: "《答案》×\n詳解：不同動物有不同的主要呼吸器官，例如魚類用鰓、昆蟲（如蝗蟲）用氣管、哺乳類與鳥類等用肺進行氣體交換。" },
+            { type: "TF", q: "模仿生物的構造與行為，研發可以幫助我們的工具或產品，這就是「仿生」。", ans: true, explanation: "《答案》○\n詳解：模仿生物的構造與行為來進行創作或發明（如模仿鳥翅膀發明飛機、模仿章魚吸盤發明吸盤），稱為「仿生」。" },
+            { type: "TF", q: "馬和鴿子可以利用「是不是兩隻腳」這個分類標準，分成同一類。", ans: false, explanation: "《答案》×\n詳解：馬有四隻腳，鴿子有兩隻腳，用「是不是兩隻腳」會將牠們分成「不同類」。" },
+            { type: "TF", q: "指北針指針也是磁鐵，將磁鐵靠近指北針時，指針會相吸或相斥。", ans: true, explanation: "《答案》○\n詳解：指北針的指針本身就是小磁鐵，具有 N 極與 S 極，因此靠近磁鐵時會產生同極相斥、異極相吸的現象。" },
+            { type: "TF", q: "固定電池連接方向，電線沿著南、北方向，將指北針由上方移到下方，通電後，指北針指針的偏轉方向會相反。", ans: true, explanation: "《答案》○\n詳解：當電流方向不變時，電線在指北針上方與在指北針下方，所造成的指針偏轉方向會剛好相反。" },
+            { type: "TF", q: "電動玩具車中的馬達轉動時，會不斷改變線圈的電流大小，讓馬達持續轉動，使玩具車移動。", ans: false, explanation: "《答案》×\n詳解：馬達是利用「不斷改變線圈中的電流方向」，使電磁鐵的磁極不斷改變，與周圍磁鐵持續產生相吸與相斥而持續轉動。" },
+            { type: "TF", q: "增加電磁鐵的線圈圈數，通電後會發現電磁鐵的磁力變大。", ans: true, explanation: "《答案》○\n詳解：在電池串聯數量相同等條件不變下，增加線圈纏繞圈數會讓電磁鐵的磁力增強。" },
+            { type: "TF", q: "改變電流方向時，電磁鐵的磁極位置也不會改變。", ans: false, explanation: "《答案》×\n詳解：改變電池正、負極連接方向（即改變電流方向）時，電磁鐵兩端的 N、S 磁極位置會對調。" },
 
-            // ---------------- 二、選擇題 (單題 1~55) ----------------
-            { type: "MC", q: "秋季某一個天氣晴朗的早晨，國斌起床後，看到院子裡盆栽的葉片上有許多小水滴。這些小水滴可能是下列哪一種現象造成的？", options: ["雪", "露", "霜", "冰"], ans: 1, explanation: "《答案》② 露\n詳解：地面附近的水蒸氣附著在較冷的葉片表面，凝結成小水珠，稱為露。" },
-            { type: "MC", q: "小妍想要購買蘋果來做蘋果派，下列哪一種行為無法有效減少碳足跡？", options: ["自備購物袋選購蘋果", "購買美國進口的蘋果", "購買在地出產的蘋果", "吃不完的蘋果派用環保保鮮盒密封放冰箱冷藏，不直接丟棄"], ans: 1, explanation: "《答案》② 購買美國進口的蘋果\n詳解：購買國外進口的蘋果需要長途運輸，會產生較多的碳足跡。" },
-            { type: "MC", q: "下列哪一組物品連接在電路中，都可以讓電路中的發光二極體發亮？", options: ["橡皮擦、小蘇打水", "竹筷、醋", "硬幣、食鹽水", "迴紋針、橡皮筋"], ans: 2, explanation: "《答案》③ 硬幣、食鹽水\n詳解：橡皮擦、竹筷、橡皮筋等屬於「電的不良導體」，將使電路形成「斷路」，發光二極體不會發亮。" },
-            { type: "MC", q: "有一杯水溶液滴入蝶豆花瓣汁後，變成偏綠色，下列哪一杯水溶液的酸鹼性與它相同？", options: ["汽水", "醋", "小蘇打水", "砂糖水"], ans: 2, explanation: "《答案》③ 小蘇打水\n詳解：水溶液滴入蝶豆花瓣汁變成偏綠色，表示該水溶液是鹼性水溶液。小蘇打水是鹼性水溶液，汽水、醋是酸性水溶液，砂糖水是中性水溶液。" },
-            { type: "MC", q: "當購買下列哪一項食物時，所產生碳足跡最大？", options: ["美國出產的櫻桃", "高雄出產的芭樂", "雲林出產的柳橙", "臺南出產的絲瓜"], ans: 0, explanation: "《答案》① 美國出產的櫻桃\n詳解：跨國進口的農產品運輸距離最遠，產生的碳足跡最大。" },
-            { type: "MC", q: "下列關於酸性水溶液的敘述，哪一項是正確的？", options: ["酸性水溶液會使藍色石蕊試紙變紫色", "酸性水溶液加入蝶豆花瓣汁，水溶液會變成綠色", "酸性水溶液不會使紅色石蕊試紙變色", "加水後不會變色的水溶液，就是酸性水溶液"], ans: 2, explanation: "《答案》③ 酸性水溶液不會使紅色石蕊試紙變色\n詳解：①酸性水溶液會使藍色石蕊試紙變紅色；②酸性水溶液加入蝶豆花瓣汁，水溶液會變成紫色；④加水後只會將水溶液稀釋，無法用來判斷水溶液的酸鹼性。" },
-            { type: "MC", q: "測試水溶液的導電性時，發光二極體的短腳端應如何連接？", options: ["與電池正極連接", "與電池負極連接", "與電池的正極或負極連接", "與發光二極體的長腳端連接"], ans: 1, explanation: "《答案》② 與電池負極連接\n詳解：發光二極體的長腳端接正極，短腳端接負極。" },
-            { type: "MC", q: "下列關於「颱風眼」的敘述，何者不正確？", options: ["颱風眼位於颱風的中心", "颱風眼區域通常無雲", "颱風眼通過區域大都呈現狂風驟雨的天氣狀況", "不是每個颱風都有明顯的颱風眼"], ans: 2, explanation: "《答案》③ 颱風眼通過區域大都呈現狂風驟雨的天氣狀況\n詳解：颱風眼中心經過的地區，大都是無風無雨的天氣狀況。" },
-            { type: "MC", q: "下列哪一種水溶液可以使紅色石蕊試紙變藍色？", options: ["檸檬水", "砂糖水", "小蘇打水", "醋"], ans: 2, explanation: "《答案》③ 小蘇打水\n詳解：小蘇打水為鹼性水溶液，會使紅色石蕊試紙變藍色，但不會使藍色石蕊試紙變色。" },
-            { type: "MC", q: "請問下面這張衛星雲圖中，哪一個區域有颱風？（選擇題第 10 題）", svg: SVGS.typhoonSatellite, options: ["甲", "乙", "丙", "丁"], ans: 3, explanation: "《答案》④ 丁\n詳解：衛星雲圖中螺旋狀的雲團（丁），就是颱風大致涵蓋的範圍。" },
-            { type: "MC", q: "「中央氣象署預報員表示週三之前臺灣都受到梅雨鋒面影響，會有局部的大雨或豪雨發生。」從上文中，我們可以得知當時最有可能是哪一個月分？", options: ["1月", "5月", "9月", "12月"], ans: 1, explanation: "《答案》② 5月\n詳解：每年 5、6 月是臺灣的梅雨季，容易受到滯留鋒（梅雨鋒面）影響。" },
-            { type: "MC", q: "小翔想從食鹽水中分離出食鹽，下列哪一種方法較為適合？", options: ["將食鹽水放到冷凍庫凝固", "將食鹽水加熱，使水分蒸發", "加更多水到食鹽水中", "加砂糖到食鹽水中溶解"], ans: 1, explanation: "《答案》② 將食鹽水加熱，使水分蒸發\n詳解：將食鹽水加熱使水分蒸發後，就能取回食鹽結晶。" },
-            { type: "MC", q: "寒假時小智和家人到合歡山旅行，小智在山上不可能觀察到下列哪一個現象？", options: ["夜晚氣溫降低時，葉片邊緣結了霜", "天空飄下白白的雪花", "日出時，看到壯觀的雲海", "沒有雲的天空，降下傾盆大雨"], ans: 3, explanation: "《答案》④ 沒有雲的天空，降下傾盆大雨\n詳解：雨是由雲中的小水滴或冰晶聚集變大、變重，以液態的形式降落地面形成的，所以沒有雲不可能下雨。" },
-            { type: "MC", q: "將酸性和鹼性水溶液以適當比例加在一起，混合後會變成中性水溶液。利用這樣的原理，在小蘇打水中滴入下列哪一種水溶液，最可能使混合後的水溶液變成中性？", options: ["食鹽水", "砂糖水", "醋", "石灰水"], ans: 2, explanation: "《答案》③ 醋\n詳解：在鹼性的小蘇打水中滴入酸性的醋，最可能使混合後的水溶液形成中性水溶液。" },
-            { type: "MC", q: "家凱對於大氣中雲層分布的變化情形很有興趣，他應該去觀察下列哪一種氣象圖表？", options: ["降雨機率表", "各地一週天氣預報", "連續幾天的地面天氣圖", "連續幾天的衛星雲圖"], ans: 3, explanation: "《答案》④ 連續幾天的衛星雲圖\n詳解：衛星雲圖能觀察大氣中雲層的分布與變化情形。" },
-            { type: "MC", q: "下列哪一項是將水溶液中的物質分離出來的例子？", options: ["透過熬煮甘蔗汁，製作紅糖", "將砂糖倒入水中，製作砂糖水", "將水倒入太鹹的湯", "將水放置冷凍庫，製作冰塊"], ans: 0, explanation: "《答案》① 透過熬煮甘蔗汁，製作紅糖\n詳解：熬煮甘蔗汁是利用加熱讓水分蒸發，將溶解在水中的糖分離出來。" },
-            { type: "MC", q: "下列哪一個不是酸性水溶液和鹼性水溶液互相作用後變成中性水溶液的生活應用？", options: ["胃酸過多時吃胃藥", "用酸性清潔劑清洗熱水瓶內的水垢", "在冰淇淋上淋草莓果醬", "在酸化的土壤上撒石灰粉"], ans: 2, explanation: "《答案》③ 在冰淇淋上淋草莓果醬\n詳解：「在冰淇淋上淋草莓果醬」只有增加口感，並未產生酸和鹼作用，改變冰淇淋原來的酸鹼性質。" },
-            { type: "MC", q: "下列哪一項人類的行為較不會產生二氧化碳？", options: ["利用化石燃料發電", "用飛機進口國外水果", "使用天然氣熱水器", "出門多步行或騎腳踏車"], ans: 3, explanation: "《答案》④ 出門多步行或騎腳踏車\n詳解：出門多步行或騎腳踏車能減少消耗化石燃料，較不會產生二氧化碳。" },
-            { type: "MC", q: "如果將砂糖水放在通風的地方，經過一段時間後，發現沒有水了，只剩下砂糖顆粒，這是什麼現象造成的？", options: ["凝結", "融化", "凝固", "蒸發"], ans: 3, explanation: "《答案》④ 蒸發\n詳解：砂糖水中分離出砂糖，是因為水分「蒸發」而造成的。" },
-            { type: "MC", q: "把中性水溶液分別滴在紅色及藍色石蕊試紙上，會有什麼改變？", options: ["只有紅色石蕊試紙會變色", "只有藍色石蕊試紙會變色", "兩種試紙都不會變色", "兩種試紙都會變色"], ans: 2, explanation: "《答案》③ 兩種試紙都不會變色\n詳解：中性水溶液不會使紅色或藍色石蕊試紙變色。" },
-            { type: "MC", q: "當雲中的冰晶在降落的過程中融化了，落到地面時稱為什麼？", options: ["霧", "雨", "露", "雪"], ans: 1, explanation: "《答案》② 雨\n詳解：雲中的冰晶在降落過程融化成水滴，落到地面時稱為雨。" },
-            { type: "MC", q: "小榮將砂糖水、小蘇打水、檸檬水和醋等水溶液分別滴在藍色石蕊試紙上，實驗後，有幾張藍色石蕊試紙的顏色會改變？", options: ["1張", "2張", "3張", "4張"], ans: 1, explanation: "《答案》② 2張\n詳解：會使藍色石蕊試紙變色的水溶液為酸性的檸檬水和醋。" },
-            { type: "MC", q: "已知有砂糖水、食鹽水、小蘇打水和醋四種水溶液，根據下表：\n• A：紅色試紙【不變色】、藍色試紙【變紅色】、容易導電\n• B：紅色試紙【變藍色】、藍色試紙【不變色】、容易導電\n• C：紅色試紙【不變色】、藍色試紙【不變色】、不易導電\n• D：紅色試紙【不變色】、藍色試紙【不變色】、容易導電\n下列哪一項敘述是正確的？", options: ["A是小蘇打水", "B是食鹽水", "C是砂糖水", "D是醋"], ans: 2, explanation: "《答案》③ C是砂糖水\n詳解：根據測試結果，A是醋、B是小蘇打水、C是砂糖水、D是食鹽水。" },
-            { type: "MC", q: "雲和霧最主要的差別在於下列哪一項？", options: ["雲是液態，霧是固態", "雲飄浮在空中，霧飄浮在地面附近", "雲的形成溫度在0℃以上，霧的形成溫度低於0℃", "雲是白色的，霧是透明無色的"], ans: 1, explanation: "《答案》② 雲飄浮在空中，霧飄浮在地面附近\n詳解：雲和霧的形成都是空中的水蒸氣冷卻形成小水滴或冰晶，飄浮在空中就是雲，飄浮在地面附近就是霧。" },
-            { type: "MC", q: "在鋼杯中倒入冰塊、水和食鹽之後，用筷子攪拌均勻，不久之後杯壁外側出現白色固體物質。這種情形類似大自然中的哪一種天氣現象？", options: ["下雨", "結霜", "降雪", "起霧"], ans: 1, explanation: "《答案》② 結霜\n詳解：杯壁溫度降至 0℃ 以下，使空氣中的水蒸氣直接變成白色冰晶，類似大自然的結霜。" },
-            { type: "MC", q: "用石蕊試紙檢測水溶液的酸鹼性時，小廷用同一支滴管先吸取醋，再吸取小蘇打水進行測試。小廷發現他的小蘇打水試紙顏色變化與其他組不同，造成這個現象最可能的原因是什麼？", options: ["滴管因吸取兩種水溶液而損壞", "殘留的醋改變小蘇打水的酸鹼性", "滴管只能用來吸取酸性水溶液", "醋具有腐蝕性，會讓滴管使用壽命縮短"], ans: 1, explanation: "《答案》② 殘留的醋改變小蘇打水的酸鹼性\n詳解：用同一支滴管先吸取醋(酸性)再吸取小蘇打水(鹼性)，滴管內或滴頭殘留的醋會混入小蘇打水，讓小蘇打水的酸鹼性被改變，影響實驗結果。" },
-            { type: "MC", q: "小芳將食鹽溶解在30克重的水中，請問食鹽水的重量有可能是多少克重？", options: ["25克重", "35克重", "10克重", "20克重"], ans: 1, explanation: "《答案》② 35克重\n詳解：食鹽溶解在水中，會使水溶液的重量增加，因此食鹽水的重量應會大於30克重。" },
-            { type: "MC", q: "下列關於氣候的敘述，哪一項是正確的？", options: ["是短時間內的大氣變化情形", "是長時間的天氣現象平均和趨勢", "每天都能看到明顯的氣候差異", "近百年氣候穩定，沒有太大的變化"], ans: 1, explanation: "《答案》② 是長時間的天氣現象平均和趨勢\n詳解：天氣是短時間內的大氣變化情形，氣候是長時間的天氣現象平均和趨勢，所以每天只能看到明顯的天氣差異，無法看到明顯的氣候差異；近百年全世界氣溫不斷上升，造成全球暖化。" },
-            { type: "MC", q: "下列哪一項訊息是我們無法從颱風行進路線圖上得知的？", options: ["颱風帶來的雨量", "颱風的行進路線", "颱風的強度變化", "颱風從生成到消散的過程"], ans: 0, explanation: "《答案》① 颱風帶來的雨量\n詳解：颱風行進路線圖無法直接看出各地的累積降雨量。" },
-            { type: "MC", q: "發光二極體的長腳端和短腳端分別要接在由電池哪一極出來的電線上，才能正確連接電路？", options: ["都是正極", "都是負極", "負極；正極", "正極；負極"], ans: 3, explanation: "《答案》④ 正極；負極\n詳解：發光二極體的長腳端要接正極、短腳端要接負極。" },
-            { type: "MC", q: "我們所觀測的天氣現象變化和下列哪一項的關係最為密切？", options: ["二氧化碳", "氧氣", "大氣中的水", "空氣汙染"], ans: 2, explanation: "《答案》③ 大氣中的水\n詳解：雲、霧、露、霜、雨、雪等天氣現象都與大氣中的水形態變化密切相關。" },
-            { type: "MC", q: "碳足跡計算的「溫室氣體」排放量總和中，可能包含下列哪一種氣體？", options: ["氧氣", "氮氣", "氫氣", "二氧化碳"], ans: 3, explanation: "《答案》④ 二氧化碳\n詳解：二氧化碳是主要的溫室氣體。" },
-            { type: "MC", q: "下列哪一種不屬於水溶液？", options: ["砂糖水", "汽水", "食鹽水", "洗衣粉"], ans: 3, explanation: "《答案》④ 洗衣粉\n詳解：洗衣粉尚未溶解於水中，不屬於水溶液。" },
-            { type: "MC", q: "當空氣中的水蒸氣，遇冷變成液態水的現象稱為什麼？", options: ["結晶", "凝固", "蒸發", "凝結"], ans: 3, explanation: "《答案》④ 凝結\n詳解：空氣中的水蒸氣，遇冷變成液態水的現象，稱為凝結；凝固是指液態水遇冷變成固態冰的現象。" },
-            { type: "MC", q: "氣象預報報導：「隨著颱風外圍雲系籠罩臺灣，各地今起有雨，可望增加水庫蓄水量，紓解中南部連日來的旱象。」由上述氣象預報說明判斷，該預報發布日期最有可能在下列哪一個時候？", options: ["農曆春節", "耶誕節", "清明節", "中秋節"], ans: 3, explanation: "《答案》④ 中秋節\n詳解：夏、秋兩季常有颱風侵襲臺灣，中秋節屬於秋季。" },
-            { type: "MC", q: "在兩杯20℃、100毫升的水中加入不同平匙數的砂糖，攪拌後使其完全溶解，比較平匙數較多和較少的砂糖水溶液，兩杯重量有什麼不同？", options: ["平匙數多的砂糖水溶液比較重", "平匙數少的砂糖水溶液比較重", "兩杯砂糖水溶液都一樣重", "無法比較兩杯砂糖水溶液的重量"], ans: 0, explanation: "《答案》① 平匙數多的砂糖水溶液比較重\n詳解：水溶液的重量＝溶質量＋水量，當水量固定時，溶質量越多，水溶液的重量越重。" },
-            { type: "MC", q: "如下圖，小萱將電池、電線與發光二極體(LED)連接，準備在測量水溶液的導電性之前，先測試發光二極體會不會發亮。下列哪一項敘述是不正確的？", svg: SVGS.ledConnectCompare, options: ["若發光二極體會亮，代表裝置能形成通路", "若發光二極體不會亮，則可能是因為電池沒電了", "發光二極體沒有方向性，因此將電池的正、負極反過來連接，依然會發亮", "測試水溶液的導電性時，若發光二極體會亮，則代表容易導電"], ans: 2, explanation: "《答案》③ 發光二極體沒有方向性，因此將電池的正、負極反過來連接，依然會發亮\n詳解：發光二極體(LED)具有方向性，必須以正確方向連接，將長腳端接正極、短腳端接負極，電路才會形成通路並發亮。" },
-            { type: "MC", q: "下列關於雲和霧的敘述，哪一項是正確的？", options: ["雲飄浮在地面附近", "霧飄浮在空中", "雲是水蒸發成水蒸氣上升到空中，因溫度降低而形成", "霧是水蒸氣附著在物體表面，直接變成的冰晶"], ans: 2, explanation: "《答案》③ 雲是水蒸發成水蒸氣上升到空中，因溫度降低而形成\n詳解：雲飄浮在空中，霧飄浮在地面附近。" },
-            { type: "MC", q: "雲中的冰晶聚集變大，越來越重，如果冰晶在落下的過程中沒有融化，直接掉落地面，會形成下列哪一種天氣現象？", options: ["霜", "露", "雪", "雨"], ans: 2, explanation: "《答案》③ 雪\n詳解：雲中冰晶落下時沒有融化，直接落到地面稱為雪。" },
-            { type: "MC", q: "將砂糖溶解在裝有水的燒杯中，製作成砂糖水，下列哪一項屬於溶質？", options: ["砂糖", "燒杯", "水", "砂糖水"], ans: 0, explanation: "《答案》① 砂糖\n詳解：在水溶液中，被溶解的物質（砂糖）稱為溶質，水稱為溶劑。" },
-            { type: "MC", q: "進行「水溶液的導電性」實驗時，為什麼觀察完水溶液應切換開關形成斷路？", options: ["避免水溶液的酸鹼性改變", "避免水溶液中的水蒸發", "避免水溶液的導電性改變", "避免發光二極體燒壞"], ans: 3, explanation: "《答案》④ 避免發光二極體燒壞\n詳解：觀察完畢後切換開關形成斷路，可避免發光二極體燒壞。" },
-            { type: "MC", q: "想要準確測試水溶液會不會導電，應使用下列哪一種水來製作成水溶液？", options: ["自來水", "純水", "海水", "礦泉水"], ans: 1, explanation: "《答案》② 純水\n詳解：純水中沒有其他物質溶解，不會導電，使用純水製作成水溶液，較不會影響實驗結果。" },
-            { type: "MC", q: "下列哪一種氣體不是溫室氣體？", options: ["氮氣", "二氧化碳", "水蒸氣", "甲烷"], ans: 0, explanation: "《答案》① 氮氣\n詳解：大氣中能夠吸收熱能的氣體，例如二氧化碳、水蒸氣、甲烷、氧化亞氮和氟氯碳化物等，稱為溫室氣體。" },
-            { type: "MC", q: "下列關於霧的敘述，哪一項是不正確的？", options: ["飄浮在地面附近", "是水蒸氣遇冷形成", "飄浮在高空", "屬於水循環的一部分"], ans: 2, explanation: "《答案》③ 飄浮在高空\n詳解：霧飄浮在地面附近，飄浮在高空的是雲。" },
-            { type: "MC", q: "下列哪一種天氣現象最有可能發展成颱風？", options: ["熱帶性低氣壓", "暖鋒", "冷鋒", "寒帶性高氣壓"], ans: 0, explanation: "《答案》① 熱帶性低氣壓\n詳解：熱帶海洋上的熱帶性低氣壓持續發展增強後，可能形成颱風。" },
-            { type: "MC", q: "下列哪一項可以用來衡量直接與間接的水資源使用量呢？", options: ["水價值", "水用量", "回收水", "水足跡"], ans: 3, explanation: "《答案》④ 水足跡\n詳解：水足跡可用來衡量直接與間接消耗的水資源總量。" },
-            { type: "MC", q: "下列有關水溶液導電性的敘述，哪一項是不正確的？", options: ["食鹽無法導電，但食鹽水可以導電", "純水無法導電，但將砂糖完全溶解在純水中後成為砂糖水就可以導電", "自來水中有溶解其他物質，容易導電，所以手潮溼時不可以觸碰插座以免觸電", "純水無法導電，所以適合用來製作其他水溶液"], ans: 1, explanation: "《答案》② 純水無法導電，但將砂糖完全溶解在純水中後成為砂糖水就可以導電\n詳解：砂糖水無法使電路中的發光二極體發亮，所以砂糖水無法導電。" },
-            { type: "MC", q: "利用下列哪一個方法，無法分離出溶解在水中的物質？", options: ["放在通風的地方一段時間", "放在陽光底下曝晒一段時間", "持續在水溶液中加水", "利用瓦斯爐熬煮加熱"], ans: 2, explanation: "《答案》③ 持續在水溶液中加水\n詳解：持續加水只會稀釋水溶液，無法將溶解的物質分離出來。" },
-            { type: "MC", q: "下列關於溫室氣體與溫室效應的敘述，哪一項是不正確的？", options: ["溫室氣體是指可以吸收電能的氣體", "溫室氣體可以使部分能量停留在大氣層內", "大氣層中的溫室氣體增加，地球表面溫度也會升高", "水蒸氣是溫室氣體"], ans: 0, explanation: "《答案》① 溫室氣體是指可以吸收電能的氣體\n詳解：①溫室氣體是指可以吸收熱能的氣體。" },
-            { type: "MC", q: "下列有關颱風的敘述，哪一項是不正確的？", options: ["衛星雲圖中螺旋狀的雲團，就是颱風大致涵蓋的範圍", "颱風的路徑及強度是無法預測的", "颱風通常生成於熱帶海洋上", "為了掌握颱風動態，我們須注意中央氣象署發布的颱風資訊"], ans: 1, explanation: "《答案》② 颱風的路徑及強度是無法預測的\n詳解：氣象署可透過氣象觀測與衛星雲圖等資料預測颱風的路徑及強度變化。" },
-            { type: "MC", q: "下圖中，「甲」地的氣壓數值可能是下列何者？（選擇題第 51 題）", svg: SVGS.isobar1025, options: ["1028", "1020", "1033", "1025"], ans: 3, explanation: "《答案》④ 1025\n詳解：甲地位在 1025 百帕的氣壓線上，因此氣壓是 1025 百帕。" },
-            { type: "MC", q: "進行「水溶液的導電性」實驗時，下列哪一項敘述是不正確的？", options: ["觀察完應切換開關形成斷路", "測試完一種水溶液後，不須沖洗電線，可直接測試下一種水溶液", "放入水溶液中的電線兩端不可以互相接觸", "測試水溶液的導電性前，須先測試發光二極體會不會發亮"], ans: 1, explanation: "《答案》② 測試完一種水溶液後，不須沖洗電線，可直接測試下一種水溶液\n詳解：測試完一種水溶液後，應於斷路時，以清水沖洗電線接觸水溶液的部分並擦乾，以免影響實驗結果。" },
-            { type: "MC", q: "觀察「全球平均氣溫與空氣中二氧化碳濃度圖表」，下列哪一項敘述是不正確的？", options: ["二氧化碳濃度有逐漸升高的趨勢", "全球平均氣溫有逐漸升高的趨勢", "二氧化碳濃度與全球平均氣溫無關", "二氧化碳濃度升高，全球平均氣溫也跟著升高"], ans: 2, explanation: "《答案》③ 二氧化碳濃度與全球平均氣溫無關\n詳解：當空氣中二氧化碳濃度升高，全球平均氣溫也跟著升高，兩者密切相關。" },
-            { type: "MC", q: "小晴看到一款紅色眼藥水標示含有純水、氯化鈉和維生素B12成分。下列關於這瓶眼藥水的敘述，哪一項是正確的？", options: ["純水屬於溶劑", "眼藥水含有多種成分，因此不屬於水溶液", "眼藥水呈現紅色，因此不屬於混合物", "若要將眼藥水中的物質分離出來，可以再加入更多純水"], ans: 0, explanation: "《答案》① 純水屬於溶劑\n詳解：眼藥水是生活中常見的水溶液，通常有鹽類、維生素等成分溶解在水中，屬於混合物。而水溶液中「被溶解的物質」稱為溶質，「水」稱為溶劑。題目說明這瓶眼藥水的成分包含純水、氯化鈉和維生素B12，因此可判斷純水屬於溶劑。" },
-            { type: "MC", q: "小晴想連接發光二極體到電路中，他應該如何正確連接電路，才能使發光二極體發亮？", options: ["發光二極體的長腳端接在由電池正極出來的電線上，短腳端接在由電池負極出來的電線上", "發光二極體的短腳端接在由電池正極出來的電線上，長腳端接在由電池負極出來的電線上", "發光二極體的短腳端與長腳端互相連接", "電池正極和負極互相連接"], ans: 0, explanation: "《答案》① 發光二極體的長腳端接在由電池正極出來的電線上，短腳端接在由電池負極出來的電線上。" },
+            // ---------------- 二、期末考 A 卷：選擇題 (1~10) ----------------
+            { type: "MC", q: "下列哪一種動物體內不具有骨骼和關節的構造？", options: ["蛇", "蛙", "蚯蚓", "鴿子"], ans: 2, explanation: "《答案》③ 蚯蚓\n詳解：蛇、蛙、鴿子都是脊椎動物，體內有骨骼和關節；蚯蚓體內沒有骨骼和關節。" },
+            { type: "MC", q: "人體的組成中，由最小單位到個體的順序，下列何者正確？", options: ["細胞→器官系統→組織→個體", "組織→細胞→器官系統→個體", "細胞→器官系統→組織→器官→個體", "細胞→組織→器官→器官系統→個體"], ans: 3, explanation: "《答案》④ 細胞→組織→器官→器官系統→個體\n詳解：人體的組成層次由小到大依序為：細胞 → 組織 → 器官 → 器官系統 → 個體。" },
+            { type: "MC", q: "下列哪一種動物的主要呼吸器官與人類相同呢？", options: ["蝦", "狗", "鯉魚", "蝗蟲"], ans: 1, explanation: "《答案》② 狗\n詳解：人類與狗都是哺乳類，主要呼吸器官都是肺；蝦與鯉魚用鰓呼吸，蝗蟲用氣管呼吸。" },
+            { type: "MC", q: "下列關於鳥類運動的敘述，哪一項是正確的？", options: ["依靠只有肌肉構成的翅膀飛翔", "主要是用腳在陸地上行走", "主要是用翅膀在水中游水", "肌肉、骨骼和關節互相配合，展開翅膀飛翔"], ans: 3, explanation: "《答案》④ 肌肉、骨骼和關節互相配合，展開翅膀飛翔\n詳解：鳥類翅膀內有骨骼、關節與發達的肌肉互相配合，才能展開翅膀在空中飛翔。" },
+            { type: "MC", q: "人類有些創造與發明會透過動物獲得靈感，吸盤的發明可能源自下列哪一種動物呢？", options: ["變色龍", "章魚", "蝸牛", "蛙"], ans: 1, explanation: "《答案》② 章魚\n詳解：章魚腕足上的吸盤能牢牢吸附岩石，人類模仿其構造發明了生活用的吸盤。" },
+            { type: "MC", q: "下列有關地磁的敘述，哪一項是正確的？", options: ["地磁 S 極可以使指北針指針箭頭指向北方", "地磁 N 極位於地球北方附近", "地磁的磁力大小和磁極方向會因季節不同而改變", "地磁的極磁方向會隨著每天日出、日落而顛倒變化"], ans: 0, explanation: "《答案》① 地磁 S 極可以使指北針指針箭頭指向北方\n詳解：地磁 S 極靠近地球北方，因此會吸引指北針箭頭（N 極）指向北方。" },
+            { type: "MC", q: "若磁鐵上並未標示 N、S 極，可以使用下列哪一種方法來辨別？", options: ["將磁鐵靠近鐵製品", "以通電的電線靠近磁鐵", "將磁鐵靠近指北針指針箭尾", "將磁鐵靠近鋁棒"], ans: 2, explanation: "《答案》③ 將磁鐵靠近指北針指針箭尾\n詳解：指北針指針箭頭是 N 極、箭尾是 S 極，利用磁鐵與指北針「同極相斥、異極相吸」的性質即可辨別磁極。" },
+            { type: "MC", q: "如果想改變電磁鐵的磁力大小，可以怎麼做呢？", options: ["改變連接電池的電線長度", "改變電流方向", "改變漆包線的顏色", "改變電池串聯的數量"], ans: 3, explanation: "《答案》④ 改變電池串聯的數量\n詳解：改變電池串聯數量或改變線圈纏繞圈數，都可以改變電磁鐵的磁力大小；改變電流方向只會改變磁極位置。" },
+            { type: "MC", q: "下列物品中，哪一項不是應用電磁波來運作的產品呢？", options: ["微波爐", "遙控器", "手機", "削鉛筆機"], ans: 3, explanation: "《答案》④ 削鉛筆機\n詳解：微波爐、遙控器、手機都會應用到電磁波；手動或一般削鉛筆機不是利用電磁波運作。" },
+            { type: "MC", q: "下列哪一項生活中的物品應用了電磁鐵的原理呢？", options: ["吹風機", "拖把", "保溫瓶", "馬克杯"], ans: 0, explanation: "《答案》① 吹風機\n詳解：吹風機內部有馬達帶動扇葉旋轉，而馬達正是利用電磁鐵的原理製造的。" },
 
-            // ---------------- 三、填填看 (完整題組與單題) ----------------
+            // ---------------- 三、期末考 A 卷：做一做 (題組 1~4) ----------------
             {
                 type: "GROUP",
-                title: "【分類圖表題組】大氣中的水形態分類（第三大題第 1 題）",
-                svg: SVGS.waterChart,
-                passage: "大氣中的水可以依照形成的位置、形態等條件來分類，請觀察上方分類圖表，將「霜、露、雨、雪」這四種天氣現象填入空格中：",
+                title: "手臂彎曲和伸直的肌肉運作（期末考A卷）",
+                svg: SVGS.armFlexExtend,
+                passage: "請觀察上圖中手臂彎曲（左圖）與手臂伸直（右圖）的狀態，其中 A 為上臂內側肌肉，B 為上臂外側肌肉，請回答下列問題：",
                 subQuestions: [
-                    { type: "MC", q: "(1) 在空中形成的【甲】，與在地面附近形成的【乙】，分別包含哪些天氣現象？", options: ["甲：雨、雪； 乙：霜、露", "甲：霜、露； 乙：雨、雪", "甲：雨、露； 乙：雪、霜"], ans: 0, explanation: "《答案》甲：雨、雪；乙：霜、露\n詳解：雨、雪在空中形成，霜、露在地面附近形成。" },
-                    { type: "MC", q: "(2) 在空中形成，且「冰晶落下時沒有融化」的【丙】與「小水滴落下或冰晶落下時融化」的【丁】分別是什麼？", options: ["丙：雪； 丁：雨", "丙：雨； 丁：雪", "丙：霜； 丁：露"], ans: 0, explanation: "《答案》丙：雪；丁：雨\n詳解：雲中的冰晶落下時沒有融化就是下雪，雲中的小水滴落下或冰晶落下時融化就是下雨。" },
-                    { type: "MC", q: "(3) 在地面附近形成，且「直接變成冰晶」的【戊】與「凝結成小水珠」的【己】分別是什麼？", options: ["戊：霜； 己：露", "戊：露； 己：霜", "戊：雪； 己：雨"], ans: 0, explanation: "《答案》戊：霜；己：露\n詳解：氣溫接近或低於0℃時，地面附近的水蒸氣附著在低於0℃的物體表面，直接變成冰晶，就是霜；地面附近的水蒸氣附著在較冷的物體表面，凝結成小水珠，就是露。" }
+                    { q: "(1) 當手臂彎曲時，A 部分的肌肉會如何變化？", options: ["收縮", "舒張"], ans: 0, explanation: "《答案》收縮\n詳解：手臂彎曲時，內側肌肉（A）會收縮變硬鼓起。" },
+                    { q: "(2) 當手臂彎曲時，B 部分的肌肉會如何變化？", options: ["收縮", "舒張"], ans: 1, explanation: "《答案》舒張\n詳解：手臂彎曲時，外側肌肉（B）會舒張。" },
+                    { q: "(3) 當手臂伸直時，B 部分的肌肉會如何變化？", options: ["收縮", "舒張"], ans: 0, explanation: "《答案》收縮\n詳解：手臂伸直時，外側肌肉（B）會收縮。" },
+                    { q: "(4) 當手臂伸直時，A 部分的肌肉會如何變化？", options: ["收縮", "舒張"], ans: 1, explanation: "《答案》舒張\n詳解：手臂伸直時，內側肌肉（A）會舒張。" }
                 ]
             },
             {
                 type: "GROUP",
-                title: "【觀念分類題組】水溶液中溶質的形態（第三大題第 2 題）",
-                passage: "下列水溶液中，哪些溶質屬於固體？哪些屬於液體？哪一項屬於氣體？\nA. 汽水 B. 砂糖水 C. 醋 D. 食鹽水 E. 酒精水溶液",
+                title: "人體的呼吸系統構造（期末考A卷）",
+                svg: SVGS.respiratorySystem,
+                passage: "下圖為人體的呼吸系統構造圖，請將圖中 (1)、(2)、(3) 所指的部位配對正確的器官名稱：",
                 subQuestions: [
-                    { type: "MC", q: "(1) 溶質是「固體」的水溶液是哪幾項？", options: ["B、D（砂糖水、食鹽水）", "C、E（醋、酒精水溶液）", "A（汽水）"], ans: 0, explanation: "《答案》(1) BD" },
-                    { type: "MC", q: "(2) 溶質是「液體」的水溶液是哪幾項？", options: ["B、D（砂糖水、食鹽水）", "C、E（醋、酒精水溶液）", "A（汽水）"], ans: 1, explanation: "《答案》(2) CE" },
-                    { type: "MC", q: "(3) 溶質是「氣體」的水溶液是哪一項？", options: ["A（汽水）", "B（砂糖水）", "C（醋）"], ans: 0, explanation: "《答案》(3) A" }
+                    { q: "(1) 圖中 (1) 所指的部位是哪一個呼吸器官？", options: ["A. 鼻", "B. 肺", "C. 氣管"], ans: 0, explanation: "《答案》A. 鼻\n詳解：(1) 位於臉部上方，為空氣進出人體的「鼻」。" },
+                    { q: "(2) 圖中 (2) 所指的部位是哪一個呼吸器官？", options: ["A. 鼻", "B. 肺", "C. 氣管"], ans: 2, explanation: "《答案》C. 氣管\n詳解：(2) 為連接鼻與肺部的管狀構造「氣管」。" },
+                    { q: "(3) 圖中 (3) 所指的部位是哪一個呼吸器官？", options: ["A. 鼻", "B. 肺", "C. 氣管"], ans: 1, explanation: "《答案》B. 肺\n詳解：(3) 位於胸腔內左右兩側，負責進行氣體交換的「肺」。" }
                 ]
             },
             {
                 type: "GROUP",
-                title: "【地面天氣圖符號題組】常見天氣符號名稱與天氣狀況（第三大題第 3 題、第四大題第 5 題）",
-                svg: SVGS.weatherSymbols6,
-                passage: "觀察上方地面天氣圖常見的 6 個符號與其過境時的天氣狀況，請選出正確答案：",
+                title: "驗證呼出氣體的二氧化碳實驗（期末考A卷）",
+                passage: "小晴想驗證「人體呼出的氣體中含有比空氣中較多的二氧化碳」，實驗方法與結果如下：\n• 【呼出的氣體】用短吸管將氣體吹入裝有澄清石灰水的塑膠袋中 → 結果：澄清石灰水變得較混濁。\n• 【空氣】用塑膠袋裝入等量的澄清石灰水，收集空氣後再綁緊 → 結果：澄清石灰水沒有變化。",
                 subQuestions: [
-                    { type: "MC", q: "(1) 符號 1 是什麼名稱？通過後地面氣溫會如何？", options: ["冷鋒；通過後，地面氣溫會降低", "暖鋒；通過後，地面氣溫會升高", "滯留鋒；陰雨連綿的天氣"], ans: 0, explanation: "《答案》1. 冷鋒；通過後地面氣溫會下降。" },
-                    { type: "MC", q: "(2) 符號 2 是什麼名稱？通過後地面氣溫會如何？", options: ["冷鋒；通過後，地面氣溫會降低", "暖鋒；通過後，地面氣溫會升高", "滯留鋒；陰雨連綿的天氣"], ans: 1, explanation: "《答案》2. 暖鋒；通過後地面氣溫會上升。" },
-                    { type: "MC", q: "(3) 符號 3 是什麼名稱？出現時當地天氣狀況為何？", options: ["冷鋒；晴朗炎熱", "暖鋒；風和日麗", "滯留鋒；陰雨連綿的天氣"], ans: 2, explanation: "《答案》3. 滯留鋒；會造成陰雨連綿的天氣。" },
-                    { type: "MC", q: "(4) 符號 4、符號 5（L）、符號 6（H）分別是什麼名稱？", options: ["4. 等壓線、 5. 低氣壓中心、 6. 高氣壓中心", "4. 等溫線、 5. 高氣壓中心、 6. 低氣壓中心", "4. 鋒面線、 5. 冷氣團、 6. 暖氣團"], ans: 0, explanation: "《答案》4. 等壓線、5. 低氣壓中心、6. 高氣壓中心" }
-                ]
-            },
-            { type: "MC", q: "【酸鹼混合判斷】下列各組為加入等量匙數物質所配成的兩杯水溶液，將兩杯進行混合之後，有可能產生「中性水溶液」的有哪些？（第三大題第 4 題）\n□(1) 醋＋石灰水 □(2) 砂糖水＋小蘇打水 □(3) 食鹽水＋砂糖水 □(4) 醋＋小蘇打水", options: ["(1)、(3)、(4)", "(1)、(2)、(4)", "只有 (2)、(3)", "(1)、(2)、(3)、(4)"], ans: 0, explanation: "《答案》(1)(3)(4)\n詳解：醋(酸性)＋石灰水(鹼性)的混合水溶液，可能產生酸鹼中和，變成中性；砂糖水(中性)＋小蘇打水(鹼性)的混合水溶液仍為鹼性；食鹽水(中性)＋砂糖水(中性)的混合水溶液仍為中性；醋(酸性)＋小蘇打水(鹼性)的混合水溶液，可能產生酸鹼中和，變成中性。" },
-            { type: "MC", q: "【水溶液名詞】在水溶液中，被溶解的物質（例如食鹽、砂糖、檸檬酸）稱為什麼？水又稱為什麼？（第三大題第 5、8 題）", options: ["溶質；溶劑", "溶劑；溶質", "溶液；溶質", "溶質；混合物"], ans: 0, explanation: "《答案》溶質；溶劑" },
-            { type: "MC", q: "【鋒面觀念】鋒面經過或停留的地方，往往雲量增多，容易（ ），氣溫和風力也會產生變化。臺灣常見的鋒面有冷鋒和（ ）兩種。（第三大題第 6 題）", options: ["下雨；滯留鋒", "放晴；暖鋒", "結霜；高壓鋒", "下冰雹；颱風"], ans: 0, explanation: "《答案》下雨；滯留鋒" },
-            {
-                type: "GROUP",
-                title: "【食用醋水溶液題組】溶質、溶劑與溶解重量（第三大題第 7 題）",
-                passage: "食用醋中有醋溶解在水中，經常用在調味或醃漬食物上，請回答下列問題：",
-                subQuestions: [
-                    { type: "MC", q: "(1) 食用醋中的溶質是什麼？(2) 食用醋中的溶劑是什麼？", options: ["(1) 醋； (2) 水", "(1) 水； (2) 醋", "(1) 食鹽； (2) 醋"], ans: 0, explanation: "《答案》(1) 醋 (2) 水" },
-                    { type: "MC", q: "(3) 醋溶解前和溶解後，總重量會如何？", options: ["變重", "變輕", "不變"], ans: 2, explanation: "《答案》(3) 不變" }
+                    { q: "(1) 小晴使用了什麼水溶液來檢驗二氧化碳？", options: ["澄清石灰水", "蝶豆花瓣汁", "石蕊試液", "食鹽水"], ans: 0, explanation: "《答案》澄清石灰水\n詳解：澄清石灰水遇到二氧化碳會產生白色混濁沉澱，常用來檢驗二氧化碳。" },
+                    { q: "(2) 實驗結果顯示，哪一個塑膠袋中的澄清石灰水變得較混濁？", options: ["呼出的氣體", "空氣", "兩者一樣混濁", "兩者都沒有變化"], ans: 0, explanation: "《答案》呼出的氣體\n詳解：裝有呼出氣體的塑膠袋中，澄清石灰水變得較混濁。" },
+                    { q: "(3) 由實驗結果，可以推論出什麼結論？", options: ["人體呼出的氣體中，含有比空氣中較多的二氧化碳", "空氣中完全沒有二氧化碳", "呼出的氣體中全部都是氧氣", "澄清石灰水遇到氧氣才會變混濁"], ans: 0, explanation: "《答案》人體呼出的氣體中，含有比空氣中較多的二氧化碳\n詳解：因為呼出的氣體使澄清石灰水變得較混濁，可證明人體呼出的氣體含有比一般空氣較多的二氧化碳。" }
                 ]
             },
             {
                 type: "GROUP",
-                title: "【氣象預報氣團圖題組】大陸冷氣團與太平洋暖氣團（第三大題第 9 題）",
-                passage: "阿陽在氣象預報上看到「大陸冷氣團（大箭頭往南推）」與「太平洋暖氣團（小箭頭）」交會的畫面，請回答下列問題：",
+                title: "磁鐵與電磁鐵共同具有的特性（期末考A卷）",
+                passage: "下列敘述中，哪些是「磁鐵」和「電磁鐵」**共同具有**的特性？請逐題判斷：",
                 subQuestions: [
-                    { type: "MC", q: "1. 依照上圖哪一種氣團的勢力較強？ 2. 接續第1題，可能會形成下列哪一種鋒面？", options: ["1. 大陸冷氣團； 2. 冷鋒", "1. 太平洋暖氣團； 2. 暖鋒", "1. 兩者勢力相等； 2. 滯留鋒"], ans: 0, explanation: "《答案》1. 大陸冷氣團  2. 冷鋒" },
-                    { type: "MC", q: "3. 此種鋒面通過或停留的地區氣溫會有什麼變化？ 4. 天氣狀況通常會有什麼變化？", options: ["3. 下降； 4. 容易下雨", "3. 上升； 4. 晴朗炎熱", "3. 不變； 4. 萬里無雲"], ans: 0, explanation: "《答案》3. 下降  4. 容易下雨" }
-                ]
-            },
-            {
-                type: "GROUP",
-                title: "【水溶液猜謎題組】外觀、氣味與導電性（第三大題第 10 題）",
-                passage: "小萱準備了三種水溶液出題與弟弟玩猜謎遊戲，請從「甲. 醋、乙. 砂糖水、丙. 食鹽水」中選出正確代號：",
-                subQuestions: [
-                    { type: "MC", q: "(1) 外觀看起來透明無色，嘗起來鹹鹹的，容易使發光二極體發亮：", options: ["甲. 醋", "乙. 砂糖水", "丙. 食鹽水"], ans: 2, explanation: "《答案》(1) 丙（食鹽水）" },
-                    { type: "MC", q: "(2) 外觀看起來有點黃色透明，聞起來有氣味，容易使發光二極體發亮：", options: ["甲. 醋", "乙. 砂糖水", "丙. 食鹽水"], ans: 0, explanation: "《答案》(2) 甲（醋）" },
-                    { type: "MC", q: "(3) 外觀看起來是透明無色，但不易使發光二極體發亮：", options: ["甲. 醋", "乙. 砂糖水", "丙. 食鹽水"], ans: 1, explanation: "《答案》(3) 乙（砂糖水）" }
+                    { q: "(1) 具有 S 極和 N 極", options: ["是共同特性（打 √ ）", "不是共同特性（不打 √ ）"], ans: 0, explanation: "《答案》打 √\n詳解：磁鐵與通電後的電磁鐵都具有 S 極和 N 極。" },
+                    { q: "(2) 會同極相斥、異極相吸", options: ["是共同特性（打 √ ）", "不是共同特性（不打 √ ）"], ans: 0, explanation: "《答案》打 √\n詳解：兩者皆遵守磁極同極相斥、異極相吸的規律。" },
+                    { q: "(3) 永久具有磁性", options: ["是共同特性（打 √ ）", "不是共同特性（不打 √ ）"], ans: 1, explanation: "《答案》不打 √\n詳解：僅一般磁鐵永久具有磁性，電磁鐵斷電後磁性會消失。" },
+                    { q: "(4) 可以改變磁力大小", options: ["是共同特性（打 √ ）", "不是共同特性（不打 √ ）"], ans: 1, explanation: "《答案》不打 √\n詳解：僅電磁鐵可以透過改變電池數量或線圈圈數來改變磁力大小。" },
+                    { q: "(5) 可以吸引鐵製品", options: ["是共同特性（打 √ ）", "不是共同特性（不打 √ ）"], ans: 0, explanation: "《答案》打 √\n詳解：磁鐵和通電後的電磁鐵都能吸引鐵製品。" },
+                    { q: "(6) 斷電後不具有磁性", options: ["是共同特性（打 √ ）", "不是共同特性（不打 √ ）"], ans: 1, explanation: "《答案》不打 √\n詳解：僅電磁鐵在斷電後不具有磁性。" },
+                    { q: "(7) 可以改變磁極位置", options: ["是共同特性（打 √ ）", "不是共同特性（不打 √ ）"], ans: 1, explanation: "《答案》不打 √\n詳解：僅電磁鐵可以透過改變電流方向來改變磁極位置。" }
                 ]
             },
 
-            // ---------------- 四、連連看 (完整題組) ----------------
-            {
-                type: "GROUP",
-                title: "【連連看題組】雨、雪、露、霜、雹的形態與形成位置（第四大題第 1、2、3 題）",
-                passage: "雨、雪、露、霜、雹是因為空氣中的水蒸氣產生形態變化所造成的天氣現象，請回答下列配對問題：",
-                subQuestions: [
-                    { type: "MC", q: "(1) 關於「水的形態」配對（甲. 液態水、乙. 固態水），下列何者正確？", options: ["(1)雨：甲(液態水)、(2)雪：乙(固態水)、(3)露：甲(液態水)、(4)霜：乙(固態水)", "(1)雨：乙、(2)雪：甲、(3)露：乙、(4)霜：甲", "四種全部都是液態水"], ans: 0, explanation: "《答案》(1)甲 (2)乙 (3)甲 (4)乙" },
-                    { type: "MC", q: "(2) 關於「形成位置的水蒸氣」配對（甲. 高空的水蒸氣、乙. 地表的水蒸氣），下列何者正確？", options: ["(1)露：乙(地表的水蒸氣)、(2)雪：甲(高空的水蒸氣)、(3)霜：乙(地表的水蒸氣)", "(1)露：甲、(2)雪：乙、(3)霜：甲", "三種全部都是由地表的水蒸氣形成"], ans: 0, explanation: "《答案》(1)乙 (2)甲 (3)乙" },
-                    { type: "MC", q: "(3) 關於「①霜、②雪、③雹」的成因敘述配對，下列何者正確？\n• ㄅ. 落下時是固態球狀或不規則形狀的冰粒，在對流旺盛的積雨雲中形成。\n• ㄆ. 地面附近的水蒸氣遇到低溫，在物體表面直接形成冰晶。\n• ㄇ. 雲內的冰晶集結並降下，且降下時沒有融化成水。", options: ["①霜：ㄆ； ②雪：ㄇ； ③雹：ㄅ", "①霜：ㄅ； ②雪：ㄆ； ③雹：ㄇ", "①霜：ㄇ； ②雪：ㄅ； ③雹：ㄆ"], ans: 0, explanation: "《答案》①ㄆ；②ㄇ；③ㄅ" }
-                ]
-            },
-            { type: "MC", q: "【連連看】下列日常生活中常見的水溶液：「甲. 食鹽水、乙. 汽水、丙. 檸檬水、丁. 砂糖水、戊. 小蘇打水」，屬於哪一種酸鹼性的水溶液？（第四大題第 4 題）", options: ["(1)酸性水溶液：乙丙； (2)鹼性水溶液：戊； (3)中性水溶液：甲丁", "(1)酸性水溶液：甲丁； (2)鹼性水溶液：乙丙； (3)中性水溶液：戊", "(1)酸性水溶液：戊； (2)鹼性水溶液：甲丁； (3)中性水溶液：乙丙"], ans: 0, explanation: "《答案》(1)乙丙 (2)戊 (3)甲丁" },
+            // ---------------- 四、期末考 B 卷：是非題 (1~10) ----------------
+            { type: "TF", q: "人體的呼吸系統主要是由口、胃和肺等器官組成。", ans: false, explanation: "《答案》×\n詳解：人體的呼吸系統主要是由「鼻、氣管、支氣管和肺」等器官組成；口與胃屬於消化系統。" },
+            { type: "TF", q: "河蚌會將斧足伸出殼外，利用斧足肌肉的收縮和舒張來帶動身體移動。", ans: true, explanation: "《答案》○\n詳解：河蚌沒有骨骼，利用斧足肌肉的收縮與舒張在泥沙中移動。" },
+            { type: "TF", q: "當我們呼吸時，外界環境的空氣由皮膚吸入體內，在肺進行氣體交換後排出體外。", ans: false, explanation: "《答案》×\n詳解：空氣是由「鼻」（或口）吸入體內，經過氣管進入肺進行氣體交換。" },
+            { type: "TF", q: "雞能提供雞蛋或雞肉讓我們食用。", ans: true, explanation: "《答案》○\n詳解：雞是人類日常生活中重要的動物資源，能提供雞蛋和雞肉作為食物。" },
+            { type: "TF", q: "人類生活所需的動物資源常透過各種養殖方式取得，但須注意食品安全與環境保護，避免過度開發造成環境衝擊。", ans: true, explanation: "《答案》○\n詳解：取得動物資源時應兼顧食品安全與環境永續保護。" },
+            { type: "TF", q: "指北針的指針是鐵製的，使用時須搭配磁鐵，才可指示正確方向。", ans: false, explanation: "《答案》×\n詳解：指北針的指針本身就是小磁鐵，受地磁影響即可指出南北方向，不須搭配磁鐵（磁鐵反而會干擾它）。" },
+            { type: "TF", q: "磁浮列車是利用電磁鐵斷電後就不具有磁性的原理改變前進方向。", ans: false, explanation: "《答案》×\n詳解：磁浮列車是利用改變「電流方向」來改變磁極，進而改變前進方向；改變電流大小則可控制行駛速度。" },
+            { type: "TF", q: "電磁鐵通電後會具有磁性，但當斷電一段時間後，磁性就會消失。", ans: true, explanation: "《答案》○\n詳解：電磁鐵只有在通電時具有磁性，斷電後磁性會消失。" },
+            { type: "TF", q: "馬達是利用電磁鐵的原理製造的，大部分會轉動的電器用品裡都有馬達，例如電風扇。", ans: true, explanation: "《答案》○\n詳解：電風扇、吹風機、果汁機等會轉動的電器用品內部都有利用電磁鐵原理製作的馬達。" },
+            { type: "TF", q: "使用電器產品時產生的電磁波完全不會給人體帶來任何影響。", ans: false, explanation: "《答案》×\n詳解：長時間或過度近距離接觸過強的電磁波可能會對人體健康帶來影響，應注意正確使用方式與距離。" },
 
-            // ---------------- 五、看圖回答問題 (完整題組 1~14) ----------------
-            { type: "MC", q: "【看圖判斷發光二極體連接】下列兩種發光二極體和電池的連接方式，哪一種是正確的？（第五大題第 1 題）", svg: SVGS.ledConnectCompare, options: ["乙（長腳連接電池正極，短腳連接電池負極）", "甲（長腳連接電池負極，短腳連接電池正極）"], ans: 0, explanation: "《答案》乙\n詳解：發光二極體長的一端要連接電池的正極，短的一端要連接電池的負極。" },
+            // ---------------- 五、期末考 B 卷：選擇題 (1~10) ----------------
+            { type: "MC", q: "小恩用二分法將牛和麻雀分為兩類，他的分類標準「不可能」是下列哪一項？", options: ["是不是兩隻腳", "是不是用肺呼吸", "是不是卵生", "有沒有羽毛"], ans: 1, explanation: "《答案》② 是不是用肺呼吸\n詳解：牛（哺乳類）和麻雀（鳥類）都是用肺呼吸，因此「是不是用肺呼吸」無法將牛和麻雀分成兩類。" },
+            { type: "MC", q: "下列哪一種水溶液可以用來檢驗二氧化碳的存在呢？", options: ["檸檬酸水", "蝶豆花瓣汁", "紫色高麗菜汁", "澄清石灰水"], ans: 3, explanation: "《答案》④ 澄清石灰水\n詳解：二氧化碳通入澄清石灰水中會產生白色混濁物，可用來檢驗二氧化碳。" },
+            { type: "MC", q: "下列關於動物運動方式的敘述，哪一項是正確的？", options: ["所有動物都有關節，並利用關節收縮進行運動", "蚯蚓利用身體肌肉的收縮與舒張，使身體變長或縮短來爬行", "鯉魚不需要骨骼，只需要肌肉的收縮就能游水", "章魚沒有腳，所以牠無法運動"], ans: 1, explanation: "《答案》② 蚯蚓利用身體肌肉的收縮與舒張，使身體變長或縮短來爬行\n詳解：①蚯蚓等無關節；③鯉魚有骨骼和肌肉配合；④章魚可利用腕足肌肉與噴水推進運動。" },
+            { type: "MC", q: "下列哪一種動物的主要呼吸器官和人類是相同的呢？", options: ["蝗蟲", "鯉魚", "兔", "蝦"], ans: 2, explanation: "《答案》③ 兔\n詳解：兔和人類一樣是哺乳類，主要用肺呼吸；蝗蟲用氣管，鯉魚和蝦用鰓。" },
+            { type: "MC", q: "人類常透過模仿動物的身體構造來發明各種用品，例如船槳的發明可能源自下列哪一種動物呢？", options: ["變色龍", "魚", "鴿子", "章魚"], ans: 1, explanation: "《答案》② 魚\n詳解：船槳是模仿魚鰭在水中划動推進的構造而發明的。" },
+            { type: "MC", q: "若是將甲磁鐵棒的 N 極，靠近漂浮在水面上的乙磁鐵右端，乙磁鐵右端會被排斥，這表示乙磁鐵的右端是哪一個磁極？", options: ["N 極", "S 極", "X 極", "Y 極"], ans: 0, explanation: "《答案》① N 極\n詳解：因為「同極相斥」，甲的 N 極排斥乙的右端，所以乙的右端也是 N 極。" },
+            { type: "MC", q: "下列哪一個特性是電磁鐵和磁鐵所「共有」的呢？", options: ["磁極位置可以改變", "磁性是永久的，不會消失", "異極相吸、同極相斥", "磁力的大小可以改變"], ans: 2, explanation: "《答案》③ 異極相吸、同極相斥\n詳解：磁鐵與電磁鐵都具有 N、S 兩極，且都會異極相吸、同極相斥。" },
+            { type: "MC", q: "指北針靜止時，指針箭頭是受到下列何者吸引而指向北方？", options: ["地磁 N 極", "地磁 S 極", "地磁正極", "地磁負極"], ans: 1, explanation: "《答案》② 地磁 S 極\n詳解：指北針箭頭為 N 極，會被位於地球北方附近的地磁 S 極吸引而指向北方。" },
+            { type: "MC", q: "小晴將通電電線沿著南、北方向，放在指北針上方，指北針指針向右偏轉，當只改變電池正、負極的連接方向，指針會如何偏轉？", options: ["向左偏轉", "向右偏轉", "不斷旋轉", "不偏轉"], ans: 0, explanation: "《答案》① 向左偏轉\n詳解：改變電池正、負極連接方向即改變電流方向，指北針指針的偏轉方向會相反（變成向左偏轉）。" },
+            { type: "MC", q: "下列哪一個物品是應用電磁波的原理來運作呢？", options: ["保溫杯", "瓦斯爐", "剪刀", "手機"], ans: 3, explanation: "《答案》④ 手機\n詳解：手機是利用電磁波傳遞訊號的電器用品。" },
+
+            // ---------------- 六、期末考 B 卷：做一做 (題組 1~3) ----------------
             {
                 type: "GROUP",
-                title: "【看圖回答問題】1965年～2025年臺灣年平均氣溫圖（第五大題第 2 題）",
-                passage: "請根據西元1965年～2025年的臺灣年平均氣溫變化趨勢，回答下列問題：",
+                title: "動物二分法分類（期末考B卷）",
+                svg: SVGS.classificationExamB,
+                passage: "請用二分法將「甲.虎、乙.蝸牛、丙.兔、丁.蚯蚓」四種動物進行分類，選出 (1)～(6) 空格中應填入的正確代號：",
                 subQuestions: [
-                    { type: "MC", q: "(1) 下列年段中，哪一個氣溫上升的幅度最明顯？", options: ["① 1965～1975年", "② 1970～1980年", "③ 2010～2020年"], ans: 2, explanation: "《答案》(1) ③" },
-                    { type: "MC", q: "(2) 人類有哪些活動會導致大氣中二氧化碳等溫室氣體增加？", options: ["汽機車排放廢氣、大量砍伐森林、工業製造過程排放廢氣", "自備環保餐具、多搭乘大眾運輸工具", "隨手關燈、種植樹木"], ans: 0, explanation: "《答案》(2) 汽機車排放廢氣、大量砍伐森林、工業製造過程排放廢氣。" }
+                    { q: "(1) 「是四隻腳」的動物有哪些？", options: ["甲、丙", "乙、丁", "甲、乙", "丙、丁"], ans: 0, explanation: "《答案》甲丙\n詳解：虎（甲）和兔（丙）都是四隻腳。" },
+                    { q: "(2) 「不是四隻腳」的動物有哪些？", options: ["甲、丙", "乙、丁", "甲、丁", "乙、丙"], ans: 1, explanation: "《答案》乙丁\n詳解：蝸牛（乙）和蚯蚓（丁）都不是四隻腳。" },
+                    { q: "(3) 「是四隻腳」且「是草食性」的動物是？", options: ["甲（虎）", "乙（蝸牛）", "丙（兔）", "丁（蚯蚓）"], ans: 2, explanation: "《答案》丙\n詳解：兔（丙）是四隻腳且為草食性動物。" },
+                    { q: "(4) 「是四隻腳」但「不是草食性」的動物是？", options: ["甲（虎）", "乙（蝸牛）", "丙（兔）", "丁（蚯蚓）"], ans: 0, explanation: "《答案》甲\n詳解：虎（甲）是四隻腳且為肉食性（不是草食性）。" },
+                    { q: "(5) 「不是四隻腳」且「有殼」的動物是？", options: ["甲（虎）", "乙（蝸牛）", "丙（兔）", "丁（蚯蚓）"], ans: 1, explanation: "《答案》乙\n詳解：蝸牛（乙）沒有腳且背上有殼。" },
+                    { q: "(6) 「不是四隻腳」且「沒有殼」的動物是？", options: ["甲（虎）", "乙（蝸牛）", "丙（兔）", "丁（蚯蚓）"], ans: 3, explanation: "《答案》丁\n詳解：蚯蚓（丁）沒有腳也沒有殼。" }
                 ]
             },
             {
                 type: "GROUP",
-                title: "【看圖回答問題】臺中市豐原區天氣變化紀錄表（第五大題第 3 題）",
-                passage: "下表是小亮觀察臺中市豐原區 10月16日 至 10月20日 的天氣變化紀錄表：\n• 10月16日：多雲時晴｜30℃｜東南風｜風力：小\n• 10月17日：晴天  ｜29℃｜東北風｜風力：小\n• 10月18日：陰天  ｜27℃｜東北風｜風力：大\n• 10月19日：雨天  ｜22℃｜東北風｜風力：中\n• 10月20日：雨天  ｜21℃｜東北風｜風力：小",
+                title: "地磁與指北針的關係（期末考B卷）",
+                passage: "地球就像是一個大磁鐵，地磁使指北針能夠指出南、北方向，請回答下列問題：",
                 subQuestions: [
-                    { type: "MC", q: "(1) 小亮進行天氣觀測時，除了「天氣狀況」外，他還記錄了哪些項目？", options: ["日期、氣溫、風向、風力", "氣壓、溼度、降雨量", "衛星雲圖、紫外線"], ans: 0, explanation: "《答案》(1) 日期、氣溫、風向、風力" },
-                    { type: "MC", q: "(2) 由紀錄表中可以發現，從哪一天開始，豐原地區可能是受到冷氣團影響，氣溫大幅下降？", options: ["10月16日", "10月17日", "10月19日"], ans: 2, explanation: "《答案》(2) 10月19日（氣溫由 27℃ 大幅降至 22℃ 並轉為雨天）。" }
+                    { q: "(1) 指北針的指針箭頭固定指向北方，箭尾固定指向南方，代表指針箭頭與箭尾分別是哪一極？", options: ["箭頭是 N 極，箭尾是 S 極", "箭頭是 S 極，箭尾是 N 極", "兩端都是 N 極", "兩端都是 S 極"], ans: 0, explanation: "《答案》箭頭是 N 極，箭尾是 S 極\n詳解：指北針指針箭頭為 N 極（指北極），箭尾為 S 極（指南極）。" },
+                    { q: "(2) 關於地球大磁鐵（地磁）的位置，下列哪一項正確？", options: ["地磁 S 極靠近地球北方，地磁 N 極靠近地球南方", "地磁 N 極靠近地球北方，地磁 S 極靠近地球南方", "地磁兩極都在赤道附近", "地磁磁極每天早晚會顛倒"], ans: 0, explanation: "《答案》地磁 S 極靠近地球北方，地磁 N 極靠近地球南方\n詳解：因為異極相吸，指北針箭頭（N 極）指向北方，表示地球北方附近為地磁 S 極。" },
+                    { q: "(3) 將長條形磁鐵水平懸吊起來，當磁鐵靜止後，磁鐵的哪一極會指向南方、哪一極指向北方？", options: ["S 極指向南方，N 極指向北方", "N 極指向南方，S 極指向北方", "指向東方與西方", "會不停旋轉不會靜止"], ans: 0, explanation: "《答案》S 極指向南方，N 極指向北方\n詳解：受地磁影響，水平懸吊的磁鐵靜止時，N 極（指北極）會指向北方，S 極（指南極）會指向南方。" }
                 ]
             },
             {
                 type: "GROUP",
-                title: "【看圖回答問題】3月3日到3月4日地面天氣圖與平均氣溫（第五大題第 4 題）",
-                passage: "根據西元2025年3月3日到3月4日兩天的地面天氣圖與全日平均氣溫資料：\n• 3月3日全日平均氣溫：臺北 23.5℃、臺中 25.1℃、宜蘭 23.7℃\n• 3月4日全日平均氣溫：臺北 21.1℃、臺中 22.9℃、宜蘭 22.4℃",
+                title: "電磁鐵磁力大小實驗比較（期末考B卷）",
+                svg: SVGS.electromagnetFourSets,
+                passage: "為了研究電磁鐵的原理，小翔製作了甲、乙、丙、丁四組電磁鐵（如上圖），請根據圖表回答下列問題：",
                 subQuestions: [
-                    { type: "MC", q: "1. 哪一天冷鋒已經通過臺北、臺中和宜蘭？", options: ["① 3月3日", "② 3月4日"], ans: 1, explanation: "《答案》1. ②（3月4日）" },
-                    { type: "MC", q: "2. 根據上面的資料，下列敘述哪一項是正確的？", options: ["① 冷鋒通過前，氣溫變得較低。", "② 冷鋒通過後，氣溫變得較低。", "③ 冷鋒通過後，氣溫變得較高。"], ans: 1, explanation: "《答案》2. ②（冷鋒通過後，氣溫變得較低。）" }
-                ]
-            },
-            {
-                type: "GROUP",
-                title: "【看圖回答問題】物質與水溶液的導電性實驗（第五大題第 5 題）",
-                passage: "小翔準備一些物質，並用純水製作成水溶液，分別測試其導電性，結果如下表：\n• A. 純水：不亮 • B. 食鹽：不亮 • C. 食鹽水：亮 • D. 砂糖：不亮 • E. 砂糖水：不亮",
-                subQuestions: [
-                    { type: "MC", q: "(1) 哪些物質不易導電？", options: ["A、B、D、E", "只有 A、E", "B、C"], ans: 0, explanation: "《答案》(1) ABDE" },
-                    { type: "MC", q: "(2) 哪一種物質原本不易導電，但溶解於水中，成為水溶液後，變得容易導電？", options: ["B（食鹽）", "D（砂糖）", "A（純水）"], ans: 0, explanation: "《答案》(2) B" },
-                    { type: "MC", q: "(3) 根據實驗結果可以推測，不同物質和水混合後，導電性有可能（ ）改變。", options: ["會", "不會"], ans: 0, explanation: "《答案》(3) 會" }
-                ]
-            },
-            {
-                type: "GROUP",
-                title: "【看圖回答問題】蝶豆花瓣汁酸鹼檢驗結果（第五大題第 6 題）",
-                passage: "下表是蝶豆花瓣汁滴入三種不同水溶液的檢驗結果：\n• 甲：綠色 • 乙：藍色 • 丙：紫色",
-                subQuestions: [
-                    { type: "MC", q: "(1) 甲水溶液（綠色）、(2) 乙水溶液（藍色）、(3) 丙水溶液（紫色）各是哪一種酸鹼性？", options: ["(1)甲：鹼性； (2)乙：中性； (3)丙：酸性", "(1)甲：酸性； (2)乙：中性； (3)丙：鹼性", "(1)甲：中性； (2)乙：鹼性； (3)丙：酸性"], ans: 0, explanation: "《答案》(1)鹼性 (2)中性 (3)酸性\n詳解：蝶豆花瓣汁加入鹼性水溶液會變綠色；加入中性水溶液會維持藍色；加入酸性水溶液會變紫色。" }
-                ]
-            },
-            {
-                type: "GROUP",
-                title: "【看圖回答問題】5/24、8/1、12/23 三天的地面天氣圖與衛星雲圖（第五大題第 7 題）",
-                svg: SVGS.typhoonSatellite,
-                passage: "小廷上網搜尋了 5/24、8/1 和 12/23 三天的地面天氣圖：\n• 甲圖：臺灣上空有一道滯留鋒徘徊\n• 乙圖：大陸北方高氣壓南下，臺灣附近有一道冷鋒通過\n• 丙圖：臺灣附近有密集圓形等壓線（颱風低氣壓中心）",
-                subQuestions: [
-                    { type: "MC", q: "1. 哪一張地面天氣圖最可能是 5/24？你的判斷依據是什麼？", options: ["甲；每年 5、6 月容易出現滯留鋒", "乙；5 月常有寒流冷鋒", "丙；5 月只會出現強烈颱風"], ans: 0, explanation: "《答案》1. 甲；每年5、6月容易出現滯留鋒。" },
-                    { type: "MC", q: "2. 接續第1題，在 5/24 這天出門須要做好什麼準備？", options: ["① 穿著厚重的外套禦寒", "② 攜帶雨具，以免淋溼", "③ 做好防晒，避免中暑"], ans: 1, explanation: "《答案》2. ②（攜帶雨具，以免淋溼）" },
-                    { type: "MC", q: "3. 小廷認為「乙」應該是 8/1 的地面天氣圖，請問你同意嗎？為什麼呢？", options: ["② 不同意；8月是夏季，不會出現冷鋒（乙應為冬季12/23）", "① 同意；8月經常出現冷鋒"], ans: 0, explanation: "《答案》3. ②（不同意）；8月是夏季，不會出現冷鋒。" },
-                    { type: "MC", q: "4. 小廷又找到上方這張具有明顯「螺旋狀雲團與颱風眼」的衛星雲圖，請問對應哪一張地面天氣圖？ 5. 這一天臺灣的天氣可能出現什麼現象？", options: ["4. 丙圖； 5. ② 天氣不穩定，可能風強、雨大", "4. 甲圖； 5. ① 氣溫驟降，天氣變得寒冷", "4. 乙圖； 5. ③ 天氣高溫炎熱，降雨機率0%"], ans: 0, explanation: "《答案》4. 丙； 5. ②（天氣不穩定，可能風強、雨大）" }
-                ]
-            },
-            {
-                type: "GROUP",
-                title: "【看圖回答問題】小丸子石蕊試紙檢驗六杯水溶液（第五大題第 8 題）",
-                passage: "小丸子用石蕊試紙檢驗甲～己六杯水溶液的酸鹼性，實驗結果如下表：\n• 甲：紅試紙【變藍色】、藍試紙【不變色】\n• 乙：紅試紙【不變色】、藍試紙【變紅色】\n• 丙：紅試紙【不變色】、藍試紙【變紅色】\n• 丁：紅試紙【不變色】、藍試紙【不變色】\n• 戊：紅試紙【變藍色】、藍試紙【不變色】\n• 己：紅試紙【不變色】、藍試紙【不變色】",
-                subQuestions: [
-                    { type: "MC", q: "(1) 哪些編號的水溶液是酸性？ (2) 哪些是鹼性？ (3) 哪些是中性？", options: ["(1)酸性：乙、丙； (2)鹼性：甲、戊； (3)中性：丁、己", "(1)酸性：甲、戊； (2)鹼性：乙、丙； (3)中性：丁、己", "(1)酸性：丁、己； (2)鹼性：甲、戊； (3)中性：乙、丙"], ans: 0, explanation: "《答案》(1)乙、丙 (2)甲、戊 (3)丁、己" }
-                ]
-            },
-            {
-                type: "GROUP",
-                title: "【看圖回答問題】食鹽溶解平匙數與重量、濃度排列（第五大題第 9 題）",
-                passage: "甲、乙、丙三個杯子裡都裝了 30 毫升的水，進行食鹽溶解量的實驗後，完全溶解的平匙數分別為：「甲杯：2平匙」、「乙杯：3平匙」、「丙杯：4平匙」。",
-                subQuestions: [
-                    { type: "MC", q: "(1) 三杯水溶液的重量由輕到重的排列為何？ (2) 三杯水溶液的濃度由高到低的排列為何？", options: ["(1)重量：甲 ＜ 乙 ＜ 丙； (2)濃度：丙 ＞ 乙 ＞ 甲", "(1)重量：丙 ＜ 乙 ＜ 甲； (2)濃度：甲 ＞ 乙 ＞ 丙", "(1)重量：甲 ＝ 乙 ＝ 丙； (2)濃度：甲 ＝ 乙 ＝ 丙"], ans: 0, explanation: "《答案》(1) 甲＜乙＜丙  (2) 丙＞乙＞甲\n詳解：固定水量中，食鹽的溶解量越多，水溶液的重量越重，水溶液的濃度越高。" }
-                ]
-            },
-            {
-                type: "GROUP",
-                title: "【看圖回答問題】地面天氣圖符號定位與氣團、鋒面定義（第五大題第 10 題）",
-                svg: SVGS.weatherSymbols6,
-                passage: "觀察地面天氣圖上的符號代號（A. 等壓線、B. 高氣壓中心、C. 低氣壓中心、D. 冷鋒、E. 暖鋒、F. 滯留鋒）並回答問題：",
-                subQuestions: [
-                    { type: "MC", q: "1. 圖中各指標所指的符號名稱配對，下列何者正確？", options: ["左上指「H」為【B. 高氣壓中心】、右上指半圓形鋒面為【E. 暖鋒】；下方由左至右依序指「L」為【C. 低氣壓中心】、線條為【A. 等壓線】、交錯鋒面段為【F. 滯留鋒】、三角形鋒面段為【D. 冷鋒】", "「H」為低氣壓中心、「L」為高氣壓中心"], ans: 0, explanation: "《答案》1. 上方左至右：(B)、(E)；下方左至右：(C)、(A)、(F)、(D)。" },
-                    { type: "MC", q: "2. 大範圍的空氣在廣闊、平坦的地區上空停留一段時間，使得空氣的溫度、溼度具有這個地區的特性，稱為（ ）。\n3. 當冷、暖氣團交會，暖空氣中的水蒸氣遇到冷空氣凝結成小水滴，沿著交界面形成一條雲帶，稱為（ ）。", options: ["2. 氣團； 3. 鋒面", "2. 鋒面； 3. 氣團", "2. 等壓線； 3. 颱風"], ans: 0, explanation: "《答案》2. 氣團； 3. 鋒面" }
-                ]
-            },
-            {
-                type: "GROUP",
-                title: "【看圖回答問題】滯留鋒與冷暖氣團勢力（第五大題第 11 題）",
-                passage: "圖中間是一道「三角形朝下、半圓形朝上」交錯的鋒面符號，請回答下列問題：",
-                subQuestions: [
-                    { type: "MC", q: "(1) 圖中鋒面上方（北方）與下方（南方）分別是什麼氣團？ (2) 圖中是什麼鋒面？ (3) 冷氣團勢力與暖氣團勢力關係為何？", options: ["(1)上方：冷氣團、下方：暖氣團； (2)滯留鋒； (3)冷氣團勢力 ＝ 暖氣團勢力", "(1)上方：暖氣團、下方：冷氣團； (2)冷鋒； (3)冷氣團勢力 ＞ 暖氣團勢力", "(1)上方：冷氣團、下方：暖氣團； (2)暖鋒； (3)冷氣團勢力 ＜ 暖氣團勢力"], ans: 0, explanation: "《答案》(1)上方：冷氣團、下方：暖氣團 (2)滯留 (3)＝\n詳解：冷、暖氣團勢均力敵、相互推擠，形成在原地徘徊的鋒面，稱為滯留鋒。" }
-                ]
-            },
-            {
-                type: "GROUP",
-                title: "【看圖回答問題】模擬雲和霧的形成實驗裝置（第五大題第 12 題）",
-                svg: SVGS.cloudJarExp,
-                passage: "觀察上方「模擬雲和霧的形成」實驗裝置（錐形瓶底部為甲處，瓶口上方袋中為乙處冰塊），請看圖回答下列問題：",
-                subQuestions: [
-                    { type: "MC", q: "(1) 錐形瓶中，甲處裝的是什麼？其功用是什麼？", options: ["熱水；為了加速產生水蒸氣", "冰水；為了冷卻錐形瓶", "食鹽水；為了測試導電性"], ans: 0, explanation: "《答案》(1) 熱水；為了加速產生水蒸氣。" },
-                    { type: "MC", q: "(2) 在錐形瓶瓶口上方，乙處袋中裝的是冰塊，其主要的功用是什麼？", options: ["模擬高空的低溫，讓水蒸氣凝結成小水滴", "提供熱能，讓水加速蒸發", "增加凝結核"], ans: 0, explanation: "《答案》(2) 模擬高空的低溫，讓水蒸氣凝結成小水滴。" }
-                ]
-            },
-            { type: "MC", q: "【看圖回答問題】臺灣衛星雲圖上顯示有一道濃密長條狀雲帶籠罩在臺灣上空，請推測下列哪一張地面天氣圖（甲：臺灣被高氣壓中心 H 籠罩；乙：臺灣上空有一道冷鋒通過）與這張衛星雲圖相符合？（第五大題第 13 題）", options: ["乙（鋒面通過臺灣上空）", "甲（高氣壓中心 H 籠罩臺灣）"], ans: 0, explanation: "《答案》乙\n詳解：衛星雲圖上的長條狀雲帶對應地面天氣圖上的鋒面（乙）。" },
-            {
-                type: "GROUP",
-                title: "【看圖回答問題】四杯水溶液的石蕊試紙、導電性與蝶豆花檢驗（第五大題第 14 題）",
-                passage: "桌上有四個燒杯，分別裝了「食鹽水、小蘇打水、砂糖水、檸檬汁」，檢測結果如下表（✕表示不易導電，○表示容易導電）：\n• 甲：紅色試紙【不變色】｜藍色試紙【不變色】｜導電性：✕\n• 乙：紅色試紙【不變色】｜藍色試紙【變色】 ｜導電性：○\n• 丙：紅色試紙【變色】 ｜藍色試紙【不變色】｜導電性：○\n• 丁：紅色試紙【不變色】｜藍色試紙【不變色】｜導電性：○",
-                subQuestions: [
-                    { type: "MC", q: "(1) 食鹽水、(2) 小蘇打水、(3) 砂糖水、(4) 檸檬汁，分別為哪一個代號？", options: ["(1)食鹽水：丁、 (2)小蘇打水：丙、 (3)砂糖水：甲、 (4)檸檬汁：乙", "(1)食鹽水：甲、 (2)小蘇打水：乙、 (3)砂糖水：丁、 (4)檸檬汁：丙", "(1)食鹽水：丁、 (2)小蘇打水：乙、 (3)砂糖水：甲、 (4)檸檬汁：丙"], ans: 0, explanation: "《答案》(1)丁 (2)丙 (3)甲 (4)乙" },
-                    { type: "MC", q: "(5) 如果用蝶豆花瓣汁進行酸鹼性檢驗，顏色會呈現偏紫色的是（ ），顏色會呈現偏綠色的是（ ）。", options: ["偏紫色：乙； 偏綠色：丙", "偏紫色：丙； 偏綠色：乙", "偏紫色：甲； 偏綠色：丁"], ans: 0, explanation: "《答案》(5) 乙；丙" }
+                    { q: "(1) 甲、乙、丙三組電磁鐵中，哪一組能吸起最多迴紋針？", options: ["甲", "乙", "丙", "三組一樣多"], ans: 2, explanation: "《答案》丙\n詳解：丙的線圈圈數最多（90 圈），磁力最強。" },
+                    { q: "(2) 接續第 (1) 題，判斷的理由是什麼？", options: ["在串聯電池數量相同的情況下，丙的漆包線圈數最多，故磁力最強", "丙的電池數量比甲和乙多", "丙的漆包線顏色最深", "丙沒有放入鐵棒"], ans: 0, explanation: "《答案》在串聯電池數量相同的情況下，丙的漆包線圈數最多，故磁力最強\n詳解：甲乙丙都是串聯 2 個電池，線圈數越多，電磁鐵磁力越強。" },
+                    { q: "(3) 如果想要證明「電池串聯數量會影響電磁鐵的磁力大小」，應該用哪兩組電磁鐵來進行實驗？", options: ["甲和乙", "乙和丙", "甲和丁", "丙和丁"], ans: 2, explanation: "《答案》甲和丁\n詳解：甲和丁的線圈圈數都是 10 圈（控制變因），只有電池串聯數量不同（甲 2 個、丁 1 個，操縱變因）。" },
+                    { q: "(4) 接續第 (3) 題，這兩組中哪一組能吸起較多迴紋針？為什麼？", options: ["甲，在線圈圈數相同的情況下，甲的電池串聯數量較多，磁力較強", "丁，電池越少磁力越強", "兩組一樣多，因為線圈都是 10 圈", "無法比較"], ans: 0, explanation: "《答案》甲，在線圈圈數相同的情況下，甲的電池串聯數量較多，磁力較強\n詳解：串聯越多電池，電流越大，電磁鐵磁力越強。" }
                 ]
             },
 
-            // ---------------- 六、回答問題 (完整題組與單題 1~10) ----------------
-            { type: "MC", q: "【減少水足跡】想一想，下列哪些行為可以減少水足跡？（第六大題第 1 題）\n(1)用洗米水來澆花 (2)洗澡時盡量淋浴 (3)將食物吃完，避免浪費食物 (4)多吃肉，少吃蔬菜 (5)使用雨撲滿回收雨水再利用 (6)用水時將水龍頭開到最大", options: ["可以減少水足跡(○)：(1)(2)(3)(5)； 不可以(×)：(4)(6)", "可以減少水足跡(○)：(1)(4)(6)； 不可以(×)：(2)(3)(5)", "全部都可以減少水足跡"], ans: 0, explanation: "《答案》(1)○；(2)○；(3)○；(4)×；(5)○；(6)×\n詳解：(4)肉類的生產需消耗大量飼料作物灌溉水，多吃肉會增加個人水足跡；(6)用水時水龍頭不可開太大，或是使用省水水龍頭。" },
-            { type: "MC", q: "【日記推理】小琪在日記寫到：「今天清晨時，我打開窗戶，看見窗外綠葉紛紛穿上了一件件薄薄的白衣，想必是昨晚寒冷，辛苦的水精靈怕小葉子凍著，為它們一一穿上的吧！但或許是太累了，精靈們忘了幫大地蓋上棉被。」請推測當時的季節、氣溫或天氣狀況。（第六大題第 2 題）", options: ["冬季，晴朗無風，氣溫接近或低於 0℃（因為地上無雪，葉子上形成的是霜）", "夏季，狂風暴雨，氣溫高於 30℃", "春季，陰雨連綿，氣溫約 25℃"], ans: 0, explanation: "《答案》冬季，晴朗無風，氣溫接近或低於0℃。\n詳解：因為地上無雪，所以葉子上形成的是霜。" },
-            { type: "MC", q: "【溶解重量比較】小美調配砂糖水，慢慢將砂糖加入水中均勻混合攪拌，直到完全溶解看不見顆粒。此時，溶解後的砂糖水重量和溶解前的水比較，哪一個比較重？為什麼？（第六大題第 3 題）", options: ["溶解後的砂糖水比較重；因為砂糖水中含有砂糖和水（溶質的重量＋溶劑的重量＝溶液的重量）", "溶解前的水比較重；因為砂糖溶解後會讓水變輕", "兩者一樣重；因為砂糖看不見就代表重量消失了"], ans: 0, explanation: "《答案》溶解後的砂糖水；因為砂糖水中含有砂糖和水。\n詳解：溶質的重量＋溶劑的重量＝溶液的重量，因此溶解後的砂糖水比溶解前（只有溶劑）的重量來得重。" },
-            { type: "MC", q: "【導電性實驗接線檢查】測試水溶液的導電性時，下圖的連接方式正確嗎？為什麼？（第六大題第 4 題）", svg: SVGS.wrongLedBeaker, options: ["不正確，因為發光二極體的長腳端要接在由電池正極出來的電線上，短腳端要接在由電池負極出來的電線上", "正確，因為發光二極體沒有方向性，隨便接都會亮"], ans: 0, explanation: "《答案》不正確，因為發光二極體的長腳端要接在由電池正極出來的電線上，短腳端要接在由電池負極出來的電線上。" },
-            { type: "MC", q: "【導電與不導電水溶液舉例】請分別選出一種「容易導電」和「不易導電」的水溶液。（第六大題第 5 題）", options: ["(1)容易導電：小蘇打水、食鹽水、醋； (2)不易導電：砂糖水、酒精水溶液、純水", "(1)容易導電：砂糖水、純水； (2)不易導電：食鹽水、醋"], ans: 0, explanation: "《答案》(1)小蘇打水、食鹽水；(2)砂糖水、酒精水溶液（以上答案僅供參考）。" },
+            // ---------------- 七、隨堂練習 第 8 回 (3-1 動物的運動與分類) ----------------
+            { type: "TF", q: "章魚是利用肌肉拉動骨骼運動。", ans: false, explanation: "《答案》×\n詳解：章魚體內沒有骨骼，是利用腕足肌肉的收縮和噴水來運動。" },
+            { type: "TF", q: "當我們彎曲手臂時，手臂內側的肌肉會收縮，外側的肌肉會舒張。", ans: true, explanation: "《答案》○\n詳解：手臂彎曲時，內側肌肉收縮、外側肌肉舒張。" },
+            { type: "TF", q: "動物運動時需要肌肉、骨骼和關節互相配合，所以只要缺少其中一種構造，就一定無法運動。", ans: false, explanation: "《答案》×\n詳解：像蚯蚓、蝸牛、章魚等沒有骨骼和關節，仍可利用肌肉的收縮與舒張來運動。" },
+            { type: "TF", q: "狗和鴿子都是利用四肢肌肉、骨骼和關節的配合，來做出走、跑、跳等動作。", ans: false, explanation: "《答案》×\n詳解：鴿子是利用翅膀飛翔、兩隻腳行走，並非用四肢走、跑、跳。" },
+            { type: "TF", q: "可以依據「有沒有翅膀」這個分類標準，將蛙和麻雀分成兩類。", ans: true, explanation: "《答案》○\n詳解：麻雀有翅膀、蛙沒有翅膀，可以分成兩類。" },
+            { type: "MC", q: "下列有關骨骼的敘述，哪一項是正確的？", options: ["可以保護人體", "可以收縮產生運動", "可以主動產生運動", "柔軟有彈性"], ans: 0, explanation: "《答案》① 可以保護人體\n詳解：骨骼堅硬，能支撐身體並保護內部器官；肌肉才能收縮產生力量帶動骨骼運動。" },
+            { type: "MC", q: "下列哪一組動物都不具有骨骼和關節的構造？", options: ["狗、龜", "蛙、蚯蚓", "章魚、蚯蚓", "河蚌、鴿子"], ans: 2, explanation: "《答案》③ 章魚、蚯蚓\n詳解：章魚和蚯蚓都屬於無脊椎動物，沒有骨骼和關節。" },
+            { type: "MC", q: "人和蝸牛都具有下列哪一項特徵呢？", options: ["身體裡具有骨骼", "用兩隻腳走、跑、跳", "用腹足爬行", "身體裡具有肌肉"], ans: 3, explanation: "《答案》④ 身體裡具有肌肉\n詳解：人和蝸牛都是利用肌肉的收縮與舒張來運動。" },
+            { type: "MC", q: "手臂伸直時，手臂肌肉是如何運作的？", options: ["內側、外側肌肉舒張", "內側、外側肌肉收縮", "內側肌肉收縮，外側肌肉舒張", "內側肌肉舒張，外側肌肉收縮"], ans: 3, explanation: "《答案》④ 內側肌肉舒張，外側肌肉收縮\n詳解：手臂伸直時，內側肌肉舒張、外側肌肉收縮。" },
+            { type: "MC", q: "下列哪一個特徵「無法」將鴨和虎分成兩類？", options: ["有腳、沒有腳", "是四隻腳、不是四隻腳", "有蹼、沒有蹼", "有翅膀、沒有翅膀"], ans: 0, explanation: "《答案》① 有腳、沒有腳\n詳解：鴨（兩隻腳）和虎（四隻腳）都有腳，因此「有腳、沒有腳」無法將牠們分成兩類。" },
             {
                 type: "GROUP",
-                title: "【碳足跡比較題組】雲林柳橙與美國進口柳橙（第六大題第 6 題）",
-                passage: "下面分別是雲林出產的柳橙和美國進口的柳橙運送到臺北市場的路線與碳足跡表格：\n• 雲林出產：雲林 →（貨車）→ 臺北\n• 美國進口：美國 →（飛機）→ 桃園國際機場 →（貨車）→ 臺北\n• 運送方式碳足跡：A. 貨車 158 公克/公里、 B. 飛機 285 公克/公里",
+                title: "二分法動物分類練習（隨堂第 8 回）",
+                svg: SVGS.classificationQuiz8,
+                passage: "小妍準備用二分法將「ㄅ.虎、ㄆ.麻雀、ㄇ.蚯蚓、ㄈ.壁虎」進行分類，請協助她將正確的動物代號填入 ①～④ 空格中：",
                 subQuestions: [
-                    { type: "MC", q: "1. 雲林出產的柳橙使用什麼方式運送到臺北的市場？ 2. 美國進口的柳橙使用什麼方式運送到臺北的市場？", options: ["1. 貨車； 2. 飛機和貨車", "1. 飛機； 2. 只有貨車"], ans: 0, explanation: "《答案》1. 貨車  2. 飛機和貨車" },
-                    { type: "MC", q: "3. 在臺北購買哪一個地方出產的柳橙，運送過程的碳足跡較小？ 4. 若要減緩地球暖化，你應該選擇購買雲林或是美國出產的柳橙？為什麼呢？", options: ["3. 雲林； 4. 雲林，因為所產生的碳足跡較少", "3. 美國； 4. 美國，因為空運速度最快"], ans: 0, explanation: "《答案》3. 雲林  4. 雲林，因為所產生的碳足跡較少。" }
-                ]
-            },
-            { type: "MC", q: "【鹼性水溶液與滴管注意事項】請選出「鹼性水溶液」的辨別方法、常見例子，以及吸取不同水溶液時要注意的事情。（第六大題第 7、8 題）", options: ["(1)滴在紅色石蕊試紙上變藍色、藍色石蕊試紙不變色；(2)常見有氨水、石灰水、小蘇打水；(3)吸取不同水溶液時要用不同的滴管（或清洗乾淨），不可混用以免汙染", "(1)滴在藍色石蕊試紙上變紅色；(2)常見有檸檬汁、醋；(3)同一支滴管不必清洗可直接吸取所有水溶液"], ans: 0, explanation: "《答案》7.(1)將水溶液滴在紅色石蕊試紙上會變成藍色；滴在藍色石蕊試紙上不變色，這種水溶液就是「鹼性水溶液」。(2)氨水、石灰水、小蘇打水。\n8.吸取不同的水溶液時要用不同的滴管，不可混用，以免水溶液被汙染而影響實驗的準確性。" },
-            { type: "MC", q: "【比較雨與雪的不同】請分別從「水的形態」及「形成條件」來比較雨與雪的不同。（第六大題第 9 題）", options: ["• 雨：液態｜雲中的小水滴或冰晶聚集變大、變重，小水滴掉落，或冰晶掉落時融化。\n• 雪：固態｜雲中的冰晶聚集變大、變重，落地時沒有融化。", "• 雨：固態｜落地時沒有融化。\n• 雪：液態｜冰晶掉落時融化。"], ans: 0, explanation: "《答案》雨：液態（雲中的小水滴或冰晶聚集變大、變重，小水滴掉落，或冰晶掉落時融化）；雪：固態（雲中的冰晶聚集變大、變重，落地時沒有融化）。" },
-            { type: "MC", q: "【蝶豆花變色魔術】小林將蝶豆花瓣汁滴入醋後變成「紫色」，接著緩慢加入小蘇打水，發現混合後先變成「藍色」，最後變成「綠色」。請說明溶液酸鹼性的變化順序。（第六大題第 10 題）", options: ["酸性變成中性，再變成鹼性", "鹼性變成中性，再變成酸性", "中性變成酸性，再變成鹼性"], ans: 0, explanation: "《答案》酸性變成中性，再變成鹼性。" },
-
-            // ---------------- 七、勾選題 (完整題組與單題 1~14) ----------------
-            { type: "MC", q: "【減少碳足跡】日常生活中，透過減少碳足跡可以使地球環境永續發展，下列哪些作法是正確的？（第七大題第 1 題）\n(1)買菜時選購當季食材 (2)多吃蔬果少吃肉 (3)用餐時將食物吃光，不浪費食物 (4)多搭乘大眾運輸工具 (5)每次購物時都向店家購買購物袋 (6)使用一次性餐具", options: ["(1)(2)(3)(4)", "(1)(5)(6)", "(2)(4)(5)(6)"], ans: 0, explanation: "《答案》(1)(2)(3)(4)" },
-            { type: "MC", q: "【石蕊試紙不變色】下列哪些水溶液會使紅色石蕊試紙和藍色石蕊試紙都不變色？（第七大題第 2 題）\n(1)醋 (2)食鹽水 (3)砂糖水 (4)汽水", options: ["(2)食鹽水、(3)砂糖水", "(1)醋、(4)汽水", "(1)醋、(2)食鹽水"], ans: 0, explanation: "《答案》(2)(3)" },
-            {
-                type: "GROUP",
-                title: "【發光二極體測試導電性題組】甲、乙水溶液測試結果（第七大題第 3 題）",
-                passage: "小翔用發光二極體測試甲、乙水溶液的導電性，結果如下表：\n• 甲水溶液：發光二極體【不亮】\n• 乙水溶液：發光二極體【亮】",
-                subQuestions: [
-                    { type: "MC", q: "(1) 小翔將發光二極體連接到電路時，長腳端和短腳端分別要連接在電池的哪一極？", options: ["A. 長腳端：正極、短腳端：負極", "B. 長腳端：負極、短腳端：正極"], ans: 0, explanation: "《答案》(1) A" },
-                    { type: "MC", q: "(2) 根據實驗紀錄表，哪一種水溶液容易導電？ (3) 這一種水溶液可能為下列何者？", options: ["(2) B. 乙； (3) B. 食鹽水", "(2) A. 甲； (3) A. 砂糖水"], ans: 0, explanation: "《答案》(2) B  (3) B" }
-                ]
-            },
-            { type: "MC", q: "【觀察類似霜的物質】下列哪一種作法最有可能在杯壁外側觀察到類似霜的物質？（第七大題第 4 題）", options: ["(1) 在鋼杯中裝冰塊和常溫水", "(2) 在鋼杯中裝冰塊、常溫水和食鹽", "(3) 在鋼杯中裝常溫水", "(4) 在鋼杯中裝熱水"], ans: 1, explanation: "《答案》(2) 在鋼杯中裝冰塊、常溫水和食鹽。" },
-            { type: "MC", q: "【水溶液的敘述】下列關於水溶液的敘述，哪些是正確的？（第七大題第 5 題）\n(1)洗碗精、汽水、生理食鹽水等都是日常生活中常見的水溶液。\n(2)一定量的水能溶解的物質量是有限的。\n(3)物質溶解在水中後，雖然看不到顆粒，但是物質仍然是存在的。\n(4)只要水溶液的顏色相同，就表示是同一種水溶液。", options: ["(1)(2)(3)", "(1)(2)(4)", "(2)(3)(4)"], ans: 0, explanation: "《答案》(1)(2)(3)\n詳解：關於「水溶液的溶解」，有下列結論：\n1.固定水量中，溶解固定量的溶質。\n2.溶質在水中溶解形成「水溶液」，水溶液重量等於溶質量和水量的總和。\n3.不同的溶質，在固定水量中的溶解量不相同。\n4.物質「溶解」在水中，並不是「消失」了，而是變成我們看不見的形態存在水中。" },
-            { type: "MC", q: "【減緩地球暖化行動】為了減緩地球暖化和氣候變遷的影響，我們可以從日常生活中做起，下列哪些行動可以達到這項目標？（第七大題第 6 題）\n①做好資源回收 ②不隨手關水龍頭 ③自備購物袋 ④搭乘大眾運輸工具", options: ["①③④", "①②③", "②④"], ans: 0, explanation: "《答案》①③④" },
-            { type: "MC", q: "【溫室氣體勾選】下列哪些是溫室氣體？（第七大題第 7 題）\n(1)氧氣 (2)水蒸氣 (3)氮氣 (4)甲烷 (5)氟氯碳化物 (6)氧化亞氮", options: ["(2)(4)(5)(6)", "(1)(3)", "(1)(2)(3)(4)"], ans: 0, explanation: "《答案》(2)(4)(5)(6)\n詳解：大氣中能夠吸收熱能的氣體，例如二氧化碳、水蒸氣、甲烷、氧化亞氮和氟氯碳化物等，稱為溫室氣體；氧氣、氮氣不是溫室氣體。" },
-            { type: "MC", q: "【發光二極體連接圖】觀察發光二極體連接電池的四種方式：\n• (1) 兩條電線都接在長腳上\n• (2) 兩條電線都接在短腳上\n• (3) 長腳接電池正極、短腳接電池負極（如上圖乙）\n• (4) 長腳接電池負極、短腳接電池正極（如上圖甲）\n請問哪一項連接方式是正確的？（第七大題第 8 題）", svg: SVGS.ledConnectCompare, options: ["(3) 長腳接電池正極、短腳接電池負極", "(1) 兩條線都接長腳", "(2) 兩條線都接短腳", "(4) 長腳接電池負極、短腳接電池正極"], ans: 0, explanation: "《答案》(3)" },
-            { type: "MC", q: "【雲的敘述】下列關於天空中的雲，哪些敘述是正確的？（第七大題第 9 題）\n□甲. 雲的主要組成成分與地面附近形成的霧相同。\n□乙. 因為高空的氣溫低，所以雲都是以冰晶的方式存在。\n□丙. 如果雲中的冰晶在掉落地面的過程中沒有融化，就會形成雪。\n□丁. 如果雲中的冰晶在掉落地面的過程中融化，就會形成雨。", options: ["甲、丙、丁", "甲、乙、丙", "乙、丙、丁"], ans: 0, explanation: "《答案》甲丙丁" },
-            { type: "MC", q: "【鐵湯匙電路裝置】發光二極體用電線連接兩支鐵湯匙，並將鐵湯匙放在燒杯中，請問下列哪些電路裝置中的發光二極體會亮？（第七大題第 10 題）\n○(1)燒杯裡沒有任何物質（兩湯匙分開） ○(2)燒杯裡裝有食鹽水 ○(3)空燒杯裡的鐵湯匙交疊 ○(4)燒杯裡裝有細沙", options: ["(2)(3)", "(1)(4)", "(2)(3)(4)"], ans: 0, explanation: "《答案》(2)(3)\n詳解：利用食鹽水或將鐵湯匙交疊等方式，可以形成通路，使電路中的發光二極體發亮。" },
-            { type: "MC", q: "【分離食鹽方法】下列哪些方法可以分離出溶解在水中的食鹽？（第七大題第 11 題）\n①放在通風處 ②用火源加熱 ③加更多食鹽 ④放在太陽下", options: ["①②④", "①②③", "②③④"], ans: 0, explanation: "《答案》①②④" },
-            {
-                type: "GROUP",
-                title: "【梅雨鋒面題組】五月地面天氣圖與氣象預報（第七大題第 12、13 題）",
-                svg: SVGS.weatherSymbols6,
-                passage: "小綠發現進入五月之後天氣變得較不穩定，上網找到臺灣上空有「三角形與半圓形交錯（如符號 3）」的地面天氣圖；同時中央氣象署預報指出：「隨著新一波梅雨鋒面抵達，各地今起有雨，可望紓解中南部旱象。」",
-                subQuestions: [
-                    { type: "MC", q: "1. 圖中為何種鋒面？ 2. 雨量會有什麼變化？ 3. 這段期間的天氣變化稱為？", options: ["1. (3)滯留鋒； 2. (1)增加； 3. (1)梅雨季節", "1. (1)冷鋒； 2. (2)減少； 3. (2)颱風季節"], ans: 0, explanation: "《答案》1.(3)  2.(1)  3.(1)" },
-                    { type: "MC", q: "(1) 由上述氣象預報來判斷，發布日期可能為下列何時？ (2) 下列哪一個天氣符號是帶來梅雨的鋒面（①冷鋒、②暖鋒、③滯留鋒）？", options: ["(1) ②端午節； (2) ③滯留鋒", "(1) ①農曆春節； (2) ①冷鋒", "(1) ③耶誕節； (2) ②暖鋒"], ans: 0, explanation: "《答案》(1)②端午節  (2)③滯留鋒" }
-                ]
-            },
-            { type: "MC", q: "【三杯水溶液石蕊試紙檢驗】小晴利用石蕊試紙檢驗三杯水溶液（可能是食鹽水、醋和小蘇打水），結果如下：\n• 甲：紅色石蕊試紙【不變色】、藍色石蕊試紙【變紅色】\n• 乙：紅色石蕊試紙【不變色】、藍色石蕊試紙【不變色】\n• 丙：紅色石蕊試紙【變藍色】、藍色石蕊試紙【不變色】\n下列哪些敘述是正確的？（第七大題第 14 題）\n(1)甲是酸性水溶液 (2)乙是中性水溶液 (3)丙是鹼性水溶液 (4)小蘇打水可能是甲 (5)醋可能是丙 (6)食鹽水可能是乙", options: ["(1)(2)(3)(6)", "(1)(2)(4)(5)", "(3)(4)(5)(6)"], ans: 0, explanation: "《答案》(1)(2)(3)(6)\n詳解：根據表中結果，可知甲是酸性水溶液，乙是中性水溶液，丙是鹼性水溶液。因此甲是醋，乙是食鹽水，丙是小蘇打水。" },
-
-            // ---------------- 八、活用題 (完整素養題組 1~8，同頁不切開) ----------------
-            {
-                type: "GROUP",
-                title: "【素養活用題組 1】南部旱象、人工降雨與「模擬雲和霧的形成」（第八大題第 1 題）",
-                svg: SVGS.cloudJarExp,
-                passage: "連續幾個月沒下雨，南部水庫水位持續下探，旱象嚴重。住在臺南市的小華今天上學經過操場時，發現草尖掛著幾顆晶瑩的露珠，他覺得奇怪：「既然地上有露水，為什麼天空就是不下雨呢？」\n後來，他想起昨晚的新聞報導：「中央氣象署正密切監控雲層，準備趁著微弱鋒面到達時進行人工降雨，工作人員會在地面燃燒發煙劑，或由飛機噴撒鹽粉，利用增加凝結核的方式來催雨。」這讓他想到自然課曾進行過「模擬雲和霧的形成」實驗，實驗步驟如下：\n(1) 在錐形瓶中倒入熱水，並將點燃的線香伸入瓶中。\n(2) 在錐形瓶瓶口放一袋冰塊。\n(3) 一段時間後移開冰袋，可以看見瓶口有白煙。",
-                subQuestions: [
-                    { type: "MC", q: "1. 關於「模擬雲和霧的形成」實驗，下列哪一個說法正確？", options: ["① 冰袋是為了提供熱，讓水加速蒸發", "② 白煙是熱水直接變成的冰晶", "③ 水蒸氣遇冷會凝結成小水滴", "④ 瓶底的熱水是為了冷卻瓶內的空氣"], ans: 2, explanation: "《答案》1. ③ 水蒸氣遇冷會凝結成小水滴" },
-                    { type: "MC", q: "2. 新聞中提到人工增雨需「燃燒發煙劑」提供凝結核，這與實驗中哪一部分的作用最相似？", options: ["① 瓶口的冰袋", "② 點燃的線香", "③ 瓶底的熱水", "④ 錐形瓶本身"], ans: 1, explanation: "《答案》2. ② 點燃的線香" },
-                    { type: "MC", q: "3. 小華發現清晨的草地上是「露」，但高山地區的草地上卻可能出現「霜」。你認為「露」和「霜」在形成時的氣溫有何差異？", options: ["露是在 0℃ 以上形成，霜是在 0℃ 以下形成", "露是在 0℃ 以下形成，霜是在 0℃ 以上形成", "兩者形成氣溫沒有差異"], ans: 0, explanation: "《答案》3. 露是在0℃以上形成，霜是在0℃以下形成。" },
-                    { type: "MC", q: "4. 如果在完全沒有雲層、水氣極少的晴空下進行人工增雨，你認為效果好不好呢？理由是什麼？", options: ["效果不好；因為缺乏水蒸氣（水氣不足）", "效果好；因為晴天視線良好"], ans: 0, explanation: "《答案》4. 效果不好；缺乏水蒸氣。" }
+                    { q: "① 「是四隻腳」且「有毛」的動物是？", options: ["ㄅ. 虎", "ㄆ. 麻雀", "ㄇ. 蚯蚓", "ㄈ. 壁虎"], ans: 0, explanation: "《答案》ㄅ\n詳解：虎是四隻腳且身上有毛的哺乳類。" },
+                    { q: "② 「是四隻腳」且「沒有毛」的動物是？", options: ["ㄅ. 虎", "ㄆ. 麻雀", "ㄇ. 蚯蚓", "ㄈ. 壁虎"], ans: 3, explanation: "《答案》ㄈ\n詳解：壁虎是四隻腳且身上沒有毛的爬蟲類。" },
+                    { q: "③ 「不是四隻腳」且「有翅膀」的動物是？", options: ["ㄅ. 虎", "ㄆ. 麻雀", "ㄇ. 蚯蚓", "ㄈ. 壁虎"], ans: 1, explanation: "《答案》ㄆ\n詳解：麻雀是兩隻腳且有翅膀。" },
+                    { q: "④ 「不是四隻腳」且「沒有翅膀」的動物是？", options: ["ㄅ. 虎", "ㄆ. 麻雀", "ㄇ. 蚯蚓", "ㄈ. 壁虎"], ans: 2, explanation: "《答案》ㄇ\n詳解：蚯蚓沒有腳也沒有翅膀。" }
                 ]
             },
             {
                 type: "GROUP",
-                title: "【素養活用題組 2】取回食鹽與小新帶白砂糖水進遊戲室（第八大題第 2、3 題）",
-                passage: "• 第 2 題情境：媽媽不小心將食鹽打翻在水杯中，請利用家裡現成的器具設計一個簡單的方法，從食鹽水中取回顆粒狀的食鹽。\n• 第 3 題情境：學校的遊戲室規定進入只能帶水，不可以帶其他任何物品。有一天遊戲室裡發現地上有白砂糖的顆粒，前一天只有調皮的小新進去過，而且他堅持只帶了一瓶水進去。聰明的柯南老師很快就發現小新的詭計！",
+                title: "手臂彎曲與伸直的肌肉變化（隨堂第 8 回）",
+                svg: SVGS.armFlexExtend,
+                passage: "當手臂彎曲或伸直時，手臂內側與外側的肌肉會如何變化呢？（A.收縮、B.舒張）",
                 subQuestions: [
-                    { type: "MC", q: "(1) 針對第 2 題：如何從打翻的食鹽水中取回顆粒狀的食鹽？", options: ["先將食鹽水溶液過濾出沙子等雜質，再將食鹽水溶液放置於通風處或加熱，待水分完全蒸發，便可獲得食鹽結晶", "將食鹽水放入冰箱冷凍庫結冰，即可分離出食鹽結晶", "持續加入更多自來水，食鹽就會浮上水面"], ans: 0, explanation: "《答案》先將食鹽水溶液，過濾出沙子等雜質，再將食鹽水溶液放置於通風處或加熱，一段時間後，待水分完全蒸發，便可獲得食鹽結晶。\n詳解：原本溶解在水中的食鹽，因為水分蒸發後，又會慢慢變成顆粒狀的食鹽。" },
-                    { type: "MC", q: "(2) 針對第 3 題：請問小新是怎麼辦到的？", options: ["小新帶了白砂糖水溶液進入遊戲室，將白砂糖水倒在地面上，等水蒸發後，地面上就會留有白砂糖的顆粒", "小新帶的純水在地板上自己變成了白砂糖", "空氣中的氧氣遇冷結晶變成白砂糖"], ans: 0, explanation: "《答案》小新帶了白砂糖水溶液進入遊戲室，將白砂糖水倒在地面上，等水蒸發後，地面上就會留有白砂糖的顆粒。\n詳解：白砂糖完全溶解在水中，水溶液呈現透明無色，外觀與水相同。" }
-                ]
-            },
-            {
-                type: "GROUP",
-                title: "【素養活用題組 3】三杯食鹽水的總重量計算與蒸發實驗（第八大題第 4 題）",
-                passage: "小廷準備甲、乙、丙三個重量相同的燒杯，分別裝入 30 毫升的水，並在這三杯水中加入不同平匙數的食鹽，攪拌至完全溶解，如下表：\n• 甲杯：加入 2 平匙 ｜ 水溶液總重量（含燒杯）＝ 88 克\n• 乙杯：加入 3 平匙 ｜ 水溶液總重量（含燒杯）＝ ？ 克\n• 丙杯：加入 4 平匙 ｜ 水溶液總重量（含燒杯）＝ 98 克",
-                subQuestions: [
-                    { type: "MC", q: "(1) 根據「物質溶解前、後總重量不會改變」原理，已知每平匙食鹽為 5 克重，則乙杯的總重量應為多少克重？", options: ["93 克重", "90 克重", "95 克重"], ans: 0, explanation: "《答案》(1) 93\n詳解：由甲杯可算出裝有30毫升水的燒杯為78克重，所以乙杯總重量為78克重＋15克重＝93克重。" },
-                    { type: "MC", q: "(2) 實驗後，小廷將甲、乙、丙三杯食鹽水分別倒入淺盤中，並放在通風處直到水分完全蒸發，則哪一杯留下的食鹽會最多？", options: ["甲杯", "乙杯", "丙杯"], ans: 2, explanation: "《答案》(2) 丙\n詳解：水分完全蒸發後，原本溶解的食鹽會留下，所以丙杯留下的食鹽最多。" }
-                ]
-            },
-            {
-                type: "GROUP",
-                title: "【素養活用題組 4】食鹽水、汽水和食用醋的溶質形態（第八大題第 5 題）",
-                passage: "食鹽水、汽水和食用醋都是生活中常見的水溶液，請回答下列問題：",
-                subQuestions: [
-                    { type: "MC", q: "(1) 下列關於這三種水溶液的敘述，哪些是正確的？\n□A. 這三種水溶液都是混合物\n□B. 食鹽水中的食鹽，屬於溶質。\n□C. 汽水中的二氧化碳，屬於溶劑。\n□D. 醋與水一樣都是液體，所以食用醋不屬於混合物。", options: ["A、B", "C、D", "A、B、C"], ans: 0, explanation: "《答案》(1) AB" },
-                    { type: "MC", q: "(2) 這三種水溶液中，溶質分別為固態、液態還是氣態？ (3) 除了這三種外，還有哪些生活中常見的水溶液？", options: ["A.食鹽水：固態、B.汽水：氣態、C.食用醋：液態；常見還有洗衣精、洗碗精、砂糖水", "A.食鹽水：液態、B.汽水：固態、C.食用醋：氣態"], ans: 0, explanation: "《答案》(2) A.固態、B.氣態、C.液態； (3) 洗衣精、洗碗精（答案僅供參考）。" }
-                ]
-            },
-            {
-                type: "GROUP",
-                title: "【素養活用題組 5】風景圖中的雲霧與唐詩《尋隱者不遇》（第八大題第 6 題）",
-                svg: SVGS.mountainCloudFog,
-                passage: "上方是一幅山景圖，雲霧繚繞（A 位於山峰上方高空，B 位於半山腰處，山下大樹旁站著人與牛羊）。請看圖回答下面問題：",
-                subQuestions: [
-                    { type: "MC", q: "(1) 站在大樹下的人，抬頭看到山上的 A、B 兩團，會覺得應該是什麼？", options: ["① A、B 都是雲", "② A 是雲、B 是霧", "③ A、B 都是霧", "④ A 是霧、B 是雲"], ans: 0, explanation: "《答案》(1) ① A、B都是雲" },
-                    { type: "MC", q: "(2) 如果人爬上了山，進入 B 的範圍內，他們看到的 A、B 兩團，應該是什麼？", options: ["① A、B 都是雲", "② A 是雲、B 是霧", "③ A、B 都是霧", "④ A 是霧、B 是雲"], ans: 1, explanation: "《答案》(2) ② A是雲、B是霧" },
-                    { type: "MC", q: "(3) 如果將「松下問童子，言師採藥去。只在此山中，雲深不知處。」（唐‧賈島‧《尋隱者不遇》）這首詩套用在上圖的情境中，請問這首詩中，誰在 B 的範圍內？", options: ["① 與童子對話的人", "② 童子", "③ 師父", "④ 賈島"], ans: 2, explanation: "《答案》(3) ③ 師父\n詳解：與童子對話的人及童子看到了遠山的雲（A、B），以他們的角度，師父在山中採藥是在「雲（B）」中，但是師父自己感受到的是霧。賈島是作者，不在詩中。" }
-                ]
-            },
-            {
-                type: "GROUP",
-                title: "【素養活用題組 6】自然環境中的水循環與冬晨玻璃白霧（第八大題第 7、8 題）",
-                passage: "自然環境中，不同形態的水會怎麼循環呢？同時在寒冷的冬天早晨，小芳發現教室玻璃上出現了一片白霧。請回答下列問題：",
-                subQuestions: [
-                    { type: "MC", q: "1. 自然環境中的水循環過程：水 → 蒸發成【(1)】→ 冷卻成【(2)】→ 掉落成【(3)】→ 匯集成【(4)】。請問 (1)～(4) 依序為何？", options: ["(1)水蒸氣 → (2)雲 → (3)雨、雪、雹 → (4)地表水或地下水", "(1)雲 → (2)水蒸氣 → (3)霧 → (4)冰晶"], ans: 0, explanation: "《答案》1. (1)水蒸氣 (2)雲 (3)雨、雪、雹 (4)地表水或地下水" },
-                    { type: "MC", q: "2. 下列關於水循環的敘述，哪些是正確的？\n□① 地下水會一直保持在地下，不會進入水循環。\n□② 雪融化後會變成水，水會蒸發成水蒸氣，回到空氣中。\n□③ 植物吸收的水分，會透過蒸散作用回到空氣中。\n□④ 當陸地上的水匯集後流入大海，水循環就結束了。", options: ["②、③", "①、④", "①、②、③"], ans: 0, explanation: "《答案》2. ②③" },
-                    { type: "MC", q: "3. 同學們對冬天早晨「教室玻璃上白霧的成因」進行討論，下列誰的敘述是正確的(○)？\n(1)小翔說：「空氣中有水蒸氣，水蒸氣是看不見的。」\n(2)君君說：「玻璃上的白霧是水蒸氣，只是聚集在一起才看得見。」\n(3)大華說：「玻璃上的白霧和雲的成因相同，都是水蒸氣遇冷形成的。」\n(4)彤彤說：「玻璃上的白霧是固態的冰晶。」\n(5)阿瑞說：「玻璃上的白霧是灰塵與水蒸氣混合而形成的。」", options: ["正確(○)：(1)小翔、(3)大華； 錯誤(×)：(2)君君、(4)彤彤、(5)阿瑞", "正確(○)：(2)君君、(4)彤彤、(5)阿瑞； 錯誤(×)：(1)小翔、(3)大華"], ans: 0, explanation: "《答案》(1)○；(2)×；(3)○；(4)×；(5)×\n詳解：(2)(4)白霧是小水滴；(5)白霧是水蒸氣遇冷凝結而成的小水滴。" }
+                    { q: "(1) 手臂彎曲時，內側肌肉與外側肌肉分別是什麼狀態？", options: ["內側肌肉 A（收縮），外側肌肉 B（舒張）", "內側肌肉 B（舒張），外側肌肉 A（收縮）", "兩側都 A（收縮）", "兩側都 B（舒張）"], ans: 0, explanation: "《答案》內側肌肉 A（收縮），外側肌肉 B（舒張）" },
+                    { q: "(2) 手臂伸直時，內側肌肉與外側肌肉分別是什麼狀態？", options: ["內側肌肉 A（收縮），外側肌肉 B（舒張）", "內側肌肉 B（舒張），外側肌肉 A（收縮）", "兩側都 A（收縮）", "兩側都 B（舒張）"], ans: 1, explanation: "《答案》內側肌肉 B（舒張），外側肌肉 A（收縮）" }
                 ]
             },
 
-            // ---------------- 九、寫寫看 (完整收錄 1~6) ----------------
-            { type: "MC", q: "【寫寫看】1. 生活中許多活動都會消耗能源，產生二氧化碳，請選出可以減少碳排放的行為； 2. 並選出常見的溫室氣體。（第九大題第 1、2 題）", options: ["1. 減碳行為：多吃蔬果少吃肉、選用在地當季食材、自備環保餐具與購物袋、多搭乘大眾運輸工具； 2. 溫室氣體：二氧化碳、甲烷、水蒸氣、氧化亞氮、氟氯碳化物", "1. 減碳行為：多使用一次性免洗餐具、購買進口食材； 2. 溫室氣體：氧氣、氮氣"], ans: 0, explanation: "《答案》1. 多吃蔬果少吃肉、選用在地食材、多吃當季新鮮蔬果、不使用一次性餐具、不浪費食物、自備環保餐具、多搭乘大眾運輸工具、自備購物袋。\n2. 二氧化碳、甲烷、水蒸氣、氧化亞氮、氟氯碳化物。" },
-            { type: "MC", q: "【寫寫看】3. 用杯子裝水，然後加入白砂糖，如何證明白砂糖完全溶解於水中、看不到白砂糖顆粒以後，白砂糖還在水中呢？ 4. 生活中請舉出兩項可以珍惜水資源的行為。（第九大題第 3、4 題）", options: ["3. 白砂糖完全溶解後，杯子中水溶液重量會增加，水溶液也變甜了（或蒸發水分後可取回砂糖）； 4. 水龍頭不要開太大、使用雨撲滿、避免浪費食物、使用省水設備、用淋浴取代盆浴", "3. 白砂糖溶解後重量會減輕且完全消失； 4. 洗澡一律泡澡且水龍頭開到最大"], ans: 0, explanation: "《答案》3. 白砂糖完全溶解後，杯子中水溶液重量會增加，水溶液也變甜了。由此可知，白砂糖在水中。\n4. 水龍頭不要開太大、使用雨撲滿、避免浪費食物、使用省水設備、盡量二次利用水資源、用淋浴取代盆浴、減少食用加工食物。" },
-            { type: "MC", q: "【寫寫看】5. 隨著全世界出現氣溫上升、極端降雨、降雨過少等現象，可能會造成哪些問題？ 6. 露和霜都是空氣中的水蒸氣變成的，兩者有哪些不一樣的地方？（第九大題第 5、6 題）", options: ["5. 水庫乾涸見底、水庫淤積大量土石、冰河融化消退； 6. 形成時的溫度不同（露在0℃以上，霜在接近或低於0℃）、形態不同（露是液態，霜是固態）、外觀不同（露是透明無色小水滴，霜是白色冰晶）", "5. 氣候更加穩定舒適； 6. 露是固態冰晶（0℃以下），霜是液態小水滴（0℃以上）"], ans: 0, explanation: "《答案》5. 水庫乾涸見底、水庫淤積大量土石、冰河融化消退。\n6. 形成時的溫度不同、形態不同、外觀不同。\n詳解：露的形成溫度在0℃以上，霜在接近或低於0℃；露是液態，霜是固態；露是透明無色的小水滴，霜是白色的冰晶。" },
-
-            // ---------------- 十、科學閱讀 (完整題組 1~4，同頁不切開) ----------------
+            // ---------------- 八、隨堂練習 第 9 回 (3-2 動物的呼吸與組成) ----------------
+            { type: "TF", q: "人體呼吸時，先由鼻吸入空氣，在鼻腔進行氣體交換後，再由鼻排出產生的二氧化碳。", ans: false, explanation: "《答案》×\n詳解：氣體交換是在「肺」中進行，不是在鼻腔。" },
+            { type: "TF", q: "人體內有許多不同的器官系統，器官系統由具有不同功能的器官組成，器官由組織組成，組織由細胞組成。", ans: true, explanation: "《答案》○\n詳解：細胞 → 組織 → 器官 → 器官系統 → 個體。" },
+            { type: "TF", q: "所有動物的主要呼吸器官都與人類相同，是用肺進行氣體交換。", ans: false, explanation: "《答案》×\n詳解：魚類用鰓、昆蟲用氣管等，並非所有動物都用肺呼吸。" },
+            { type: "TF", q: "人體吐氣時，會吐出比空氣中較多的二氧化碳。", ans: true, explanation: "《答案》○\n詳解：細胞進行呼吸作用會產生二氧化碳，因此呼出的氣體含有比一般空氣較多的二氧化碳。" },
+            { type: "TF", q: "澄清石灰水與氧氣混合後會變得混濁，我們可以利用澄清石灰水來檢驗氧氣。", ans: false, explanation: "《答案》×\n詳解：澄清石灰水遇到「二氧化碳」才會變混濁，用來檢驗二氧化碳。" },
+            { type: "MC", q: "一般情況下，空氣從進入人體到排出的過程為何？", options: ["氣管→鼻→肺→鼻→氣管", "鼻→氣管→肺→氣管→鼻", "鼻→肺→氣管→肺→鼻", "肺→氣管→鼻→氣管→肺"], ans: 1, explanation: "《答案》② 鼻→氣管→肺→氣管→鼻\n詳解：吸氣時空氣由鼻進入，經氣管到達肺進行氣體交換，呼氣時再經氣管由鼻排出。" },
+            { type: "MC", q: "下列哪一種動物和人一樣，都是用肺呼吸，進行氣體交換？", options: ["蝗蟲", "金魚", "狗", "蝴蝶"], ans: 2, explanation: "《答案》③ 狗\n詳解：狗是哺乳類，用肺呼吸；蝗蟲和蝴蝶用氣管，金魚用鰓。" },
+            { type: "MC", q: "下列哪一項是鯉魚的主要呼吸器官呢？", options: ["肺", "氣管", "皮膚", "鰓"], ans: 3, explanation: "《答案》④ 鰓\n詳解：鯉魚生活在水中，主要利用鰓進行氣體交換。" },
+            { type: "MC", q: "下列關於人體呼吸系統的敘述，哪一項是「不正確」的？", options: ["由皮膚毛細孔排出空氣", "鼻可吸入空氣", "氣管連接鼻和肺", "肺負責氣體交換"], ans: 0, explanation: "《答案》① 由皮膚毛細孔排出空氣\n詳解：人類呼吸時，氣體是由鼻或口排出，不是由皮膚毛細孔排出。" },
+            { type: "MC", q: "下列人體的器官中，哪一組都是呼吸系統？", options: ["口、胃", "肺、心臟", "鼻、氣管、肺", "肌肉、骨骼、關節"], ans: 2, explanation: "《答案》③ 鼻、氣管、肺\n詳解：鼻、氣管、肺共同組成人體的呼吸系統。" },
             {
                 type: "GROUP",
-                title: "【科學閱讀題組 1】石蕊試紙變色的關鍵（第十大題第 1 題）",
-                passage: "請閱讀文章後，回答下列問題：\n石蕊試紙含有一種化學物質「7-羥基吩噁嗪酮」，是石蕊試紙變色的關鍵。當這一種化學物質碰到酸性水溶液時，結構會產生改變；而碰到鹼性水溶液時，又會變化成另一種結構，這兩種結構分別會反射並吸收不同顏色的光，前者會反射紅光，吸收其他顏色的光，因此我們會看到紅色；後者會反射藍光，吸收其他顏色的光，因此我們會看到藍色，這就是為什麼石蕊試紙可以透過顏色變化來檢驗水溶液酸鹼性的原因。",
+                title: "人體呼吸系統配對（隨堂第 9 回）",
+                svg: SVGS.respiratorySystem,
+                passage: "人體的呼吸系統是由鼻、氣管和肺組成，請依上圖將正確的器官配對填入：",
                 subQuestions: [
-                    { type: "MC", q: "(1) 下列關於石蕊試紙的敘述，哪一項是不正確的？", options: ["① 含有 7-羥基吩噁嗪酮 的化學物質", "② 遇到酸性水溶液會呈現紅色", "③ 遇到鹼性水溶液會呈現藍色", "④ 可以用來檢驗水溶液的導電性"], ans: 3, explanation: "《答案》(1) ④ 可以用來檢驗水溶液的導電性（石蕊試紙是用來檢驗酸鹼性）。" },
-                    { type: "MC", q: "(2) 如果將石蕊試紙滴上一種未知水溶液，結果紅色和藍色石蕊試紙都呈現藍色，這可能是下列哪一種溶液？", options: ["① 小蘇打水", "② 汽水", "③ 食鹽水", "④ 醋"], ans: 0, explanation: "《答案》(2) ① 小蘇打水（鹼性水溶液）。" }
+                    { q: "(1) 圖中 (1) 是哪一個器官？", options: ["A. 鼻", "B. 氣管", "C. 肺"], ans: 0, explanation: "《答案》A. 鼻" },
+                    { q: "(2) 圖中 (2) 是哪一個器官？", options: ["A. 鼻", "B. 氣管", "C. 肺"], ans: 1, explanation: "《答案》B. 氣管" },
+                    { q: "(3) 圖中 (3) 是哪一個器官？", options: ["A. 鼻", "B. 氣管", "C. 肺"], ans: 2, explanation: "《答案》C. 肺" }
                 ]
             },
             {
                 type: "GROUP",
-                title: "【科學閱讀題組 2】浴室水垢與酸鹼互相作用（第十大題第 2 題）",
-                passage: "請閱讀以下文章，並回答問題：\n有水的地方經常會出現水垢，尤其是在浴室這類潮溼的區域，即使很常清理，一段時間後還是很容易再出現。如果不清理水垢，可能會對生活造成一些困擾，例如水龍頭內的水垢過多，使得水流速度變慢或完全阻塞；鏡面長期累積水垢，既不美觀也不衛生。想要有效的清理水垢，可以在水垢上塗抹一些檸檬酸或白醋，大約靜置半小時後，輕輕擦拭，大部分的水垢就能夠清除了。",
+                title: "動物的主要呼吸器官（隨堂第 9 回）",
+                passage: "下列四種動物的主要呼吸器官是什麼？請選擇正確答案：",
                 subQuestions: [
-                    { type: "MC", q: "(1) 如果不清理水垢，可能會產生下列哪一種情形？", options: ["① 鏡面變得更美觀", "② 水龍頭阻塞", "③ 變得更衛生", "④ 水龍頭水流速度變快"], ans: 1, explanation: "《答案》(1) ② 水龍頭阻塞" },
-                    { type: "MC", q: "(2) 利用檸檬酸或白醋可以清除水垢，主要是利用酸鹼互相作用的原理，由此可推測水垢的酸鹼性為何？", options: ["鹼性", "酸性", "中性"], ans: 0, explanation: "《答案》(2) 鹼性" },
-                    { type: "MC", q: "(3) 下列哪些敘述也是應用酸鹼互相作用的原理？\n□甲. 吃胃藥可以緩解胃痛的不適感\n□乙. 酸梅加進檸檬汁，喝起來酸酸甜甜的。\n□丙. 醋加入蝶豆花瓣汁會變色\n□丁. 在使用氮肥的土壤撒上石灰粉，調整土壤酸鹼性。", options: ["甲、丁", "乙、丙", "甲、丙、丁"], ans: 0, explanation: "《答案》(3) 甲丁" }
-                ]
-            },
-            {
-                type: "GROUP",
-                title: "【科學閱讀題組 3】深色植物中的「花青素」（第十大題第 3 題）",
-                passage: "請閱讀下列短文，並選出正確答案：\n你知道為什麼紫色高麗菜、紅鳳菜等深色植物較適合用來作為酸鹼指示劑嗎？這是因為它們都含有「花青素」。花青素是一種水溶性色素，常呈現在植物的葉片、花瓣、種子和果實中，果實中又以草莓、葡萄、藍莓、蘋果、櫻桃等深色水果含量較多。\n花青素是深色植物的色素來源，它會因為植物體內或環境酸鹼度的不同而使植物改變顏色，因此，同一種植物在不同的地方生長時，開出的花朵顏色可能不相同，會有紫色、紅色或藍色等鮮豔的色彩。藉由植物花青素會隨著環境的酸鹼度而改變顏色的特性，可以利用具有花青素的植物汁液，來作為酸鹼指示劑。\n植物體內含有花青素，最主要的目的是為了保護植物的花、葉或果實不受紫外線的傷害；此外，花青素使植物呈現鮮豔的顏色，能吸引昆蟲前來傳播花粉，或吸引動物食用它的果實，幫助它傳播種子。",
-                subQuestions: [
-                    { type: "MC", q: "(1) 紫色高麗菜、紅鳳菜等植物的汁液可以作為酸鹼指示劑的原因是什麼？", options: ["① 它們的味道嘗起來酸酸的", "② 它們都會開出紫色的花", "③ 它們的葉子都是綠色的", "④ 它們體內都含有花青素"], ans: 3, explanation: "《答案》(1) ④ 它們體內都含有花青素。" },
-                    { type: "MC", q: "(2) 根據以上文章，有關花青素的敘述，哪一個是不正確的？", options: ["① 花青素使植物呈現紫色、紅色或藍色等鮮豔的色彩", "② 花青素幫助植物開出綠色的花朵", "③ 植物體內的花青素，可以保護植物不受紫外線的傷害", "④ 深色植物的花、葉或果實中都可能含有花青素"], ans: 1, explanation: "《答案》(2) ② 花青素幫助植物開出綠色的花朵。" }
-                ]
-            },
-            {
-                type: "GROUP",
-                title: "【科學閱讀題組 4】死海的鹽晶與紙聖誕樹結晶（第十大題第 4 題）",
-                passage: "請閱讀文章後回答下列問題：\n死海是位於以色列和約旦交界處的一個湖泊，也是世界上海拔最低的湖泊。死海中含有非常多的鹽分，約為一般海水的8倍！這是因為死海區域的氣候十分炎熱，湖水容易蒸發產生鹽的結晶，有些鹽的結晶會沉澱在湖底並堆積起來。西元2017年，科學家們發現在死海的底部，就有將近30公尺厚的鹽的結晶，相當於十層樓高呢！\n如果有天不小心將一件衣服留在死海中，鹽的結晶可能會沉澱在衣服上，經過一段時間之後，大量鹽的結晶會使衣服看起來就好像一件閃閃發亮的雪衣呢！",
-                subQuestions: [
-                    { type: "MC", q: "1. 一般市售用紙做成的聖誕樹，只要加入含有某種物質的水溶液，一段時間後，紙聖誕樹上就會充滿物質的結晶，這是透過什麼方式將水溶液中的物質分離出來？", options: ["是利用蒸發水分的方式將物質分離", "是利用冷凍凝固的方式將物質分離", "是利用酸鹼中和的方式將物質分離"], ans: 0, explanation: "《答案》1. 是利用蒸發水分的方式將物質分離。" }
+                    { q: "(1) 狗的主要呼吸器官是？", options: ["A. 肺", "B. 鰓", "C. 氣管"], ans: 0, explanation: "《答案》A. 肺" },
+                    { q: "(2) 金魚的主要呼吸器官是？", options: ["A. 肺", "B. 鰓", "C. 氣管"], ans: 1, explanation: "《答案》B. 鰓" },
+                    { q: "(3) 貓的主要呼吸器官是？", options: ["A. 肺", "B. 鰓", "C. 氣管"], ans: 0, explanation: "《答案》A. 肺" },
+                    { q: "(4) 蝗蟲的主要呼吸器官是？", options: ["A. 肺", "B. 鰓", "C. 氣管"], ans: 2, explanation: "《答案》C. 氣管" }
                 ]
             },
 
-            // ---------------- 十一、題組題 (完整題組 1~4，同頁不切開) ----------------
+            // ---------------- 九、隨堂練習 第 10 回 (3-3 動物資源與仿生) ----------------
+            { type: "TF", q: "動物提供的毛皮可以讓我們製作成真皮皮包、皮鞋等物品。", ans: true, explanation: "《答案》○\n詳解：動物的毛皮可以加工製成皮包、皮鞋、衣物等生活用品。" },
+            { type: "TF", q: "製作竹筷和羊毛衣的主要原料，都是來自於動物身上的毛皮。", ans: false, explanation: "《答案》×\n詳解：竹筷的原料是植物（竹子），只有羊毛衣來自綿羊的毛。" },
+            { type: "TF", q: "傳統魚塭很依賴陸地水土資源，箱網養殖可減少建造傳統魚塭對環境的衝擊。", ans: true, explanation: "《答案》○\n詳解：箱網養殖在海中進行，能減少抽取地下水與破壞沿海陸地水土資源。" },
+            { type: "TF", q: "兔擅長跳躍，所以我們可以模仿牠腳的構造來製作蛙鞋，讓我們能在水中跳得更遠。", ans: false, explanation: "《答案》×\n詳解：蛙鞋是模仿蛙、鴨等動物腳趾間「蹼」的構造，讓人類在水中更容易游泳前進。" },
+            { type: "TF", q: "運用動物資源時，也須兼顧環境的保護，避免過度開發以減少對環境的衝擊。", ans: true, explanation: "《答案》○\n詳解：永續利用動物資源須同時重視生態與環境保護。" },
+            { type: "MC", q: "下列哪一組物品的主要製作原料都是取自於動物呢？", options: ["真皮皮鞋、羊毛衣", "真皮皮鞋、木椅", "竹編椅子、真皮皮鞋", "木碗、竹筷"], ans: 0, explanation: "《答案》① 真皮皮鞋、羊毛衣\n詳解：木椅、竹編椅子、木碗、竹筷的原料來自植物。" },
+            { type: "MC", q: "模仿動物的身體構造或運動方式，研發工具或產品的方式稱為什麼？", options: ["再生", "重生", "仿生", "互生"], ans: 2, explanation: "《答案》③ 仿生\n詳解：模仿生物構造或行為研發產品稱為「仿生」。" },
+            { type: "MC", q: "下列哪一項產品的製作原料，來源最不可能來自「牛」呢？", options: ["牛奶", "牛排", "牛皮皮包", "炸雞排"], ans: 3, explanation: "《答案》④ 炸雞排\n詳解：炸雞排的原料來自於雞。" },
+            { type: "MC", q: "船槳是一種模仿魚類身體構造的發明，仔細觀察魚的身體，船槳是模仿魚的哪一個構造呢？", options: ["魚鰭", "魚鱗", "魚鰓", "魚嘴"], ans: 0, explanation: "《答案》① 魚鰭\n詳解：船槳模仿魚鰭划水推進的構造。" },
+            { type: "MC", q: "章魚腕足上的吸盤讓章魚可以牢牢攀附住岩石，下列哪一種物品是模仿章魚製造的？", options: ["手電筒", "船槳", "吸盤", "蛙鞋"], ans: 2, explanation: "《答案》③ 吸盤\n詳解：生活中的吸盤是模仿章魚腕足上的吸盤發明的。" },
             {
                 type: "GROUP",
-                title: "【實驗題組 1】小妍組的食鹽溶解與淺盤蒸發實驗（第十一大題第 1 題）",
-                passage: "自然課時，老師請各組進行實驗，小妍這一組測量裝有 30 毫升水的燒杯，接著將 5 克重的食鹽倒入水中，攪拌至完全溶解。請回答下列問題：",
+                title: "仿生發明的靈感來源（隨堂第 10 回）",
+                passage: "下列四種物品的發明靈感分別是來自哪一種動物的身體特徵呢？",
                 subQuestions: [
-                    { type: "MC", q: "(1) 小妍測得裝有 30 毫升水的燒杯是 82 克重，當食鹽完全溶解後，燒杯和食鹽水的總重量為多少克重？", options: ["A. 大於 87 克重", "B. 小於 87 克重", "C. 等於 87 克重"], ans: 2, explanation: "《答案》(1) C（等於87克重）" },
-                    { type: "MC", q: "(2) 接續第(1)題，如果攪拌過程中，不小心讓一些食鹽水濺出燒杯外。此時測量燒杯和食鹽水的總重量，結果會如何？", options: ["A. 大於 87 克重", "B. 小於 87 克重", "C. 等於 87 克重"], ans: 1, explanation: "《答案》(2) B（小於87克重）" },
-                    { type: "MC", q: "(3) 小翔這一組進行相同的步驟，但改用小蘇打粉進行實驗，下列哪一項敘述最合理？", options: ["A. 小蘇打粉溶解後，總重量會變輕。", "B. 小蘇打粉溶解後，總重量會變重。", "C. 不論溶質種類，溶解前、後的總重量皆不變。", "D. 因為小蘇打粉和食鹽的性質不同，兩者溶解前、後的重量變化會出現不同的情形。"], ans: 2, explanation: "《答案》(3) C（不論溶質種類，溶解前、後的總重量皆不變。）" },
-                    { type: "MC", q: "(4) 實驗後，小妍這一組將食鹽水放在淺盤中，並放在通風處。靜置一週後，觀察到淺盤中有白色物質產生，下列哪一項敘述是正確的？", options: ["A. 這是因為食鹽水的水蒸發了，留下食鹽顆粒", "B. 這是因為放在通風處，容易有灰塵聚集", "C. 這是因為食鹽水靜置一段時間，水會直接變成食鹽"], ans: 0, explanation: "《答案》(4) A（這是因為食鹽水的水蒸發了，留下食鹽顆粒）" }
+                    { q: "(1) 飛機的發明靈感來自？", options: ["A. 章魚的吸盤", "B. 動物的蹼", "C. 鳥的翅膀", "D. 魚的鰭"], ans: 2, explanation: "《答案》C. 鳥的翅膀" },
+                    { q: "(2) 吸盤的發明靈感來自？", options: ["A. 章魚的吸盤", "B. 動物的蹼", "C. 鳥的翅膀", "D. 魚的鰭"], ans: 0, explanation: "《答案》A. 章魚的吸盤" },
+                    { q: "(3) 船槳的發明靈感來自？", options: ["A. 章魚的吸盤", "B. 動物的蹼", "C. 鳥的翅膀", "D. 魚的鰭"], ans: 3, explanation: "《答案》D. 魚的鰭" },
+                    { q: "(4) 蛙鞋的發明靈感來自？", options: ["A. 章魚的吸盤", "B. 動物的蹼", "C. 鳥的翅膀", "D. 魚的鰭"], ans: 1, explanation: "《答案》B. 動物的蹼" }
                 ]
             },
             {
                 type: "GROUP",
-                title: "【實驗探究題組 2】小琪自製運動電解質飲料實驗（第十一大題第 2 題）",
-                passage: "小琪下週準備參加學校運動會的大隊接力比賽。他想自製一瓶可以補充身體電解質的飲料，首先用電子秤測量 500 克重的純水放在桌上，接著將 2 克重的食鹽加入純水中。\n小琪看著 2 克重的食鹽心想：「如果我把這 2 克重的食鹽攪拌到完全看不見為止，此時原本 2 克重的食鹽還會留在水裡嗎？這杯食鹽水的總重量，會剛好是原本兩者相加的重量嗎？還是會變輕呢？」\n小琪取不同重量的食鹽和水進行兩次實驗，結果如下表：\n• 第一次：水＋燒杯重量 580.0克重 ｜ 食鹽重量 5.0克重 ｜ 食鹽水＋燒杯的重量 585.0克重\n• 第二次：水＋燒杯重量 780.0克重 ｜ 食鹽重量 10.0克重 ｜ 食鹽水＋燒杯的重量 790.0克重",
+                title: "動物資源提供產品配對（隨堂第 10 回）",
+                passage: "下列四種產品分別是由哪一種動物所提供？",
                 subQuestions: [
-                    { type: "MC", q: "(1) 根據上文，小琪若想要驗證，下列哪一項是最符合「食鹽溶解後重量是否消失」的探究問題？", options: ["甲. 食鹽在水中完全溶解之後，杯子裡的水位是否會明顯上升？", "乙. 食鹽溶解在水中的前、後，整杯水溶液的總重量是否會發生改變？", "丙. 食鹽在不同溫度的水中，溶解的速度是否完全相同？", "丁. 運動後喝自製電解質水，是否會比白開水還要健康？"], ans: 1, explanation: "《答案》(1) 乙" },
-                    { type: "MC", q: "(2) 接續第(1)題，小琪根據提出的問題設計出下列四個步驟：\n甲. 比較食鹽溶解前、溶解後電子秤顯示的重量數值。\n乙. 分別測量並記錄加入食鹽前，裝水的燒杯與食鹽的重量。\n丙. 食鹽完全溶解後，測量並記錄整杯食鹽水加燒杯的重量。\n丁. 將食鹽加入燒杯中，並用攪拌棒攪拌至完全溶解。\n請依正確的實驗步驟順序排列：", options: ["乙 → 丁 → 丙 → 甲", "甲 → 乙 → 丙 → 丁", "丁 → 乙 → 丙 → 甲", "乙 → 丙 → 丁 → 甲"], ans: 0, explanation: "《答案》(2) 乙 → 丁 → 丙 → 甲" },
-                    { type: "MC", q: "(3) 請根據數據分析，他可以得到哪一個正確的科學發現？", options: ["甲. 食鹽溶解在水中後，食鹽原本的重量依然保留在水裡。", "乙. 食鹽溶解在水中後，食鹽原本的重量會隨著攪拌消失。", "丙. 食鹽溶解在水中後，食鹽原本的重量會因為變小而減輕。", "丁. 食鹽溶解在水中後，食鹽原本的重量會因為變大而增加。"], ans: 0, explanation: "《答案》(3) 甲" },
-                    { type: "MC", q: "(4) 小琪的弟弟看見姐姐的實驗結果後，仍然不相信食鹽還存在於食鹽水中。小琪還可以用下列哪一種方法，告訴弟弟食鹽依然存在於食鹽水中呢？", options: ["甲. 將這杯食鹽水放入冷凍庫結冰，觀察食鹽是否出現。", "乙. 加入更多的砂糖到食鹽水裡面，觀察味道是否變甜。", "丙. 將這杯食鹽水加熱直到水蒸發，觀察杯底是否有殘留。", "丁. 使用濾紙過濾這杯食鹽水溶液，觀察是否留下食鹽。"], ans: 2, explanation: "《答案》(4) 丙" }
+                    { q: "(1) 牛肉乾是由哪一種動物提供？", options: ["A. 牛", "B. 雞", "C. 綿羊", "D. 蜜蜂"], ans: 0, explanation: "《答案》A. 牛" },
+                    { q: "(2) 蜂蜜是由哪一種動物提供？", options: ["A. 牛", "B. 雞", "C. 綿羊", "D. 蜜蜂"], ans: 3, explanation: "《答案》D. 蜜蜂" },
+                    { q: "(3) 荷包蛋是由哪一種動物提供？", options: ["A. 牛", "B. 雞", "C. 綿羊", "D. 蜜蜂"], ans: 1, explanation: "《答案》B. 雞" },
+                    { q: "(4) 羊毛帽是由哪一種動物提供？", options: ["A. 牛", "B. 雞", "C. 綿羊", "D. 蜜蜂"], ans: 2, explanation: "《答案》C. 綿羊" }
+                ]
+            },
+
+            // ---------------- 十、隨堂練習 第 11 回 (4-1 指北針與地磁) ----------------
+            { type: "TF", q: "不論在美國還是英國，我們可以觀察到指北針指針箭頭都會指向北方。", ans: true, explanation: "《答案》○\n詳解：地球各地都受地磁影響，指北針箭頭都會指向北方。" },
+            { type: "TF", q: "將長條形磁鐵懸吊起來，當磁鐵靜止時，磁鐵的 N 極會指向南方。", ans: false, explanation: "《答案》×\n詳解：磁鐵的 N 極（指北極）會指向北方，S 極指向南方。" },
+            { type: "TF", q: "地磁的 S 極靠近地球的南方，地磁的 N 極靠近地球的北方。", ans: false, explanation: "《答案》×\n詳解：地磁的 S 極靠近地球的「北方」，地磁的 N 極靠近地球的「南方」。" },
+            { type: "TF", q: "當鐵製品接近指北針時，會影響指北針所指的方向。", ans: true, explanation: "《答案》○\n詳解：鐵製品或磁鐵會吸引指北針的磁性指針，干擾其指示方向。" },
+            { type: "TF", q: "指北針的指針和磁鐵一樣，具有 N 極和 S 極。", ans: true, explanation: "《答案》○\n詳解：指北針的指針本質上就是一個小磁鐵。" },
+            { type: "MC", q: "下列關於將長條形磁鐵懸空吊起來後，磁鐵兩端指向的敘述，哪一項是正確的？", options: ["磁鐵 S 極會指向北方", "磁鐵 N 極會指向北方", "磁鐵 S 極會指向西方", "磁鐵 N 極會指向東方"], ans: 1, explanation: "《答案》② 磁鐵 N 極會指向北方\n詳解：懸吊的磁鐵受地磁吸引，靜止時 N 極指北、S 極指南。" },
+            { type: "MC", q: "當使用指北針尋找方向時，應該避免下列哪一項物品靠近指北針，以免影響指北針指出方向的正確性？", options: ["塑膠水壺", "棉質外套", "筆記本", "鐵尺"], ans: 3, explanation: "《答案》④ 鐵尺\n詳解：鐵製品會影響磁鐵指針的指向，其餘非磁性物質不會影響。" },
+            { type: "MC", q: "下列有關地磁的敘述，哪一項是正確的呢？", options: ["地磁的 N 極會靠近地球的北方", "地磁的 S 極會靠近地球的北方", "地磁的 N 極位於地球的東方", "地磁的 S 極位於地球的西方"], ans: 1, explanation: "《答案》② 地磁的 S 極會靠近地球的北方\n詳解：地磁 S 極在地球北方附近，吸引指北針 N 極指向北方。" },
+            { type: "MC", q: "將長條形磁鐵的 N 極由東方靠近指北針，指北針指針會有什麼現象發生？", options: ["指針會不停旋轉", "指針不會有任何偏轉", "指針箭尾會被吸引", "指針箭頭會被吸引"], ans: 2, explanation: "《答案》③ 指針箭尾會被吸引\n詳解：指針箭尾是 S 極，異極相吸，因此會被磁鐵的 N 極吸引而指向東方。" },
+            { type: "MC", q: "在沒有任何外力與干擾影響的情況下，指北針的指針箭頭應該會指向下列哪一個方位呢？", options: ["東方", "西方", "南方", "北方"], ans: 3, explanation: "《答案》④ 北方\n詳解：指北針箭頭為 N 極，正常情況下會指向北方。" },
+            {
+                type: "GROUP",
+                title: "會干擾指北針的物品（隨堂第 11 回）",
+                passage: "下列哪些物品在指北針附近時，可能會影響指北針的指針指向，讓指北針無法正常使用？",
+                subQuestions: [
+                    { q: "(1) 鐵製夾子", options: ["會影響（打 √ ）", "不會影響（不打 √ ）"], ans: 0, explanation: "《答案》會影響（打 √ ）\n詳解：鐵製品會吸引指北針指針。" },
+                    { q: "(2) 塑膠水壺", options: ["會影響（打 √ ）", "不會影響（不打 √ ）"], ans: 1, explanation: "《答案》不會影響" },
+                    { q: "(3) 鐵尺", options: ["會影響（打 √ ）", "不會影響（不打 √ ）"], ans: 0, explanation: "《答案》會影響（打 √ ）" },
+                    { q: "(4) 磁鐵", options: ["會影響（打 √ ）", "不會影響（不打 √ ）"], ans: 0, explanation: "《答案》會影響（打 √ ）" },
+                    { q: "(5) 筆記本", options: ["會影響（打 √ ）", "不會影響（不打 √ ）"], ans: 1, explanation: "《答案》不會影響" },
+                    { q: "(6) 酒精", options: ["會影響（打 √ ）", "不會影響（不打 √ ）"], ans: 1, explanation: "《答案》不會影響" },
+                    { q: "(7) 鐵製鉛筆盒", options: ["會影響（打 √ ）", "不會影響（不打 √ ）"], ans: 0, explanation: "《答案》會影響（打 √ ）" },
+                    { q: "(8) 橡皮擦", options: ["會影響（打 √ ）", "不會影響（不打 √ ）"], ans: 1, explanation: "《答案》不會影響" }
                 ]
             },
             {
                 type: "GROUP",
-                title: "【地面天氣圖題組 3】鋒面過境小島的天氣判讀（第十一大題第 3 題）",
-                svg: SVGS.islandColdFront,
-                passage: "下圖是鋒面要過境小島的地面天氣圖（右上角方位標示 N 朝上，小島北側有一道三角形尖端朝向右下方的鋒面正要通過小島），請看圖回答問題：",
+                title: "磁鐵靠近指北針的偏轉判斷（隨堂第 11 回）",
+                passage: "小晴想用磁鐵靠近指北針，觀察指針轉動情形（原指北針箭頭 N 極朝北、箭尾 S 極朝南）。下列哪些情況時，指北針指針會「偏轉」？",
                 subQuestions: [
-                    { type: "MC", q: "(1) 正通過小島的鋒面是？", options: ["① 冷鋒", "② 暖鋒", "③ 滯留鋒", "④ 颱風"], ans: 0, explanation: "《答案》(1) ① 冷鋒" },
-                    { type: "MC", q: "(2) 這時候小島的天氣狀況是？", options: ["① 氣溫升高", "② 氣溫降低", "③ 陰雨綿綿", "④ 狂風暴雨"], ans: 1, explanation: "《答案》(2) ② 氣溫降低" },
-                    { type: "MC", q: "(3) 此鋒面會如何移動？", options: ["① 往圖的左上角移動", "② 往圖的右上角移動", "③ 往圖的左下角移動", "④ 往圖的右下角移動"], ans: 3, explanation: "《答案》(3) ④ 往圖的右下角移動" },
-                    { type: "MC", q: "(4) 這張地面天氣圖可能出現在哪個月份？", options: ["① 五月", "② 七月", "③ 九月", "④ 十一月"], ans: 3, explanation: "《答案》(4) ④ 十一月" }
+                    { q: "(1) S 極從北方靠近指北針", options: ["指針會偏轉（打 √ ）", "指針不會偏轉（不打 √ ）"], ans: 1, explanation: "《答案》不會偏轉\n詳解：磁鐵 S 極在北方，與原本朝北的指針箭頭（N 極）異極相吸，方向一致因此不偏轉。" },
+                    { q: "(2) N 極從西方靠近指北針", options: ["指針會偏轉（打 √ ）", "指針不會偏轉（不打 √ ）"], ans: 0, explanation: "《答案》會偏轉（打 √ ）\n詳解：從西方靠近會吸引指針箭尾（S 極）轉向西方。" },
+                    { q: "(3) S 極從南方靠近指北針", options: ["指針會偏轉（打 √ ）", "指針不會偏轉（不打 √ ）"], ans: 0, explanation: "《答案》會偏轉（打 √ ）\n詳解：S 極從南方靠近，會吸引指針箭頭（N 極）或排斥箭尾（S 極），使指針偏轉。" },
+                    { q: "(4) N 極從東方靠近指北針", options: ["指針會偏轉（打 √ ）", "指針不會偏轉（不打 √ ）"], ans: 0, explanation: "《答案》會偏轉（打 √ ）\n詳解：N 極從東方靠近會吸引指針箭尾（S 極）轉向東方。" }
+                ]
+            },
+
+            // ---------------- 十一、隨堂練習 第 12 回 (4-2 電流磁效應與電磁鐵) ----------------
+            { type: "TF", q: "電磁鐵的性質跟磁鐵一樣，一端是 N 極，另一端就是 S 極，而且磁極方向不會改變。", ans: false, explanation: "《答案》×\n詳解：電磁鐵改變電流方向（電池正負極反接）時，磁極方向會改變。" },
+            { type: "TF", q: "只要將漆包線纏繞成線圈，通電後就可以用線圈吸起迴紋針。", ans: false, explanation: "《答案》×\n詳解：單純通電線圈磁力很微弱，吸不起迴紋針，必須在線圈內放入鐵棒（或鐵釘），才能增強磁力吸起迴紋針。" },
+            { type: "TF", q: "科學家奧斯特發現通電的電線可以使指北針指針偏轉。", ans: true, explanation: "《答案》○\n詳解：丹麥科學家奧斯特在 1820 年發現電流磁效應，通電電線會使指北針偏轉。" },
+            { type: "TF", q: "利用漆包線連接電池或電線時，必須先把表面的漆完全磨除。", ans: true, explanation: "《答案》○\n詳解：漆包線外層的漆是絕緣體，必須先用砂紙磨除兩端接頭的漆才能導電。" },
+            { type: "TF", q: "當增加線圈圈數，電磁鐵的磁極也會跟著改變。", ans: false, explanation: "《答案》×\n詳解：增加線圈圈數會增強磁力大小，不會改變磁極方向。" },
+            { type: "MC", q: "將指北針放在電線上方，通電後，指針箭頭向右轉，若在不改變其他因素的情況下，將指北針移到電線下方，指針箭頭會有什麼變化呢？", options: ["向右轉", "向左轉", "不停轉動", "靜止不動"], ans: 1, explanation: "《答案》② 向左轉\n詳解：指北針從電線上方移到下方，指針偏轉方向會相反，因此變成向左轉。" },
+            { type: "MC", q: "斷電後，下列哪一項是電磁鐵會發生的改變？", options: ["磁性會消失", "磁極位置會改變", "會同極相吸、異極相斥", "磁力會變大"], ans: 0, explanation: "《答案》① 磁性會消失\n詳解：電磁鐵斷電後即失去磁性。" },
+            { type: "MC", q: "在進行「線圈圈數對電磁鐵磁力影響」的實驗時，下列哪一項是操縱變因？", options: ["線圈圈數", "電池串聯數量", "吸起的迴紋針數量", "電池廠牌"], ans: 0, explanation: "《答案》① 線圈圈數\n詳解：要測試線圈圈數的影響，唯一改變的條件（操縱變因）就是「線圈圈數」。" },
+            { type: "MC", q: "下列哪一項「不是」影響電磁鐵磁力大小的因素？", options: ["線圈圈數", "吸管中是否有放入鐵棒", "電池串聯的數量", "漆包線的顏色"], ans: 3, explanation: "《答案》④ 漆包線的顏色\n詳解：漆包線外皮的顏色不會影響電磁鐵的磁力大小。" },
+            { type: "MC", q: "下列有關「電池數量對電磁鐵磁力影響」實驗的敘述，哪一項是正確的？", options: ["漆包線兩端的漆不用磨除", "即使電池沒電，也不會影響結果", "透過吸起的迴紋針數量，可以知道磁力的大小", "電池串聯數量越多，磁力會越小"], ans: 2, explanation: "《答案》③ 透過吸起的迴紋針數量，可以知道磁力的大小\n詳解：吸起越多迴紋針，代表電磁鐵的磁力越強。" },
+            {
+                type: "GROUP",
+                title: "通電電線與指北針偏轉方向（隨堂第 12 回）",
+                svg: SVGS.oerstedCompass,
+                passage: "參考圖中，電線在指北針上方且電池正極(+)朝上，通電後指北針指針箭頭為「順時針偏轉」。請問 (1)、(2) 兩圖中指北針指針箭頭會如何偏轉？",
+                subQuestions: [
+                    { q: "(1) 圖 (1)（電線在指北針上方，電池正負極反接）指針箭頭會如何偏轉？", options: ["順時針偏轉", "逆時針偏轉", "不會偏轉", "不停旋轉"], ans: 1, explanation: "《答案》逆時針偏轉\n詳解：與參考圖相比，電線位置相同但電池正負極反接（電流方向相反），因此偏轉方向相反，為逆時針偏轉。" },
+                    { q: "(2) 圖 (2)（電池方向與參考圖相同，但電線改在指北針下方）指針箭頭會如何偏轉？", options: ["順時針偏轉", "逆時針偏轉", "不會偏轉", "不停旋轉"], ans: 1, explanation: "《答案》逆時針偏轉\n詳解：與參考圖相比，電流方向相同但指北針移到電線上方（電線在下方），偏轉方向相反，為逆時針偏轉。" }
                 ]
             },
             {
                 type: "GROUP",
-                title: "【素養題組 4】文具店的新奇玩具——「紙樹開花」（第十一大題第 4 題）",
-                passage: "小康跟阿軒在文具店看到一種新奇的玩具——「紙樹開花」。好奇心旺盛的他們決定買來玩玩看，拆開後發現裡面有一個聖誕樹造型的紙板，旁邊附上一包神奇藥水。他們依照步驟說明，將紙板固定好，並於下方加入神奇藥水，一段時間後，他們發現紙聖誕樹真的開花了。\n他們對神奇藥水感到相當疑惑，上網搜尋發現這是一種由「磷酸二氫鉀」溶解在水中的「磷酸二氫鉀水溶液」。當紙接觸到水溶液時，水溶液會沿著紙板中的細縫往上移動，最後水溶液中的水會在紙的末端蒸發，留下磷酸二氫鉀，使得紙聖誕樹看起來像開花一樣。\n請依上方文章回答下列問題：",
+                title: "電磁鐵裝置磁力比較（隨堂第 12 回）",
+                svg: SVGS.electromagnetTwoSets,
+                passage: "觀察上圖中 (1)、(2) 兩組電磁鐵裝置（皆串聯 2 個電池，(1) 的線圈纏繞圈數比 (2) 多），請回答下列問題：",
                 subQuestions: [
-                    { type: "MC", q: "(1) 神奇藥水沿著紙板中的細縫往上移動，屬於下列哪一種水的現象？", options: ["甲. 水往低處流現象", "乙. 虹吸現象", "丙. 毛細現象"], ans: 2, explanation: "《答案》(1) 丙（毛細現象）" },
-                    { type: "MC", q: "(2) 神奇藥水是一種水溶液，下列哪一項為溶質？", options: ["甲. 水", "乙. 磷酸二氫鉀", "丙. 紙板"], ans: 1, explanation: "《答案》(2) 乙（磷酸二氫鉀）" },
-                    { type: "MC", q: "(3) 接續第(2)題，下列哪一項為溶劑？", options: ["甲. 水", "乙. 磷酸二氫鉀", "丙. 紙板"], ans: 0, explanation: "《答案》(3) 甲（水）" },
-                    { type: "MC", q: "(4) 神奇藥水透過什麼方式，讓溶解在水溶液中的磷酸二氫鉀出現，使紙樹看起來像開花一樣？", options: ["甲. 溶解", "乙. 融化", "丙. 凝固", "丁. 蒸發"], ans: 3, explanation: "《答案》(4) 丁（蒸發）" }
+                    { q: "哪一組電磁鐵裝置產生的磁力比較大？", options: ["第 (1) 組", "第 (2) 組", "兩組一樣大", "兩組都沒有磁力"], ans: 0, explanation: "《答案》第 (1) 組\n詳解：兩組串聯電池數量相同，(1) 的線圈圈數較多，因此產生的磁力比較大。" }
+                ]
+            },
+
+            // ---------------- 十二、隨堂練習 第 13 回 (4-3 電磁鐵應用與電磁波) ----------------
+            { type: "TF", q: "磁鐵的磁力可能會消失，但電磁鐵一直都具有磁力。", ans: false, explanation: "《答案》×\n詳解：磁鐵具有永久磁性；電磁鐵則是通電才具有磁性，斷電磁性就消失。" },
+            { type: "TF", q: "我們可以透過改變電流大小，來控制磁浮列車的行駛速度。", ans: true, explanation: "《答案》○\n詳解：改變電流大小可以改變電磁鐵磁力大小，進而控制磁浮列車的行駛速度。" },
+            { type: "TF", q: "電器產品為現代生活帶來許多便利，但使用時，也須面對電磁波可能的影響。", ans: true, explanation: "《答案》○\n詳解：使用電器產品時會產生電磁波，應注意使用安全與時間。" },
+            { type: "TF", q: "長時間使用 3C 產品，可能會對身體造成影響，應注意使用時間。", ans: true, explanation: "《答案》○\n詳解：適當休息、避免長時間使用 3C 產品可保護視力並減少電磁波影響。" },
+            { type: "TF", q: "電器產品在使用時，通常會產生一種稱為電力波的能量。", ans: false, explanation: "《答案》×\n詳解：應稱為「電磁波」。" },
+            { type: "MC", q: "如果想要改變磁浮列車行駛的方向，應該調整下列哪一個項目呢？", options: ["電流大小", "磁鐵大小", "電流方向", "線圈顏色"], ans: 2, explanation: "《答案》③ 電流方向\n詳解：改變電流方向可改變電磁鐵的磁極，進而改變磁浮列車行駛的方向。" },
+            { type: "MC", q: "回收場的起重機因為具有下列哪一項特性，可以將廢棄鐵製品移動到適當位置放置？", options: ["N 極和 S 極的位置可以改變", "通電才具有磁性", "電流方向改變後可以轉動", "斷電後仍具有磁性"], ans: 1, explanation: "《答案》② 通電才具有磁性\n詳解：通電時產生磁性吸起廢鐵，移至定點後斷電讓磁性消失，廢鐵便會落下。" },
+            { type: "MC", q: "下列敘述中，哪一個是磁鐵與電磁鐵「共同」具有的特性？", options: ["通電才具有磁性", "磁極的方向可以改變", "磁力的大小可以改變", "同極相斥、異極相吸"], ans: 3, explanation: "《答案》④ 同極相斥、異極相吸\n詳解：兩者皆有 N、S 兩極，且同極相斥、異極相吸。" },
+            { type: "MC", q: "下列哪一個方法可以減少電磁波對身體造成的影響？", options: ["增加使用電腦的時間", "學習電器產品正確的使用方法", "睡前將手機放在枕頭邊充電", "使用電器時，離電器越近越好"], ans: 1, explanation: "《答案》② 學習電器產品正確的使用方法\n詳解：保持適當距離、減少使用時間並正確使用電器，可降低電磁波影響。" },
+            { type: "MC", q: "下列哪一種物品在使用過程中，沒有應用到電磁波呢？", options: ["橡皮擦", "微波爐", "口腔 X 光攝影機", "遙控器"], ans: 0, explanation: "《答案》① 橡皮擦\n詳解：橡皮擦為文具，不會使用或產生電磁波。" },
+            {
+                type: "GROUP",
+                title: "磁鐵與電磁鐵的特性比較（隨堂第 13 回）",
+                passage: "請比較「磁鐵」和「電磁鐵」各自具有哪些特性：",
+                subQuestions: [
+                    { q: "1. 能吸引鐵製品", options: ["僅磁鐵", "僅電磁鐵", "兩者皆有"], ans: 2, explanation: "《答案》兩者皆有" },
+                    { q: "2. 有 N 極和 S 極", options: ["僅磁鐵", "僅電磁鐵", "兩者皆有"], ans: 2, explanation: "《答案》兩者皆有" },
+                    { q: "3. 同極相斥、異極相吸", options: ["僅磁鐵", "僅電磁鐵", "兩者皆有"], ans: 2, explanation: "《答案》兩者皆有" },
+                    { q: "4. 磁力大小可以改變", options: ["僅磁鐵", "僅電磁鐵", "兩者皆有"], ans: 1, explanation: "《答案》僅電磁鐵" },
+                    { q: "5. 磁極可以改變", options: ["僅磁鐵", "僅電磁鐵", "兩者皆有"], ans: 1, explanation: "《答案》僅電磁鐵" },
+                    { q: "6. 可以控制磁性有無", options: ["僅磁鐵", "僅電磁鐵", "兩者皆有"], ans: 1, explanation: "《答案》僅電磁鐵" },
+                    { q: "7. 磁性永久存在", options: ["僅磁鐵", "僅電磁鐵", "兩者皆有"], ans: 0, explanation: "《答案》僅磁鐵" }
+                ]
+            },
+            {
+                type: "GROUP",
+                title: "應用電磁波運作的物品（隨堂第 13 回）",
+                passage: "下列哪些物品是應用電磁波來運作呢？",
+                subQuestions: [
+                    { q: "(1) 微波爐", options: ["應用電磁波（打 √ ）", "沒有應用（不打 √ ）"], ans: 0, explanation: "《答案》打 √" },
+                    { q: "(2) 鉛筆", options: ["應用電磁波（打 √ ）", "沒有應用（不打 √ ）"], ans: 1, explanation: "《答案》不打 √" },
+                    { q: "(3) 手機", options: ["應用電磁波（打 √ ）", "沒有應用（不打 √ ）"], ans: 0, explanation: "《答案》打 √" },
+                    { q: "(4) 釘書機", options: ["應用電磁波（打 √ ）", "沒有應用（不打 √ ）"], ans: 1, explanation: "《答案》不打 √" }
+                ]
+            },
+
+            // ---------------- 十三、隨堂練習 第 14 回 (期末考 單元三~四) ----------------
+            { type: "TF", q: "所有動物都是利用肌肉收縮來帶動骨骼，使身體移動。", ans: false, explanation: "《答案》×\n詳解：部分無脊椎動物（如蚯蚓、蝸牛）沒有骨骼，僅靠肌肉收縮與舒張運動。" },
+            { type: "TF", q: "想檢驗二氧化碳，可以利用澄清石灰水是否變混濁來進行判斷。", ans: true, explanation: "《答案》○\n詳解：二氧化碳能使澄清石灰水變混濁。" },
+            { type: "TF", q: "蝗蟲會利用氣管進行氣體交換。", ans: true, explanation: "《答案》○\n詳解：昆蟲類（如蝗蟲）的主要呼吸器官是氣管。" },
+            { type: "TF", q: "指北針的指針具有磁性，指北針指針的箭頭會指向地球南方。", ans: false, explanation: "《答案》×\n詳解：指北針指針箭頭（N 極）會指向地球北方。" },
+            { type: "TF", q: "通電的線圈可以使指北針指針偏轉，但磁力微弱，無法吸起迴紋針，必須在線圈中加入鐵棒才能吸起迴紋針。", ans: true, explanation: "《答案》○\n詳解：在線圈中加入鐵棒能大幅增強磁力，使電磁鐵吸起迴紋針。" },
+            { type: "MC", q: "手臂中的肌肉要如何運作，才能使手臂彎曲？", options: ["外側肌肉舒張，內側肌肉收縮", "外側肌肉收縮，內側肌肉舒張", "外側肌肉和內側肌肉同時舒張", "外側肌肉和內側肌肉同時收縮"], ans: 0, explanation: "《答案》① 外側肌肉舒張，內側肌肉收縮\n詳解：手臂彎曲時，內側肌肉收縮、外側肌肉舒張。" },
+            { type: "MC", q: "下列模仿動物身體構造發明產品的敘述，哪一項是正確的？", options: ["吸盤是模仿鳥類的翅膀", "蛙鞋是模仿動物的蹼", "飛機是模仿魚的鰭", "船槳是模仿變色龍的舌頭"], ans: 1, explanation: "《答案》② 蛙鞋是模仿動物的蹼\n詳解：吸盤模仿章魚、飛機模仿鳥翅膀、船槳模仿魚鰭。" },
+            { type: "MC", q: "下列關於動物分類的敘述，哪一項是「不正確」的？", options: ["可以用是不是胎生將貓和狗分成兩類", "可以用有沒有腳將鴨和蚯蚓分成兩類", "可以用是不是卵生將麻雀和蛙分成一類", "可以用有沒有翅膀將蝴蝶和蜻蜓分成一類"], ans: 0, explanation: "《答案》① 可以用是不是胎生將貓和狗分成兩類\n詳解：貓和狗都是胎生動物，因此不能用「是不是胎生」將牠們分成兩類。" },
+            { type: "MC", q: "下列哪一個線圈圈數的電磁鐵可能具有最大的磁力呢？", options: ["10 圈", "30 圈", "60 圈", "90 圈"], ans: 3, explanation: "《答案》④ 90 圈\n詳解：其他條件相同時，線圈圈數越多，電磁鐵磁力越大。" },
+            { type: "MC", q: "下列生活中的物品使用時，哪一項不會產生電磁波？", options: ["手機", "口腔 X 光攝影機", "瓦斯爐", "微波爐"], ans: 2, explanation: "《答案》③ 瓦斯爐\n詳解：瓦斯爐是燃燒瓦斯產生熱能，不靠電磁波運作。" },
+            {
+                type: "GROUP",
+                title: "動物的主要呼吸器官（隨堂第 14 回）",
+                passage: "下列四種動物主要的呼吸器官是什麼？",
+                subQuestions: [
+                    { q: "(1) 貓的主要呼吸器官是？", options: ["A. 肺", "B. 鰓", "C. 氣管"], ans: 0, explanation: "《答案》A. 肺" },
+                    { q: "(2) 鯉魚的主要呼吸器官是？", options: ["A. 肺", "B. 鰓", "C. 氣管"], ans: 1, explanation: "《答案》B. 鰓" },
+                    { q: "(3) 蝗蟲的主要呼吸器官是？", options: ["A. 肺", "B. 鰓", "C. 氣管"], ans: 2, explanation: "《答案》C. 氣管" },
+                    { q: "(4) 牛的主要呼吸器官是？", options: ["A. 肺", "B. 鰓", "C. 氣管"], ans: 0, explanation: "《答案》A. 肺" }
+                ]
+            },
+            {
+                type: "GROUP",
+                title: "線圈圈數與吸起迴紋針數量實驗（隨堂第 14 回）",
+                passage: "小晴用相同材料分別製作了線圈圈數 10 圈（A）、30 圈（B）、90 圈（C）、120 圈（D）的四種電磁鐵，連接相同數量的電池進行磁力大小測試，記錄如下：\n• 甲組平均吸起：13 個\n• 乙組平均吸起：3 個\n• 丙組平均吸起：5 個\n• 丁組平均吸起：1 個\n請將各組配對正確的線圈圈數：",
+                subQuestions: [
+                    { q: "平均吸起 13 個迴紋針的甲組，其線圈圈數最可能是？", options: ["A. 10 圈", "B. 30 圈", "C. 90 圈", "D. 120 圈"], ans: 3, explanation: "《答案》D. 120 圈\n詳解：吸起最多迴紋針代表磁力最強，線圈圈數最多。" },
+                    { q: "平均吸起 3 個迴紋針的乙組，其線圈圈數最可能是？", options: ["A. 10 圈", "B. 30 圈", "C. 90 圈", "D. 120 圈"], ans: 1, explanation: "《答案》B. 30 圈" },
+                    { q: "平均吸起 5 個迴紋針的丙組，其線圈圈數最可能是？", options: ["A. 10 圈", "B. 30 圈", "C. 90 圈", "D. 120 圈"], ans: 2, explanation: "《答案》C. 90 圈" },
+                    { q: "平均吸起 1 個迴紋針的丁組，其線圈圈數最可能是？", options: ["A. 10 圈", "B. 30 圈", "C. 90 圈", "D. 120 圈"], ans: 0, explanation: "《答案》A. 10 圈" }
+                ]
+            },
+
+            // ---------------- 十四、隨堂練習 第 17 回 (第三次段考 3-3~4-3) ----------------
+            { type: "TF", q: "模仿生物的構造與行為，研發可以幫助我們的工具或產品，就是「仿生」。", ans: true, explanation: "《答案》○\n詳解：模仿生物構造與行為的發明稱為仿生。" },
+            { type: "TF", q: "船槳的發明靈感是來自動物的蹼。", ans: false, explanation: "《答案》×\n詳解：船槳的發明靈感是來自「魚的鰭」；蛙鞋才是模仿動物的蹼。" },
+            { type: "TF", q: "指北針的指針具有磁性，指針箭頭會指向地球的南方。", ans: false, explanation: "《答案》×\n詳解：指北針指針箭頭（N 極）會指向地球北方。" },
+            { type: "TF", q: "所有的物質在通電後都會產生磁力，所以不論電磁鐵中的漆包線有沒有刮除外表的絕緣漆，都能讓電磁鐵順利運作。", ans: false, explanation: "《答案》×\n詳解：必須刮除漆包線兩端接頭的絕緣漆，電路才能形成通路讓電磁鐵運作。" },
+            { type: "TF", q: "電磁鐵線圈的內部放置鐵棒，是為了產生更強的磁力。", ans: true, explanation: "《答案》○\n詳解：鐵棒被磁化後可大幅增強電磁鐵的磁力。" },
+            { type: "MC", q: "下列物品與其靈感來源的組合，哪一項是「不正確」的？", options: ["船槳：魚的鰭", "蛙鞋：動物的蹼", "吸盤：魚的身體形狀", "飛機：鳥的翅膀"], ans: 2, explanation: "《答案》③ 吸盤：魚的身體形狀\n詳解：吸盤是模仿「章魚的吸盤」，不是魚的身體形狀。" },
+            { type: "MC", q: "下列哪一個行為可能會產生電磁波？", options: ["用鉛筆寫日記", "利用口腔 X 光攝影機拍攝口腔內部構造", "用瓦斯爐燒開水", "用抹布擦桌子"], ans: 1, explanation: "《答案》② 利用口腔 X 光攝影機拍攝口腔內部構造\n詳解：X 光也是一種電磁波。" },
+            { type: "MC", q: "電磁鐵通電後，將其中一端靠近磁鐵的 N 極，發現磁鐵會被吸引，這代表靠近的電磁鐵磁極是下列哪一極？", options: ["S 極", "F 極", "L 極", "N 極"], ans: 0, explanation: "《答案》① S 極\n詳解：異極相吸，能吸引磁鐵 N 極的是 S 極。" },
+            { type: "MC", q: "當其他條件不變時，電池串聯的數量和電磁鐵磁力之間的關係應該是什麼呢？", options: ["串聯越多個電池，電磁鐵磁力越小", "串聯越多個電池，電磁鐵磁力越大", "串聯電池的數量與電磁鐵磁力大小沒有關係", "不一定，電磁鐵磁力大小會忽大忽小"], ans: 1, explanation: "《答案》② 串聯越多個電池，電磁鐵磁力越大\n詳解：串聯越多電池，通過線圈的電流越大，電磁鐵磁力越強。" },
+            { type: "MC", q: "下列關於電磁鐵特性的敘述，哪一項是「不正確」的？", options: ["兩端都是 N 極", "磁力大小可以改變", "同極相斥、異極相吸", "可以改變磁極的方向"], ans: 0, explanation: "《答案》① 兩端都是 N 極\n詳解：電磁鐵一定是一端為 N 極、另一端為 S 極。" },
+            {
+                type: "GROUP",
+                title: "主要原料來自於動物的物品（隨堂第 17 回）",
+                passage: "下列哪些物品的主要原料是「來自於動物」？",
+                subQuestions: [
+                    { q: "(1) 真皮皮鞋", options: ["來自於動物（打 √ ）", "非來自於動物（不打 √ ）"], ans: 0, explanation: "《答案》打 √\n詳解：真皮來自牛、豬等動物的毛皮。" },
+                    { q: "(2) 塑膠碗", options: ["來自於動物（打 √ ）", "非來自於動物（不打 √ ）"], ans: 1, explanation: "《答案》不打 √" },
+                    { q: "(3) 橡皮擦", options: ["來自於動物（打 √ ）", "非來自於動物（不打 √ ）"], ans: 1, explanation: "《答案》不打 √" },
+                    { q: "(4) 羊毛帽", options: ["來自於動物（打 √ ）", "非來自於動物（不打 √ ）"], ans: 0, explanation: "《答案》打 √\n詳解：羊毛來自綿羊。" },
+                    { q: "(5) 牛肉乾", options: ["來自於動物（打 √ ）", "非來自於動物（不打 √ ）"], ans: 0, explanation: "《答案》打 √\n詳解：牛肉來自牛。" },
+                    { q: "(6) 筆記本", options: ["來自於動物（打 √ ）", "非來自於動物（不打 √ ）"], ans: 1, explanation: "《答案》不打 √\n詳解：紙張原料主要來自樹木等植物。" }
+                ]
+            },
+            {
+                type: "GROUP",
+                title: "判別電磁鐵的磁極位置（隨堂第 17 回）",
+                svg: SVGS.electromagnetPoles,
+                passage: "觀察上圖中電磁鐵左右兩側指北針的箭頭（N 極）偏轉方向，請判斷電磁鐵 (1) 左端與 (2) 右端的磁極分別是哪一極：",
+                subQuestions: [
+                    { q: "(1) 電磁鐵左端 (1) 是哪一個磁極？", options: ["N 極", "S 極"], ans: 0, explanation: "《答案》N 極\n詳解：左側指北針的箭頭（N 極）被排斥而朝左遠離，代表電磁鐵左端是 N 極。" },
+                    { q: "(2) 電磁鐵右端 (2) 是哪一個磁極？", options: ["N 極", "S 極"], ans: 1, explanation: "《答案》S 極\n詳解：右側指北針的箭頭（N 極）被吸引而朝左靠近，代表電磁鐵右端是 S 極。" }
                 ]
             }
         ];
 
-        // ================= 測驗核心邏輯 =================
         var currentQuizQuestions = [];
         var currentIndex = 0;
+        var totalSubQuestionsInQuiz = 0;
         var totalSubQuestionsAnswered = 0;
         var totalSubQuestionsCorrect = 0;
-        var totalSubQuestionsInQuiz = 0;
         var currentItemAnsweredCount = 0;
         var currentItemTotalSub = 1;
 
